@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261126-folio-v3">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261129">
     <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -34,7 +35,7 @@
         };
     </script>
 </head>
-<body class="project-detail-body" style="--proj-color: #84cc16; --proj-rgb: 132, 204, 22; --proj-accent2: #eab308; --proj-accent2-rgb: 234, 179, 8;">
+<body class="project-detail-body" style="--proj-color: #84cc16; --proj-rgb: 132, 204, 22; --proj-accent2: #eab308; --proj-accent2-rgb: 234, 179, 8; --nr-accent: #2356a4;">
     <!-- Architectural Grid Background -->
     <div class="blueprint-bg"></div>
 
@@ -54,10 +55,11 @@
             </div>
             <nav class="section-quicklinks">
                 <a href="#overview">OVERVIEW</a>
-                <a href="#concept">CONCEPT</a>
-                <a href="#chemistry">CHEMISTRY</a>
-                <a href="#decay-cycle">DECAY CYCLE</a>
-                <a href="#tectonics">TECTONICS</a>
+                <a href="#concept">ARCHIVE</a>
+                <a href="#chemistry">WASTE</a>
+                <a href="#decay-cycle">DECAY</a>
+                <a href="#tectonics">GRID</a>
+                <a href="#experience">PUBLIC</a>
                 <a href="#drawings">DRAWINGS</a>
                 <a href="#boards">BOARDS</a>
             </nav>
@@ -65,6 +67,11 @@
     </header>
 
     <main class="project-page-container">
+        <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
+            <span class="authorship-dot" aria-hidden="true"></span>
+            <span class="authorship-text">NO AI HAS BEEN USED IN THIS PROJECT UNLESS STATED.<br>STATED: AI ASSISTED WITH THE TEXT EDITING AND LAYOUT OF THIS PAGE.</span>
+        </div>
+
         
         <!-- HERO SECTION -->
         <section id="overview" class="project-hero">
@@ -78,7 +85,7 @@
                             <div class="narrative-col">
                                 <span class="editorial-col-label">Project Manifesto</span>
                                 <p class="editorial-col-text">
-                                    Investigating microplastic consumption and circular bio-material systems. Transforming everyday organic waste into temporal architectural membranes and biopolymers that degrade and nourish the soil over deliberate cycles.
+                                    A living archive in the Milli Reas&uuml;rans passage that turns neighbouring food waste into bioplastic skins, then keeps a record of how they age, crack and disappear. It investigates microplastic consumption and circular bio-material systems through temporal architectural membranes.
                                 </p>
                             </div>
                             <div class="narrative-col inquiry-col">
@@ -87,7 +94,7 @@
                                     &ldquo;How many microplastics can we eat in a day?&rdquo;
                                 </blockquote>
                                 <p class="editorial-col-text sub-inquiry">
-                                    Can architecture dissolve the boundary between consumption and construction? By choreographing material lifespan, the pavilion transitions from envelope to soil nutrient, celebrating decay as fertile ecological continuity.
+                                    Can architecture dissolve the boundary between consumption and construction, and treat decay as something worth recording rather than preventing?
                                 </p>
                             </div>
                         </div>
@@ -140,483 +147,288 @@
             </div>
         </section>
 
-        <!-- CONCEPT & MANIFESTO SECTION (BILINGUAL) -->
+        <!-- 01 · THE IDEA -->
         <section id="concept" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
-                <span class="sec-title">CONCEPT &amp; MANIFESTO</span>
+                <span class="sec-title">An archive of disappearance</span>
             </div>
 
-            <!-- Research Strands -->
-            <div class="manifesto-grid">
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
+            <p class="nr-lead">External factors, including humans, leave traces on the environment, intentionally or not. <em>Bio-Decay</em> archives those traces in bioplastic: a material that records them by changing, instead of resisting them.</p>
+
+            <figure class="nr-figure">
+                <img src="./assets/crop-atmosphere-collage.png" alt="Atmosphere collage: people hanging, touching and sitting beneath large bioplastic skins in green, orange and amber" width="1251" height="571" loading="lazy" decoding="async">
+                <figcaption><span>Atmosphere Collage</span> Celebrates the tactile relationship between human hands, falling daylight, and living architectural matter.</figcaption>
+            </figure>
+
+            <div class="nr-prose nr-space">
+                <p>This project explores the relationship between material decay, waste cycles, and spatial transformation through the production and archiving of bioplastics. Located in the passage of the Milli Reas&uuml;rans building, <strong>Bio-Decay</strong> collects organic waste from nearby restaurants and from pedestrians consuming food in the area. These collected food scraps (such as fruit peels or vegetable residues) are categorized and processed on site to produce different types of bioplastics: starch-based, sugar-based, protein-based, and cellulose-based.</p>
+                <p>Once produced, the bioplastics are shaped and hung onto the grid walls and custom-built wire structures by researchers working in the space. These bioplastics are not permanent; instead, they are designed to rot, crack, and change form over time. The space becomes an archive: not to preserve, but to document disappearance. Each bioplastic piece is tagged and recorded, creating a timeline of material transformation.</p>
+                <p>As the bioplastics decay, the opacity levels of the surrounding architectural elements change as well. These shifts in transparency create dynamic light and shadow conditions in the space, subtly reflecting the degradation process. Thus, both the archive and the spatial atmosphere evolve together, emphasizing how human presence and environmental triggers like humidity and pollution interact with organic materials.</p>
+            </div>
+
+            <div class="nr-columns nr-space">
+                <div>
                     <h3>The Space is Never Finished</h3>
                     <p>The archive does not aim to preserve perfection, but to document transformation. Each layer carries traces of human interaction and weathering, celebrating material decay as active ecological continuity.</p>
                 </div>
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
-                    <h3>Waste to <span class="vocab-term">Ephemeral<span class="vocab-tip"><span class="vocab-ipa">/ɪˈfem.ər.əl/</span> <span class="vocab-def">lasting for a short time; transient</span></span></span> Matter</h3>
-                    <p>Inverting the petrochemical cycle: everyday food waste is collected from restaurants and reconstituted into biodegradable panels that return harmlessly to the ground.</p>
+                <div>
+                    <h3>Waste to <span class="vocab-term" tabindex="0">Ephemeral<span class="vocab-tip"><span class="vocab-ipa">/ɪˈfem.ər.əl/</span> <span class="vocab-def">lasting for a short time; transient</span></span></span> Matter</h3>
+                    <p>Everyday food waste is collected from restaurants and reconstituted into temporary panels, an alternative to petroleum-based plastic.</p>
                 </div>
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
+                <div>
                     <h3>Enduring Frame vs. Living Skin</h3>
-                    <p>A precision steel wire grid acts as a permanent armature, while <span class="vocab-term">biopolymer<span class="vocab-tip"><span class="vocab-ipa">/ˌbaɪ.oʊˈpɒl.ɪ.mər/</span> <span class="vocab-def">natural polymeric material from organic waste</span></span></span> skins weather, shed, and are remade through collective public workshops.</p>
-                </div>
-            </div>
-
-            <!-- Research Statement (im2025 Competition Narrative) -->
-            <div class="bilingual-container">
-                <div id="statement-en" class="statement-pane active">
-                    <p class="lead-text">
-                        This project explores the relationship between material decay, waste cycles, and spatial transformation through the production and archiving of bioplastics. Located in the passage of the Milli Reas&uuml;rans building, <strong>Bio-Decay</strong> collects organic waste from nearby restaurants and from pedestrians consuming food in the area. These collected food scraps (such as fruit peels or vegetable residues) are categorized and processed on site to produce different types of bioplastics: starch-based, sugar-based, protein-based, and cellulose-based.
-                    </p>
-                    <p>
-                        Once produced, the bioplastics are shaped and hung onto the grid walls and custom-built wire structures by researchers working in the space. These bioplastics are not permanent; instead, they are designed to rot, crack, and change form over time. The space becomes an archive: not to preserve, but to document disappearance. Each bioplastic piece is tagged and recorded, creating a timeline of material transformation.
-                    </p>
-                    <p>
-                        As the bioplastics decay, the opacity levels of the surrounding architectural elements change as well. These shifts in transparency create dynamic light and shadow conditions in the space, subtly reflecting the degradation process. Thus, both the archive and the spatial atmosphere evolve together, emphasizing how human presence and environmental triggers like humidity and pollution interact with organic materials. <em>A living archive: fragile, temporary, and always in transformation.</em>
-                    </p>
+                    <p>A steel wire grid acts as a permanent skeleton, while <span class="vocab-term" tabindex="0">biopolymer<span class="vocab-tip"><span class="vocab-ipa">/ˌbaɪ.oʊˈpɒl.ɪ.mər/</span> <span class="vocab-def">natural polymeric material from organic waste</span></span></span> skins weather, shed, and are remade through collective public workshops.</p>
                 </div>
             </div>
         </section>
 
-        <!-- CIRCULAR METABOLISM & BIOPLASTIC CHEMISTRY SECTION -->
+        <!-- 02 · WASTE AND RECIPES -->
         <section id="chemistry" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
-                <span class="sec-title">CIRCULAR METABOLISM &amp; BIOPLASTIC CHEMISTRY</span>
+                <span class="sec-title">From the table to the panel</span>
             </div>
 
-            <!-- 4 Bioplastic Recipe Cards -->
-            <div class="recipe-matrix-cards">
-                <div class="recipe-type-card type-sugar">
-                    <div class="recipe-type-header">
-                        <span class="recipe-type-title">SUGAR BASED</span>
-                        <span class="recipe-type-tag">ORANGE &bull; CITRUS</span>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Extracted from fruit residues and citrus waste for high initial optical transparency and radiant amber color.</p>
-                    <ul class="recipe-steps-list">
-                        <li><strong>Cleaning:</strong> Squeezing fruit residues &amp; separating liquid sugars</li>
-                        <li><strong>Dilution:</strong> Diluting extracted sugars with filtered water</li>
-                        <li><strong>Main Station:</strong> Mixing with glycerol &amp; natural binders</li>
-                        <li><strong>Stove:</strong> Controlled thermal activation</li>
-                        <li><strong>Molding &amp; Drying:</strong> Pouring into wire trays &amp; shelf curing</li>
-                    </ul>
-                </div>
-
-                <div class="recipe-type-card type-cellulose">
-                    <div class="recipe-type-header">
-                        <span class="recipe-type-title">CELLULOSE BASED</span>
-                        <span class="recipe-type-tag">VEGGIES &bull; FIBERS</span>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Harvested from fibrous vegetables and plant stalks providing tensile reinforcement and textural stiffness.</p>
-                    <ul class="recipe-steps-list">
-                        <li><strong>Cleaning:</strong> Solar desiccation on open drying racks</li>
-                        <li><strong>Pulverizing:</strong> Grinding into micron-grade bio-powder</li>
-                        <li><strong>Separation:</strong> Chemical separation of plant cellulose fibers</li>
-                        <li><strong>Stove:</strong> Homogenizing with bio-polymers at 85°C</li>
-                        <li><strong>Molding:</strong> High-density flat pressing into structural skins</li>
-                    </ul>
-                </div>
-
-                <div class="recipe-type-card type-protein">
-                    <div class="recipe-type-header">
-                        <span class="recipe-type-title">PROTEIN BASED</span>
-                        <span class="recipe-type-tag">DAIRY &bull; GELATIN</span>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Derived from dairy and protein kitchen by-products to achieve elastic flexibility and moisture sensitivity.</p>
-                    <ul class="recipe-steps-list">
-                        <li><strong>Filtration:</strong> Multi-stage membrane filtration</li>
-                        <li><strong>Acid Coagulation:</strong> Precision acid curdling</li>
-                        <li><strong>Main Station:</strong> Intensive blending and binder infusion</li>
-                        <li><strong>Stove:</strong> Controlled thickening under low heat</li>
-                        <li><strong>Casting:</strong> Viscous pouring onto catenary wire frames</li>
-                    </ul>
-                </div>
-
-                <div class="recipe-type-card type-starch">
-                    <div class="recipe-type-header">
-                        <span class="recipe-type-title">STARCH BASED</span>
-                        <span class="recipe-type-tag">POTATO &bull; RICE &bull; CORN</span>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Obtained from rice, potatoes, and bread scraps producing durable opaque panels with structured weathering lines.</p>
-                    <ul class="recipe-steps-list">
-                        <li><strong>Cleaning:</strong> Grating and mechanical blending of starch solids</li>
-                        <li><strong>Boiling:</strong> High-temperature aqueous boiling</li>
-                        <li><strong>Straining:</strong> Extracting pure starch slurry</li>
-                        <li><strong>Heating:</strong> Thermal gelatinization with vinegar and plasticizer</li>
-                        <li><strong>Shelf Curing:</strong> Uniform air-drying on ventilated racks</li>
-                    </ul>
+            <div class="nr-split nr-split-media-wide">
+                <figure class="nr-figure">
+                    <img src="./assets/crop-waste-harvesting.png" alt="Exploded isometric mapping restaurant food waste in the Milli Reasürans passage, marking what can and cannot become bioplastic" width="1107" height="2386" loading="lazy" decoding="async">
+                    <figcaption><span>Urban Harvesting</span> Tracing waste flows from neighbouring establishments and classifying what can become bioplastic.</figcaption>
+                </figure>
+                <div>
+                    <p class="nr-lead">The first act of the archive is sorting. Not everything left on a plate can become material.</p>
+                    <table class="nr-table">
+                        <caption class="nr-visually-hidden">Food waste from four neighbouring restaurants, sorted by whether it can become bioplastic</caption>
+                        <thead>
+                            <tr><th scope="col">Source</th><th scope="col">Can become bioplastic</th><th scope="col">Cannot</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Ranchero</th>
+                                <td data-label="Can become bioplastic">Corn, beans, potato, onion, cucumber, tomatoes, lettuce, bell pepper</td>
+                                <td data-label="Cannot" class="nr-no">Basil, mint, parsley, spinach, red pepper, avocado, olive, cheese, sour cream</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Lavie Cafe</th>
+                                <td data-label="Can become bioplastic">Oranges, apples, wheat, rice</td>
+                                <td data-label="Cannot" class="nr-no">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">MidPoint</th>
+                                <td data-label="Can become bioplastic">Beans, bread</td>
+                                <td data-label="Cannot" class="nr-no">Tea, coffee</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Salt Bae</th>
+                                <td data-label="Can become bioplastic">Rice, potatoes</td>
+                                <td data-label="Cannot" class="nr-no">Meat</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
-            <!-- Recipes Flowchart & Urban Harvesting Showcase -->
-            <div class="recipes-showcase-grid">
-                <div class="recipe-diagram-card zoomable-image-container" onclick="openLightbox('./assets/crop-recipes-flowchart.png', 'How to Make Bioplastics?: Matrix flowchart showing spatial stations and fabrication pathways for Sugar, Cellulose, Protein, and Starch recipes.')">
-                    <div>
-                        <span class="caption-tag">FABRICATION STATION MATRIX</span>
-                        <h4 style="font-size: 1rem; margin-top: 4px;">Chemical Pathways &amp; Equipment Stations</h4>
-                        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">Mapping the journey of raw kitchen scraps through Cleaning Stations, Main Stations, Homogenizing Stoves, Molding Areas, and Drying Shelves.</p>
-                    </div>
-                    <div class="recipe-img-wrap">
-                        <img src="./assets/crop-recipes-flowchart.png" alt="How to Make Bioplastics Matrix Flowchart" loading="lazy" decoding="async">
-                    </div>
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
+            <div class="nr-split nr-space">
+                <div>
+                    <span class="nr-kicker">Four recipes</span>
+                    <table class="nr-table">
+                        <caption class="nr-visually-hidden">The steps of the four bioplastic recipes</caption>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Sugar</th>
+                                <td data-label="Steps">Squeeze fruit residues and separate liquid sugars, dilute with water, mix, heat, mold, dry.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Cellulose</th>
+                                <td data-label="Steps">Dry, grind, separate the cellulose, mix, heat and homogenize, mold, dry.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Protein</th>
+                                <td data-label="Steps">Filter, coagulate with acid, mix, heat and thicken, homogenize, mold, dry.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Starch</th>
+                                <td data-label="Steps">Clean, grate or blend, boil, strain, dry briefly, mix, heat, mold, dry.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-
-                <div class="recipe-diagram-card zoomable-image-container" onclick="openLightbox('./assets/crop-waste-harvesting.png', 'Urban Food Waste Harvesting Diagram: Mapping restaurant waste collection in Milli Reasürans passage and bio-transformable classification.')">
-                    <div>
-                        <span class="caption-tag">URBAN HARVESTING INFRASTRUCTURE</span>
-                        <h4 style="font-size: 1rem; margin-top: 4px;">Nişantaşı Restaurant Scrap Typology</h4>
-                        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">Exploded isometric analysis tracing waste flows from neighbouring establishments, classifying organic substrates that can yield architectural biopolymers.</p>
-                    </div>
-                    <div class="recipe-img-wrap">
-                        <img src="./assets/crop-waste-harvesting.png" alt="Urban Food Waste Harvesting Diagram" loading="lazy" decoding="async">
-                    </div>
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-            </div>
-
-            <!-- Restaurant Sourcing Table -->
-            <div class="harvest-table-card">
-                <div class="harvest-table-header">
-                    <span>MİLLİ REASÜRANS NEIGHBORHOOD HARVESTING NETWORK</span>
-                    <span style="font-size: 0.72rem; color: var(--accent-bio); font-weight: 700;">DAILY PASSAGE CIRCUIT</span>
-                </div>
-                <div class="harvest-grid">
-                    <div class="harvest-item">
-                        <span class="harvest-restaurant">LAVIE CAFE</span>
-                        <span class="harvest-scraps">Oranges, apples, citrus rinds, wheat scraps, and cooked rice &rarr; <em>Sugar &amp; Starch Substrates</em></span>
-                    </div>
-                    <div class="harvest-item">
-                        <span class="harvest-restaurant">RANCHERO</span>
-                        <span class="harvest-scraps">Corn, tomatoes, cucumber, lettuce, bell peppers, sour cream, basil, mint, parsley, onions, garlic &rarr; <em>Cellulose &amp; Protein</em></span>
-                    </div>
-                    <div class="harvest-item">
-                        <span class="harvest-restaurant">MIDPOINT</span>
-                        <span class="harvest-scraps">Used tea leaves, espresso coffee grounds, bean hulls, stale artisanal bread &rarr; <em>Cellulose &amp; Color Tints</em></span>
-                    </div>
-                    <div class="harvest-item">
-                        <span class="harvest-restaurant">SALTBAE</span>
-                        <span class="harvest-scraps">Cooked rice, bone/marrow broth residues, protein collagen scraps &rarr; <em>Structural Protein &amp; Starch Binders</em></span>
-                    </div>
-                </div>
+                <figure class="nr-figure">
+                    <img src="./assets/crop-recipes-flowchart.png" alt="How to make bioplastics: flowchart of stations and steps for sugar, cellulose, protein and starch recipes" width="1335" height="1947" loading="lazy" decoding="async">
+                    <figcaption><span>How to Make Bioplastics</span> Each recipe moves through the cleaning station, main station, stove, molding area and drying shelves.</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- TEMPORAL DEGRADATION & OPACITY LIFECYCLE SECTION -->
+        <!-- 03 · TIME -->
         <section id="decay-cycle" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
-                <span class="sec-title">TEMPORAL DEGRADATION &amp; OPACITY LIFECYCLE</span>
+                <span class="sec-title">The skin keeps time</span>
             </div>
+            <p class="nr-lead">Here time is visible. A panel tells its age through light: how clear it is, how stiff, how dark.</p>
 
-            <!-- 4 Optical Degradation Stages -->
-            <div class="opacity-timeline-grid">
-                <div class="opacity-stage-card stage-1">
-                    <div class="opacity-swatch">10 &ndash; 30% OPACITY</div>
-                    <div class="stage-info">
-                        <span class="stage-week">0 &ndash; 1 WEEK &bull; NEWLY PREPARED</span>
-                        <span class="stage-title">Translucent &amp; Pliant</span>
-                        <p class="stage-desc">Freshly cast bioplastic skin. High optical transparency, flexible tensile response, radiant surface sheen, and soft citrus aroma.</p>
-                    </div>
-                </div>
+            <ol class="nr-ages">
+                <li>
+                    <div class="nr-swatch" style="--age: 0.1;" aria-hidden="true"></div>
+                    <span class="nr-kicker">0&ndash;1 week</span>
+                    <h3>New</h3>
+                    <p>Very clear and flexible, with a slight shine.</p>
+                    <span class="nr-opacity">10&ndash;30% opacity</span>
+                </li>
+                <li>
+                    <div class="nr-swatch" style="--age: 0.3;" aria-hidden="true"></div>
+                    <span class="nr-kicker">1&ndash;3 weeks</span>
+                    <h3>Starting to age</h3>
+                    <p>Becomes less transparent; the texture hardens slightly.</p>
+                    <span class="nr-opacity">30&ndash;50% opacity</span>
+                </li>
+                <li>
+                    <div class="nr-swatch" style="--age: 0.55;" aria-hidden="true"></div>
+                    <span class="nr-kicker">3&ndash;6 weeks</span>
+                    <h3>Mid-age</h3>
+                    <p>The surface is more matte and stiff. Small cracks may form.</p>
+                    <span class="nr-opacity">50&ndash;70% opacity</span>
+                </li>
+                <li>
+                    <div class="nr-swatch" style="--age: 0.82;" aria-hidden="true"></div>
+                    <span class="nr-kicker">6+ weeks</span>
+                    <h3>Old</h3>
+                    <p>Nearly opaque and darker. The material feels dry and fragile.</p>
+                    <span class="nr-opacity">70&ndash;90% opacity</span>
+                </li>
+            </ol>
 
-                <div class="opacity-stage-card stage-2">
-                    <div class="opacity-swatch">30 &ndash; 50% OPACITY</div>
-                    <div class="stage-info">
-                        <span class="stage-week">1 &ndash; 3 WEEKS &bull; INITIAL CURING</span>
-                        <span class="stage-title">Hardening Membrane</span>
-                        <p class="stage-desc">Moisture evaporates into the passage air. Texture hardens, transparency drops, and diffuse golden amber shadows appear inside.</p>
-                    </div>
-                </div>
+            <figure class="nr-figure">
+                <img src="./assets/crop-decay-stages-physical.png" alt="Common bioplastic decay process, the regular programme, and three physical specimens: newly prepared, fully dried and decayed" width="2357" height="1366" loading="lazy" decoding="async">
+                <figcaption><span>Physical Specimen Tracking</span> Newly prepared, fully dried, decayed. As the bioplastic decays its permeability first decreases, then increases; it shrinks, hardens, loses flexibility and darkens.</figcaption>
+            </figure>
 
-                <div class="opacity-stage-card stage-3">
-                    <div class="opacity-swatch">50 &ndash; 70% OPACITY</div>
-                    <div class="stage-info">
-                        <span class="stage-week">3 &ndash; 6 WEEKS &bull; ACTIVE WEATHERING</span>
-                        <span class="stage-title">Matte &amp; Micro-Fissuring</span>
-                        <p class="stage-desc">Stiffened surface loses elasticity. Deepening terracotta tone with fine micro-cracks reacting to foot traffic, humidity, and touch.</p>
-                    </div>
-                </div>
-
-                <div class="opacity-stage-card stage-4">
-                    <div class="opacity-swatch">70 &ndash; 90% OPACITY</div>
-                    <div class="stage-info">
-                        <span class="stage-week">6+ WEEKS &bull; TERMINAL OBSOLESCENCE</span>
-                        <span class="stage-title">Fragile &amp; Organic Harvest</span>
-                        <p class="stage-desc">Nearly opaque, desiccated, and dark umber. Panels begin curling and fracturing, harvested for composting or re-cooking into new panels.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Physical Specimen Degradation Banner -->
-            <div class="physical-specimen-card zoomable-image-container" onclick="openLightbox('./assets/crop-decay-stages-physical.png', 'Physical Bioplastic Specimen Lifecycle: Photographic tracking of newly prepared green gel, fully dried amber disk, and terminal decayed brown specimen.')">
-                <div class="physical-specimen-text">
-                    <span class="caption-tag">EMPIRICAL MATERIAL RESEARCH</span>
-                    <h3>Physical Specimen Degradation Tracking</h3>
-                    <p>
-                        Photographic macro-investigation of bioplastic discs tested under ambient gallery conditions:
-                    </p>
-                    <p>
-                        <strong>1. Newly Prepared:</strong> Saturated emerald gel disc with 95% moisture content.<br>
-                        <strong>2. Fully Dried:</strong> Translucent amber lens with 40% volumetric shrinkage and firm flexural strength.<br>
-                        <strong>3. Decayed:</strong> Desiccated umber relic with crystalline surface cracks, ready for re-grinding into new biopolymer mixtures.
-                    </p>
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-                <img src="./assets/crop-decay-stages-physical.png" alt="Physical Bioplastic Degradation Timeline" class="physical-specimen-img" loading="lazy" decoding="async">
-            </div>
+            <blockquote class="nr-pull">
+                <p>The change in opacity creates a natural timeline for how each zone is used. The function of the space transforms with the material.</p>
+            </blockquote>
         </section>
 
-        <!-- SPATIAL AXONOMETRIC & TECTONIC ASSEMBLY SECTION -->
+        <!-- 04 · STRUCTURE -->
         <section id="tectonics" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
-                <span class="sec-title">SPATIAL AXONOMETRIC &amp; TECTONIC ASSEMBLY</span>
+                <span class="sec-title">A skeleton that stays</span>
             </div>
+            <p class="nr-lead">The steel grid works like a skeleton and the bioplastic like skin. When the skin breaks or changes, the skeleton shows again; new pieces and patches are added, and construction never ends.</p>
 
-            <!-- Central Exploded Axonometric Card -->
-            <div class="tectonics-hero-card zoomable-image-container" onclick="openLightbox('./assets/crop-exploded-axonometric.png', 'Exploded Axonometric Assembly: Amphitheatre wire ceiling, public waste triage chute, stepped amphitheatre seating, and research laboratories.')">
-                <div class="visual-card-footer">
-                    <span class="caption-tag">CENTRAL TECTONIC SYSTEM</span>
-                    <h3 style="font-size: 1.25rem;">Spatial Hierarchy &amp; Public Circulation Framework</h3>
-                    <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                        The architectural volume weaves vertically through the Reasürans passage. Pedestrians deposit waste at street level into public sorting chutes. Below, an amphitheatre forms a public lecture and gathering venue surrounded by drying shelves, while research laboratories and live-work accommodation occupy the lowest levels.
-                    </p>
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-                <div class="tectonics-img-wrap">
-                    <img src="./assets/crop-exploded-axonometric.png" alt="Exploded Axonometric Overview" loading="lazy" decoding="async">
-                </div>
-            </div>
+            <figure class="nr-figure">
+                <img src="./assets/crop-grid-tectonics.png" alt="1/10 grid axonometric, 1/5 wire connection detail and a model photograph of the material wall" width="924" height="791" loading="lazy" decoding="async">
+                <figcaption><span>1/10 Grid &middot; 1/5 Connection Detail</span> Modular wire cells hold individual bioplastic pieces, each tagged with its material and date.</figcaption>
+            </figure>
 
-            <!-- Tectonic Sub-Cards Grid -->
-            <div class="tectonics-grid-sub">
-                <div class="tectonic-sub-card zoomable-image-container" onclick="openLightbox('./assets/crop-grid-tectonics.png', '1/10 Grid Axonometric, 1/5 Wire Connection Detail & Physical Model Photos: Standardized wire cube cells holding curing bioplastic skins.')">
-                    <div>
-                        <span class="caption-tag">1/10 GRID &bull; 1/5 CONNECTION DETAIL</span>
-                        <h4 style="font-size: 0.98rem; margin-top: 4px;">Wire Cube Scaffolding &amp; Model Proofs</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">Modular wire grid assembly allowing individual bioplastic specimens to slide into coded library slots with chronological date tags.</p>
-                    </div>
-                    <img src="./assets/crop-grid-tectonics.png" alt="1/10 Grid Axonometric and 1/5 Detail" class="tectonic-sub-img" loading="lazy" decoding="async">
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-
-                <div class="tectonic-sub-card zoomable-image-container" onclick="openLightbox('./assets/crop-drying-section-1-20.png', '1/20 Section: Drying Shelves, Material Library, and Natural Cross-Ventilation Airflow saturated with fruit aromas.')">
-                    <div>
-                        <span class="caption-tag">1/20 SECTION DETAIL</span>
-                        <h4 style="font-size: 0.98rem; margin-top: 4px;">Drying Shelves &amp; Microclimatic Airflow</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">Open-air drying racks harness passage stack currents to cure freshly molded bioplastics while diffusing natural citrus scents throughout the building.</p>
-                    </div>
-                    <img src="./assets/crop-drying-section-1-20.png" alt="1/20 Section Drying Shelves" class="tectonic-sub-img" loading="lazy" decoding="async">
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-
-                <div class="tectonic-sub-card zoomable-image-container" onclick="openLightbox('./assets/crop-library-drying-diagram.png', 'Material Library and Drying Shelves Axonometric Diagram: Public observation terrace and perforated drying racks.')">
-                    <div>
-                        <span class="caption-tag">MATERIAL LIBRARY DIAGRAM</span>
-                        <h4 style="font-size: 0.98rem; margin-top: 4px;">Visible Degradation Archive</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">Positioned directly opposite amphitheatre seating, allowing visitors to visually inspect aging bioplastic tiles during lectures and performances.</p>
-                    </div>
-                    <img src="./assets/crop-library-drying-diagram.png" alt="Material Library Diagram" class="tectonic-sub-img" loading="lazy" decoding="async">
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
-
-                <div class="tectonic-sub-card zoomable-image-container" onclick="openLightbox('./assets/crop-workspace-axonometric.png', 'Workspace Wire Assembly Station & Public Waste Bins Axonometric: Tool benches for bending wire hangers and testing samples.')">
-                    <div>
-                        <span class="caption-tag">FABRICATION WORKSPACE</span>
-                        <h4 style="font-size: 0.98rem; margin-top: 4px;">Wire Assembly &amp; Waste Chutes</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">Hands-on benches equipped with wire benders, pliers, and hanging vices for public participants crafting custom bioplastic frames.</p>
-                    </div>
-                    <img src="./assets/crop-workspace-axonometric.png" alt="Workspace Axonometric" class="tectonic-sub-img" loading="lazy" decoding="async">
-                    <span class="zoom-hint">[ CLICK TO EXPAND ↗ ]</span>
-                </div>
+            <div class="nr-pair nr-space">
+                <figure class="nr-figure">
+                    <img src="./assets/crop-drying-section-1-20.png" alt="1/20 section through the drying shelves and material library with air flow" width="1291" height="993" loading="lazy" decoding="async">
+                    <figcaption><span>1/20 Section &middot; Drying Shelves</span> Air moving through the open shelves cures new pieces and fills the interior with the smell of the fruit and vegetables they were made from.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/crop-library-drying-diagram.png" alt="Axonometric diagram of the material library and drying shelves" width="1191" height="1440" loading="lazy" decoding="async">
+                    <figcaption><span>Material Library</span> Samples are displayed facing the amphitheatre, so people sitting there can watch the materials age.</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- ARCHITECTURAL DRAWINGS & PERSPECTIVES SECTION -->
-        <section id="drawings" class="project-section">
+        <!-- 05 · PUBLIC LIFE -->
+        <section id="experience" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
-                <span class="sec-title">ARCHITECTURAL DRAWINGS &amp; PERSPECTIVES</span>
+                <span class="sec-title">An archive of actions</span>
+            </div>
+            <p class="nr-lead">Anyone walking through the passage can drop food waste into the public bins, sit in the amphitheatre, join a workshop, touch a panel and leave a mark. Those reactions become part of the archive.</p>
+
+            <figure class="nr-figure">
+                <img src="./assets/crop-exploded-axonometric.png" alt="Exploded axonometric: amphitheatre ceiling, public and private waste bins, workshop labs, material library, drying shelves and accommodation" width="3045" height="1784" loading="lazy" decoding="async">
+                <figcaption><span>Spatial Hierarchy &amp; Public Circulation</span> Waste dropped in the passage travels to the lowest floor to be sorted. The amphitheatre answers the lack of public seating around Reas&uuml;rans and looks onto production; workshop labs sit beneath it, with four researchers&rsquo; rooms, a kitchen and living space alongside.</figcaption>
+            </figure>
+
+            <figure class="nr-figure nr-space">
+                <img src="./assets/crop-facade-render.png" alt="Facade view: people walking beside a glowing bioplastic grid wall in the passage" width="1539" height="894" loading="lazy" decoding="async">
+                <figcaption><span>Facade View &middot; Passage Urban Interface</span> Red and amber biopolymer panels light the passage with warm, uneven colour.</figcaption>
+            </figure>
+
+            <div class="nr-pair nr-space">
+                <figure class="nr-figure">
+                    <img src="./assets/crop-ceiling-render.png" alt="Looking up at bioplastic sheets hung over the amphitheatre" width="1340" height="745" loading="lazy" decoding="async">
+                    <figcaption><span>Amphitheatre Wire Ceiling</span> Suspended bioplastic sheets shade the stepped seating while casting changing daylight patterns below.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/crop-render-view-a.png" alt="View A: visitors overlooking the amphitheatre beside the material wall" width="933" height="707" loading="lazy" decoding="async">
+                    <figcaption><span>View A &middot; Overlook</span> Passers-by look down into the multi-level archive beside the waste collection point.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/crop-render-view-b.png" alt="View B: the material library aisle and drying shelves" width="918" height="526" loading="lazy" decoding="async">
+                    <figcaption><span>View B &middot; Archive Aisle</span> Researchers and visitors move along tagged bioplastic pieces as they degrade.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/crop-workspace-axonometric.png" alt="Axonometric of the wire workspace above the public waste bins" width="993" height="1638" loading="lazy" decoding="async">
+                    <figcaption><span>Wire Workspace &amp; Waste Bins</span> A small bench with pliers, mini vises and wire benders for bending frames that hang new samples.</figcaption>
+                </figure>
             </div>
 
-            <!-- Floor Plans & Technical Sections Grid -->
-            <div class="drawings-grid">
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-plans-ground-mezzanine.png" alt="1/100 Ground and Mezzanine Plans" loading="lazy" decoding="async">
-                    </div>
-                </div>
+            <figure class="nr-figure nr-space">
+                <img src="./assets/crop-renders-workshops.png" alt="Views C, D and E: amphitheatre, workshop lab and cooking station under the steps" width="1492" height="1072" loading="lazy" decoding="async">
+                <figcaption><span>Views C, D, E &middot; Labs, Cooking &amp; Civic Forum</span> Each weekly workshop explores a new topic, such as molding, coloring or decay.</figcaption>
+            </figure>
 
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-plan-sublevel-5-20.png" alt="1/100 Sub-Level Plan" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-section-aa.png" alt="1/100 Section AA'" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-section-bb.png" alt="1/100 Section BB'" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-detail-plan-section-1-50.png" alt="1/50 Plan and Section CC'" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <div class="drawing-item">
-                    <div class="drawing-frame">
-                        <img src="./assets/crop-facade-elevation.png" alt="1/100 Facade Elevation" loading="lazy" decoding="async">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Realistic Perspectives & Renders Showcase -->
-            <div class="renders-gallery-grid">
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-facade-render.png', 'Facade View Render: Pedestrians walking alongside the glowing bioplastic screen wall in Milli Reasürans passage.')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">FACADE VIEW</span>
-                        <span class="render-gal-title">Passage Urban Interface</span>
-                        <span class="render-gal-desc">Translucent red and amber biopolymer panels illuminating the Nişantaşı arcade corridor with warm organic light.</span>
-                    </div>
-                    <img src="./assets/crop-facade-render.png" alt="Facade View Render" loading="lazy" decoding="async">
-                </div>
-
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-ceiling-render.png', 'Ceiling of the Amphitheatre Render: Looking upward at hung bioplastic tensile membranes filtering natural skylight.')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">TENSILE CANOPY</span>
-                        <span class="render-gal-title">Amphitheatre Wire Ceiling</span>
-                        <span class="render-gal-desc">Suspended bioplastic catenary sheets shading the stepped seating while casting living daylight patterns below.</span>
-                    </div>
-                    <img src="./assets/crop-ceiling-render.png" alt="Ceiling Render" loading="lazy" decoding="async">
-                </div>
-
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-render-view-a.png', 'View A Render: Public waste collection bins overlooking the central amphitheatre below.')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">VIEW A &bull; OVERLOOK</span>
-                        <span class="render-gal-title">Public Waste Chutes &amp; Void</span>
-                        <span class="render-gal-desc">Pedestrians look down into the multi-level archive while depositing sorted kitchen waste into collection bins.</span>
-                    </div>
-                    <img src="./assets/crop-render-view-a.png" alt="View A Render" loading="lazy" decoding="async">
-                </div>
-
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-render-view-b.png', 'View B Render: Material library aisle and open-air drying shelves with researchers cataloging samples.')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">VIEW B &bull; ARCHIVE AISLE</span>
-                        <span class="render-gal-title">Material Library &amp; Drying Racks</span>
-                        <span class="render-gal-desc">Researchers and visitors interact with thousands of tagged bioplastic tiles undergoing natural degradation.</span>
-                    </div>
-                    <img src="./assets/crop-render-view-b.png" alt="View B Render" loading="lazy" decoding="async">
-                </div>
-
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-renders-workshops.png', 'Views C, D, E Renders: Amphitheatre civic gathering (View C), Workshop Lab 1 (View D), and cooking station under steps (View E).')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">VIEWS C, D, E &bull; WORKSHOP SPACES</span>
-                        <span class="render-gal-title">Labs, Cooking &amp; Civic Forum</span>
-                        <span class="render-gal-desc">Weekly public masterclasses, thermal biopolymer cooking beneath amphitheatre stairs, and vibrant communal gathering.</span>
-                    </div>
-                    <img src="./assets/crop-renders-workshops.png" alt="Views C, D, E Renders" loading="lazy" decoding="async">
-                </div>
-
-                <div class="render-gal-card zoomable-image-container" onclick="openLightbox('./assets/crop-atmosphere-collage.png', 'Atmosphere Collage: Curators and pedestrians handling monumental curing bioplastic skins in the sunlit atrium.')">
-                    <div class="render-gal-info">
-                        <span class="render-gal-tag">ATMOSPHERE COLLAGE</span>
-                        <span class="render-gal-title">Tactile Ephemerality in Space</span>
-                        <span class="render-gal-desc">Celebrates the tactile relationship between human hands, falling daylight, and living architectural matter.</span>
-                    </div>
-                    <img src="./assets/crop-atmosphere-collage.png" alt="Atmosphere Collage" loading="lazy" decoding="async">
-                </div>
-            </div>
+            <blockquote class="nr-pull">
+                <p>This is not an archive of objects, but of actions, relationships, and slow transformations.</p>
+            </blockquote>
         </section>
 
-        <!-- FULL JURY PRESENTATION BOARDS SECTION -->
-        <section id="boards" class="project-section">
+        <!-- 06 · DRAWINGS -->
+        <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
-                <span class="sec-title">MASTER PRESENTATION BOARDS // COMPETITION &amp; STUDIO</span>
+                <span class="sec-title">Architectural drawings</span>
             </div>
-
-            <p class="boards-intro">
-                Unified competition presentation board (awarded 2nd Place at im2025 National Interior Design Students Awards) followed by the four full studio sheets:
-            </p>
-
-            <div class="boards-showcase-grid">
-                <figure class="master-board-card">
-                    <div class="visual-card-footer">
-                        <span class="caption-tag">COMPETITION BOARD // im2025 2ND PLACE</span>
-                        <span class="caption-text">Unified A0 competition presentation consolidating site waste mapping, bioplastic recipes, plans, sections, exploded axonometric, 1/50 fabrication workflow, 1/20 &amp; 1/5 joinery details, and interior renders</span>
-                    </div>
-                    <div style="border: 1px solid #e4e4e0; background: #ffffff;">
-                        <img src="./assets/bio-decay-competition-board-a0.jpg" alt="Bio-Decay Unified A0 Competition Board (im2025 2nd Place)" loading="lazy" decoding="async">
-                    </div>
-                </figure>
-
-                <figure class="master-board-card">
-                    <div class="visual-card-footer">
-                        <span class="caption-tag">STUDIO SHEET 01 / 04</span>
-                        <span class="caption-text">Origin inquiry, restaurant waste mapping, 4-recipe chemistry matrix (Sugar, Cellulose, Protein, Starch), facade elevation, and physical specimen decay tracking</span>
-                    </div>
-                    <div style="border: 1px solid #e4e4e0; background: #ffffff;">
-                        <img src="./assets/sheet-1.png" alt="Bio-Decay Presentation Sheet 01" loading="lazy" decoding="async">
-                    </div>
-                </figure>
-
-                <figure class="master-board-card">
-                    <div class="visual-card-footer">
-                        <span class="caption-tag">STUDIO SHEET 02 / 04</span>
-                        <span class="caption-text">Central deconstructed axonometric, 1/10 wire grid joinery, 1/5 connection detail, 1/20 airflow section, perspective section, and exterior/canopy renders</span>
-                    </div>
-                    <div style="border: 1px solid #e4e4e0; background: #ffffff;">
-                        <img src="./assets/sheet-2.png" alt="Bio-Decay Presentation Sheet 02" loading="lazy" decoding="async">
-                    </div>
-                </figure>
-
-                <figure class="master-board-card">
-                    <div class="visual-card-footer">
-                        <span class="caption-tag">STUDIO SHEET 03 / 04</span>
-                        <span class="caption-text">Floor plans at &plusmn;0.00 and -2.20, longitudinal and transverse sections AA' &amp; BB', and interior renders of amphitheatre, labs, and cooking stations</span>
-                    </div>
-                    <div style="border: 1px solid #e4e4e0; background: #ffffff;">
-                        <img src="./assets/sheet-3.png" alt="Bio-Decay Presentation Sheet 03" loading="lazy" decoding="async">
-                    </div>
-                </figure>
-
-                <figure class="master-board-card">
-                    <div class="visual-card-footer">
-                        <span class="caption-tag">STUDIO SHEET 04 / 04</span>
-                        <span class="caption-text">Monolithic 3D section perspective, 4-stage opacity transformation (10% to 90%), subterranean -5.20 plan, and 1/50 fabrication workflow</span>
-                    </div>
-                    <div style="border: 1px solid #e4e4e0; background: #ffffff;">
-                        <img src="./assets/sheet-4.png" alt="Bio-Decay Presentation Sheet 04" loading="lazy" decoding="async">
-                    </div>
-                </figure>
+            <div class="nr-pair">
+                <figure class="nr-figure"><img src="./assets/crop-plans-ground-mezzanine.png" alt="1/100 Ground and Mezzanine Plans" width="1473" height="2470" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-detail-plan-section-1-50.png" alt="1/50 Plan and Section CC'" width="2283" height="3226" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-plan-sublevel-5-20.png" alt="1/100 Sub-Level Plan" width="1886" height="1638" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-site-plan.png" alt="1/200 Site Plan" width="1489" height="894" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-section-aa.png" alt="1/100 Section AA'" width="1580" height="710" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-section-bb.png" alt="1/100 Section BB'" width="1580" height="663" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-facade-elevation.png" alt="1/100 Facade Elevation" width="1813" height="906" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/crop-perspective-section.png" alt="Perspective Section" width="1737" height="944" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
-        
-
+        <!-- 07 · BOARDS -->
+        <section id="boards" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">07</span>
+                <span class="sec-title">Presentation boards</span>
+            </div>
+            <figure class="nr-figure">
+                <img src="./assets/bio-decay-competition-board-a0.jpg" alt="Bio-Decay Unified A0 Competition Board (im2025 2nd Place)" loading="lazy" decoding="async">
+                <figcaption><span>Competition Board &middot; im2025 2nd Place</span> Unified A0 presentation: site waste mapping, bioplastic recipes, plans, sections, exploded axonometric, 1/50 fabrication workflow, 1/20 &amp; 1/5 joinery details and interior renders.</figcaption>
+            </figure>
+            <div class="nr-pair nr-space">
+                <figure class="nr-figure">
+                    <img src="./assets/sheet-1.png" alt="Bio-Decay Presentation Sheet 01" loading="lazy" decoding="async">
+                    <figcaption><span>Studio Sheet 01 / 04</span> Origin inquiry, waste mapping, four-recipe matrix, facade elevation and specimen decay tracking.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/sheet-2.png" alt="Bio-Decay Presentation Sheet 02" loading="lazy" decoding="async">
+                    <figcaption><span>Studio Sheet 02 / 04</span> Exploded axonometric, 1/10 grid and 1/5 connection details, 1/20 airflow section, perspective section and renders.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/sheet-3.png" alt="Bio-Decay Presentation Sheet 03" loading="lazy" decoding="async">
+                    <figcaption><span>Studio Sheet 03 / 04</span> Plans at &plusmn;0.00 and -2.20, sections AA' and BB', and interior renders.</figcaption>
+                </figure>
+                <figure class="nr-figure">
+                    <img src="./assets/sheet-4.png" alt="Bio-Decay Presentation Sheet 04" loading="lazy" decoding="async">
+                    <figcaption><span>Studio Sheet 04 / 04</span> 3D section perspective, four-stage opacity transformation, -5.20 plan and 1/50 fabrication workflow.</figcaption>
+                </figure>
+            </div>
+        </section>
     </main>
-
-    <!-- Fullscreen Lightbox Modal -->
-    <div id="lightbox-modal" class="lightbox-modal hidden" onclick="closeLightbox(event)">
-        <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close image">&times;</button>
-        <div class="lightbox-content-box" onclick="event.stopPropagation()">
-            <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed Architectural Drawing" onclick="closeLightbox(event)" decoding="async">
-            <p id="lightbox-caption" class="lightbox-caption"></p>
-        </div>
-    </div>
 
     <!-- Interactive Script -->
     <script src="../project-cursor.js?v=20261126-authorship-v1"></script>
