@@ -127,6 +127,17 @@ html body .nr-pull p {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
 }
 
+/* Two views stacked beside one tall diagram */
+.nr-split-views {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.nr-stack {
+    display: grid;
+    gap: 24px;
+}
+
 .nr-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
