@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=20261129-stage">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261126-folio-v3">
     <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
     <script>
@@ -34,7 +34,7 @@
         };
     </script>
 </head>
-<body class="project-detail-body" style="--proj-color: #16a34a; --proj-rgb: 22, 163, 74; --proj-accent2: #0284c7; --proj-accent2-rgb: 2, 132, 199;">
+<body class="project-detail-body" style="--proj-color: #1e3a5f; --proj-rgb: 30, 58, 95; --proj-accent2: #2563eb; --proj-accent2-rgb: 37, 99, 235;">
     <!-- Blueprint Grid Background -->
     <div class="blueprint-bg"></div>
 
@@ -54,9 +54,9 @@
             </div>
             <nav class="section-quicklinks">
                 <a href="#overview">OVERVIEW</a>
-                <a href="#pillars">RESEARCH PILLARS</a>
-                <a href="#collective-archive">COLLECTIVE STAGE</a>
-                <a href="#all-traces">TRACE DIRECTORY</a>
+                <a href="#collective-archive">DRAWING</a>
+                <a href="#pillars">METHOD</a>
+                <a href="#all-traces">TRACES</a>
             </nav>
         </div>
     </header>
@@ -133,16 +133,65 @@
             </div>
         </section>
 
-        <!-- RESEARCH PILLARS -->
-        <section id="pillars" class="manifesto-section">
+        <!-- YOUR PRESENCE: the visitor's own trace, live -->
+        <section class="ywh-presence" id="presence" aria-label="Your presence">
+            <div class="ywh-presence-text">
+                <span class="ywh-label"><span class="ywh-dot" aria-hidden="true"></span>Your presence</span>
+                <p class="ywh-presence-line" id="ywh-presence-line" aria-live="polite">You have not left a trace yet.</p>
+                <p class="ywh-presence-note">With your consent, anonymous cursor movements, pauses and clicks are saved to the open collective archive. Nothing you type is recorded.</p>
+            </div>
+            <dl class="ywh-readout">
+                <div><dt>Points</dt><dd id="ywh-points">0</dd></div>
+                <div><dt>Pauses</dt><dd id="ywh-pauses">0</dd></div>
+                <div><dt>Time</dt><dd id="ywh-time">0:00</dd></div>
+            </dl>
+            <div class="ywh-presence-actions">
+                <button type="button" class="ywh-btn ywh-btn-solid" id="ywh-primary">Agree &amp; record</button>
+                <button type="button" class="ywh-btn ywh-btn-text" id="ywh-secondary" hidden>Stop recording</button>
+            </div>
+        </section>
+
+        <!-- THE SHARED DRAWING -->
+        <section id="collective-archive" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">01</span>
-                <h2 class="section-title">RESEARCH PILLARS &amp; METHOD</h2>
+                <h2 class="section-title">The Shared Drawing</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="ywh-toolbar">
+                <div class="ywh-tabs" id="ywh-stage-tabs" role="group" aria-label="Which drawings to layer">
+                    <button type="button" class="ywh-tab" data-era="ALL" aria-pressed="true">All drawings</button>
+                    <button type="button" class="ywh-tab" data-era="CURRENT" aria-pressed="false">This website</button>
+                    <button type="button" class="ywh-tab" data-era="LEGACY" aria-pressed="false">Earlier website</button>
+                </div>
+                <button type="button" class="ywh-btn ywh-btn-text" id="ywh-download-stage" disabled>Download PNG &darr;</button>
+            </div>
+
+            <figure class="ywh-stage">
+                <canvas id="collective-canvas-overlay" role="img" aria-label="Visitor drawings layered on top of each other. Each one can also be opened from the trace directory below."></canvas>
+                <div class="ywh-stage-state" id="ywh-stage-state">
+                    <span id="ywh-stage-message">Gathering traces&hellip;</span>
+                    <button type="button" class="ywh-btn" id="ywh-retry" hidden>Try again</button>
+                </div>
+            </figure>
+            <div class="ywh-caption">
+                <span>Hover a line to isolate one visitor. Click to replay it.</span>
+                <span id="collective-stats-text"></span>
+            </div>
+        </section>
+
+        <!-- METHOD -->
+        <section id="pillars" class="manifesto-section">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Research Pillars &amp; Method</h2>
                 <div class="section-line"></div>
             </div>
 
             <div class="pillars-grid">
                 <div class="pillar-card">
+                    <svg class="ywh-glyph" viewBox="0 0 120 48" aria-hidden="true"><path d="M4 36C18 34 24 14 40 16" style="stroke-width:5"/><path d="M40 16C56 18 62 30 116 10"/><circle class="halo" cx="40" cy="16" r="13"/><circle class="core" cx="40" cy="16" r="5"/></svg>
                     <span class="pillar-index">PILLAR 01 // KINETICS</span>
                     <h3 class="pillar-title">Dwell Density &amp; Velocity</h3>
                     <p class="pillar-desc">
@@ -150,218 +199,80 @@
                     </p>
                 </div>
                 <div class="pillar-card">
+                    <svg class="ywh-glyph" viewBox="0 0 120 48" aria-hidden="true"><path d="M4 40C30 8 70 46 116 14" opacity=".18"/><path d="M4 30C36 44 66 2 116 28" opacity=".42"/><path d="M4 14C34 6 78 44 116 36"/></svg>
                     <span class="pillar-index">PILLAR 02 // PALIMPSEST</span>
                     <h3 class="pillar-title">Collective Layering</h3>
                     <p class="pillar-desc">
-                        Every visitor trace contributes to a shared <span class="vocab-term">palimpsest<span class="vocab-tip"><span class="vocab-ipa">/ˈpæl.ɪmp.sest/</span> <span class="vocab-def">layered surface showing traces of earlier presence</span></span></span>. Hundreds of past trajectories superimpose in real-time, charting unplanned corridors of interest across the portfolio.
+                        Every visitor trace contributes to a shared <span class="vocab-term" tabindex="0">palimpsest<span class="vocab-tip"><span class="vocab-ipa">/ˈpæl.ɪmp.sest/</span> <span class="vocab-def">layered surface showing traces of earlier presence</span></span></span>. Hundreds of past trajectories superimpose in real-time, charting unplanned corridors of interest across the portfolio.
                     </p>
                 </div>
                 <div class="pillar-card">
+                    <svg class="ywh-glyph" viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40"/><path d="M10 34C18 8 28 40 38 14"/><path class="click" d="M31 31h8M35 27v8"/></svg>
                     <span class="pillar-index">PILLAR 03 // ARTIFACT</span>
                     <h3 class="pillar-title">Vector-to-PNG Persistence</h3>
                     <p class="pillar-desc">
-                        Each session is rendered into a clean, standardized 1:1 drawing artifact. Recording date, duration, and <span class="vocab-term">spatial vectors<span class="vocab-tip"><span class="vocab-ipa">/ˈspeɪ.ʃəl ˈvek.tərz/</span> <span class="vocab-def">directional movement coordinates on screen</span></span></span>, each trace is permanently preserved in the open directory.
+                        Each session is rendered into a clean, standardized 1:1 drawing artifact. Recording date, duration, and <span class="vocab-term" tabindex="0">spatial vectors<span class="vocab-tip"><span class="vocab-ipa">/ˈspeɪ.ʃəl ˈvek.tərz/</span> <span class="vocab-def">directional movement coordinates on screen</span></span></span>, each trace is permanently preserved in the open directory.
                     </p>
                 </div>
             </div>
+            <ul class="ywh-legend" aria-label="How to read the drawings">
+                <li><i class="ywh-key ywh-key-line" aria-hidden="true"></i>Line &mdash; movement</li>
+                <li><i class="ywh-key ywh-key-halo" aria-hidden="true"></i>Halo &mdash; pause</li>
+                <li><i class="ywh-key ywh-key-click" aria-hidden="true"></i>Cross &mdash; click</li>
+                <li><i class="ywh-key ywh-key-live" aria-hidden="true"></i>Green point &mdash; you, now</li>
+            </ul>
         </section>
 
-        <!-- COLLECTIVE TRACE ARCHIVE CANVAS -->
-        <section id="collective-archive" class="manifesto-section">
-            <div class="section-head">
-                <span class="section-num">02</span>
-                <h2 class="section-title">COLLECTIVE STAGE</h2>
-                <div class="section-line"></div>
-            </div>
-
-            <div class="collective-container">
-                <div class="collective-header-bar">
-                    <div class="collective-title-group">
-                        <span class="collective-tag">// LIVING COLLECTIVE PALIMPSEST</span>
-                        <p class="collective-desc">Real-time superposition of all registered visitor trajectories across the website viewport, revealing collective attention flows and shared hesitations.</p>
-                    </div>
-                    <div class="collective-stats-badge">
-                        <span class="live-pulse-dot"></span>
-                        <span id="collective-stats-text">CONNECTING TO ARCHIVE...</span>
-                    </div>
-                </div>
-
-                <!-- Temporal View Switcher -->
-                <div class="collective-era-switch-bar">
-                    <span class="era-switch-label">VIEW ERA:</span>
-                    <div class="era-switch-group">
-                        <button type="button" class="era-tab-btn active" data-era="CURRENT">
-                            <span>⚡ CURRENT ARCHIVE (RECENT SESSIONS)</span>
-                        </button>
-                        <button type="button" class="era-tab-btn" data-era="ALL">
-                            <span>✦ ALL DRAWINGS SUPERIMPOSED</span>
-                        </button>
-                        <button type="button" class="era-tab-btn" data-era="LEGACY">
-                            <span>📁 PREVIOUS WEBSITE ARCHIVE (≤ 2026)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Collective Drawing Stage -->
-                <div class="collective-stage" id="collective-stage">
-                    <span class="stage-corner-mark scm-tl">+</span>
-                    <span class="stage-corner-mark scm-tr">+</span>
-                    <span class="stage-corner-mark scm-bl">+</span>
-                    <span class="stage-corner-mark scm-br">+</span>
-                    <span class="stage-watermark" id="stage-watermark-label">SHARED TRACES &bull; YOU WERE HERE.</span>
-                    <canvas id="collective-canvas-overlay" width="1200" height="520"></canvas>
-                </div>
-
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 12px;">
-                    <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
-                        Tip: Hover or drag to see how different people moved through the space.
-                    </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button id="btn-re-render-collective" class="btn-trace-action">RE-RENDER</button>
-                        <button id="btn-download-collective" class="btn-trace-action btn-png-download">&darr; DOWNLOAD COMPOSITE PNG</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- INDIVIDUAL REGISTERED TRACES DIRECTORY -->
+        <!-- TRACE DIRECTORY -->
         <section id="all-traces" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">03</span>
-                <h2 class="section-title">SAVED TRACE DIRECTORY</h2>
+                <h2 class="section-title">Saved Trace Directory</h2>
                 <div class="section-line"></div>
             </div>
 
-            <!-- Filter & Sort Controls -->
-            <div class="archive-controls-row">
-                <div class="filter-group">
-                    <span class="filter-label">FILTER YEAR:</span>
-                    <select id="filter-year" class="archive-select">
-                        <option value="ALL">ALL YEARS</option>
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                    </select>
-
-                    <span class="filter-label">MONTH:</span>
-                    <select id="filter-month" class="archive-select">
-                        <option value="ALL">ALL MONTHS</option>
-                        <option value="01">01 / JAN</option>
-                        <option value="02">02 / FEB</option>
-                        <option value="03">03 / MAR</option>
-                        <option value="04">04 / APR</option>
-                        <option value="05">05 / MAY</option>
-                        <option value="06">06 / JUN</option>
-                        <option value="07">07 / JUL</option>
-                        <option value="08">08 / AUG</option>
-                        <option value="09">09 / SEP</option>
-                        <option value="10">10 / OCT</option>
-                        <option value="11">11 / NOV</option>
-                        <option value="12">12 / DEC</option>
-                    </select>
-
-                    <span class="filter-label">SORT:</span>
-                    <select id="filter-sort" class="archive-select">
-                        <option value="NEWEST" selected>NEWEST FIRST (NEWEST &rarr; TRACE_0001)</option>
-                        <option value="OLDEST">OLDEST FIRST (TRACE_0001 &rarr; NEWEST)</option>
-                        <option value="MOST_POINTS">MOST POINTS</option>
-                    </select>
+            <div class="ywh-toolbar">
+                <div class="ywh-tabs" id="ywh-directory-tabs" role="group" aria-label="Website version">
+                    <button type="button" class="ywh-tab" data-era="CURRENT" aria-pressed="true">This website <sup id="ywh-count-current"></sup></button>
+                    <button type="button" class="ywh-tab" data-era="LEGACY" aria-pressed="false">Earlier website <sup id="ywh-count-legacy"></sup></button>
                 </div>
-
-                <div class="traces-count-total" id="traces-count-pill">
-                    RETRIEVING TRACES...
+                <div class="ywh-selects">
+                    <label class="ywh-select"><span>Month</span><select id="ywh-month"><option value="ALL">All</option></select></label>
+                    <label class="ywh-select"><span>Sort</span>
+                        <select id="ywh-sort">
+                            <option value="NEWEST">Newest</option>
+                            <option value="OLDEST">Oldest</option>
+                            <option value="MOST_POINTS">Most points</option>
+                        </select>
+                    </label>
                 </div>
             </div>
 
-            <!-- Current Website Participatory Sessions -->
-            <div class="traces-era-block" id="current-traces-block">
-                <div class="traces-era-header">
-                    <div class="era-header-left">
-                        <span class="live-pulse-dot"></span>
-                        <h3 class="era-block-title">RECENT SESSIONS (2026)</h3>
-                        <span class="era-block-tag">CURRENT SESSIONS</span>
-                    </div>
-                    <span class="era-count-pill" id="current-traces-count-pill">0 SESSIONS</span>
-                </div>
-                <div class="traces-grid" id="current-traces-grid">
-                    <div class="current-empty-state">
-                        Loading trace drawings...
-                    </div>
-                </div>
-            </div>
-
-            <!-- Legacy Website Archive Dossier Folder (<= 08.10.2026) -->
-            <div class="traces-archive-folder folder-collapsed" id="legacy-archive-folder">
-                <div class="folder-header" id="folder-toggle-btn" role="button" tabindex="0" aria-expanded="false">
-                    <div class="folder-header-left">
-                        <div class="folder-tab-badge">📁 ARCHIVE // PREVIOUS SESSIONS</div>
-                        <h3 class="folder-title">PREVIOUS WEBSITE DRAWINGS (≤ 2026)</h3>
-                        <p class="folder-subtitle">Drawings saved during the earlier version of the website.</p>
-                    </div>
-                    <div class="folder-header-right">
-                        <span class="folder-meta-pill" id="legacy-traces-count-pill">RETRIEVING...</span>
-                        <div class="folder-toggle-indicator">
-                            <span class="toggle-icon">+</span>
-                            <span class="toggle-text">OPEN FOLDER</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="folder-body" id="legacy-folder-body">
-                    <!-- Preserved Collective Palimpsest for Legacy Website Era ONLY -->
-                    <div class="legacy-palimpsest-card">
-                        <div class="legacy-palimpsest-header">
-                            <div class="l-info">
-                                <span class="l-badge">PRESERVED COMPOSITE</span>
-                                <h4 class="l-title">PREVIOUS WEBSITE COMPOSITE DRAWING</h4>
-                                <p class="l-desc">Layered drawings from the earlier portfolio archive.</p>
-                            </div>
-                            <div class="l-actions">
-                                <button id="btn-download-legacy-collective" class="btn-trace-action btn-png-download">&darr; DOWNLOAD COMPOSITE PNG (1920&times;1200)</button>
-                            </div>
-                        </div>
-                        <div class="legacy-canvas-stage">
-                            <span class="stage-corner-mark scm-tl">+</span>
-                            <span class="stage-corner-mark scm-tr">+</span>
-                            <span class="stage-corner-mark scm-bl">+</span>
-                            <span class="stage-corner-mark scm-br">+</span>
-                            <span class="stage-watermark">PREVIOUS WEBSITE ARCHIVE (≤ 2026)</span>
-                            <canvas id="legacy-collective-canvas" width="1200" height="460"></canvas>
-                        </div>
-                    </div>
-
-                    <!-- Legacy Individual Traces Grid inside the Folder -->
-                    <div class="folder-grid-header">
-                        <span class="folder-grid-label">INDIVIDUAL ARCHIVED DRAWINGS &bull; PREVIOUS WEBSITE</span>
-                    </div>
-                    <div class="traces-grid" id="legacy-traces-grid">
-                        <div class="traces-loading-state">
-                            Loading previous trace records...
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="ywh-grid" id="ywh-grid"></div>
+            <p class="ywh-empty" id="ywh-empty">Gathering traces&hellip;</p>
+            <button type="button" class="ywh-btn ywh-more" id="ywh-more" hidden>Show more</button>
         </section>
-
-        
     </main>
 
-    <!-- LIGHTBOX MODAL FOR TRACE INSPECTION -->
-    <div class="trace-modal-backdrop" id="trace-modal">
-        <div class="trace-modal-box">
-            <div class="trace-modal-header">
-                <div class="modal-trace-num" id="modal-trace-num">TRACE_0000</div>
-                <button class="btn-close-trace-modal" id="btn-close-modal" aria-label="Close modal">&times;</button>
+    <!-- TRACE VIEWER -->
+    <div class="ywh-modal" id="trace-modal" hidden>
+        <div class="ywh-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-trace-num">
+            <div class="ywh-modal-head">
+                <h3 class="ywh-modal-title" id="modal-trace-num">TRACE_0000</h3>
+                <button type="button" class="ywh-btn ywh-btn-text" id="btn-close-modal">Close &times;</button>
             </div>
-            <div class="trace-modal-canvas-wrap">
-                <canvas id="modal-trace-canvas" width="700" height="700"></canvas>
-            </div>
-            <div class="trace-modal-foot">
-                <div class="modal-trace-meta-tags" id="modal-trace-meta">
-                    DATE: -- &bull; TIME: -- &bull; POINTS: --
+            <p class="ywh-modal-meta" id="modal-trace-meta"></p>
+            <canvas id="modal-trace-canvas" width="700" height="700" role="img" aria-label="Drawing of one visit"></canvas>
+            <div class="ywh-progress" aria-hidden="true"><span id="ywh-progress-bar"></span></div>
+            <div class="ywh-modal-foot">
+                <div>
+                    <button type="button" class="ywh-btn ywh-btn-solid" id="ywh-replay">Replay visit</button>
+                    <button type="button" class="ywh-btn ywh-btn-text" id="modal-download-btn">Download PNG &darr;</button>
                 </div>
-                <button id="modal-download-btn" class="btn-trace-action btn-png-download">
-                    &darr; DOWNLOAD PNG
-                </button>
+                <div>
+                    <button type="button" class="ywh-btn ywh-btn-text" id="ywh-prev" aria-label="Previous trace">&larr; Prev</button>
+                    <button type="button" class="ywh-btn ywh-btn-text" id="ywh-next" aria-label="Next trace">Next &rarr;</button>
+                </div>
             </div>
         </div>
     </div>
@@ -369,541 +280,7 @@
     <!-- Main Navigation Scripts & Website-Wide Tracker Engine -->
     <script src="../project-cursor.js?v=20261126-authorship-v1"></script>
     <script src="../project-related.js?v=20261126-folio-v1" defer></script>
-    <script src="../../assets/traces-tracker.js?v=20261113-v2" defer></script>
-
-    <!-- Project Page Orchestration Script -->
-    <script>
-        (function() {
-            'use strict';
-
-            let allTraces = [];
-            let filteredTraces = [];
-            let selectedModalTrace = null;
-
-            window.collectiveEraMode = 'CURRENT';
-
-            // 2. Fetch All Traces from Cloud Firebase Firestore
-            async function loadTracesArchive() {
-                const currentGrid = document.getElementById('current-traces-grid');
-                const legacyGrid = document.getElementById('legacy-traces-grid');
-                const statsText = document.getElementById('collective-stats-text');
-
-                // Wait until YouWereHereTracker is available
-                let attempts = 0;
-                while (!window.YouWereHereTracker && !window.WeWereHereTracker && attempts < 30) {
-                    await new Promise(r => setTimeout(r, 100));
-                    attempts++;
-                }
-
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (!tracker) {
-                    if (currentGrid) currentGrid.innerHTML = '<div class="traces-empty-state">Unable to load tracker module. Please refresh.</div>';
-                    if (legacyGrid) legacyGrid.innerHTML = '<div class="traces-empty-state">Unable to load tracker module.</div>';
-                    return;
-                }
-
-                try {
-                    allTraces = await tracker.fetchAllTraces();
-                    
-                    applyFilters();
-                    renderCollectiveCanvas();
-                    renderLegacyCollectiveCanvas();
-                } catch (err) {
-                    console.error('Error loading traces archive:', err);
-                    if (currentGrid) currentGrid.innerHTML = '<div class="traces-empty-state">Unable to connect to traces archive.</div>';
-                    if (legacyGrid) legacyGrid.innerHTML = '<div class="traces-empty-state">Unable to connect to traces archive.</div>';
-                }
-            }
-
-            // 3. Filter & Sort Logic
-            const filterYear = document.getElementById('filter-year');
-            const filterMonth = document.getElementById('filter-month');
-            const filterSort = document.getElementById('filter-sort');
-
-            function applyFilters() {
-                const yearVal = filterYear.value;
-                const monthVal = filterMonth.value;
-                const sortVal = filterSort.value;
-
-                filteredTraces = allTraces.filter(t => {
-                    if (yearVal !== 'ALL') {
-                        if (!t.date || !t.date.includes(yearVal)) return false;
-                    }
-                    if (monthVal !== 'ALL') {
-                        if (!t.date) return false;
-                        const parts = t.date.split('.');
-                        if (parts.length >= 2) {
-                            if (parts[1] !== monthVal) return false;
-                        } else if (!t.date.includes('/' + monthVal + '/')) {
-                            return false;
-                        }
-                    }
-                    return true;
-                });
-
-                // Sorting
-                if (sortVal === 'NEWEST') {
-                    filteredTraces.sort((a, b) => (b.started || 0) - (a.started || 0));
-                } else if (sortVal === 'OLDEST') {
-                    filteredTraces.sort((a, b) => (a.started || 0) - (b.started || 0));
-                } else if (sortVal === 'MOST_POINTS') {
-                    filteredTraces.sort((a, b) => (b.pointCount || 0) - (a.pointCount || 0));
-                }
-
-                renderTracesGrid();
-            }
-
-            filterYear.addEventListener('change', applyFilters);
-            filterMonth.addEventListener('change', applyFilters);
-            filterSort.addEventListener('change', applyFilters);
-
-            // 4. Create Trace Card Element
-            function createTraceCardElement(trace) {
-                const card = document.createElement('div');
-                card.className = 'trace-card';
-                if (trace.id) card.setAttribute('data-trace-id', trace.id);
-
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                const active = tracker ? tracker.getTrace() : null;
-                const isActive = (active && active.id === trace.id) || trace.isActiveSession;
-
-                if (isActive) {
-                    card.classList.add('trace-card-active-session');
-                }
-
-                const thumbWrap = document.createElement('div');
-                thumbWrap.className = 'trace-card-thumb-wrap';
-
-                const canvas = document.createElement('canvas');
-                canvas.className = 'trace-card-canvas';
-                canvas.width = 400;
-                canvas.height = 400;
-                thumbWrap.appendChild(canvas);
-
-                if (tracker) {
-                    const temp = tracker.renderToCanvas(trace, 400, 400);
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(temp, 0, 0);
-                }
-
-                thumbWrap.addEventListener('click', () => openInspectModal(trace));
-
-                const body = document.createElement('div');
-                body.className = 'trace-card-body';
-                const ptsCount = trace.pointCount || (trace.points ? trace.points.length : 0);
-
-                body.innerHTML = `
-                    <div class="trace-card-topline">
-                        <span class="trace-card-id">${trace.traceNumber || 'TRACE'}</span>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            ${isActive ? '<span class="trace-card-live-tag"><span class="live-pulse-dot"></span> LIVE</span>' : ''}
-                            <span class="trace-card-pts">${ptsCount.toLocaleString()} pts</span>
-                        </div>
-                    </div>
-                    <div class="trace-card-meta">
-                        <span>DATE: ${trace.date || '-'}</span>
-                        <span>TIME: ${trace.time || '-'}</span>
-                    </div>
-                    <div class="trace-card-foot">
-                        <button class="btn-trace-action btn-inspect">[ INSPECT ]</button>
-                        <button class="btn-trace-action btn-png-download btn-card-download">&darr; PNG</button>
-                    </div>
-                `;
-
-                body.querySelector('.btn-inspect').addEventListener('click', () => openInspectModal(trace));
-                body.querySelector('.btn-card-download').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const t = window.YouWereHereTracker || window.WeWereHereTracker;
-                    if (t) t.downloadAsPNG(trace);
-                });
-
-                card.appendChild(thumbWrap);
-                card.appendChild(body);
-                return card;
-            }
-
-            // Real-Time Active Trace Synchronizer
-            let lastSyncLiveTime = 0;
-            function syncActiveTraceLive() {
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (!tracker) return;
-                const active = tracker.getTrace();
-                if (!active || !active.id || !active.points) return;
-
-                const now = Date.now();
-                if (now - lastSyncLiveTime < 180) return; // Smooth throttle
-                lastSyncLiveTime = now;
-
-                // 1. Sync data in allTraces
-                let match = allTraces.find(t => t.id === active.id);
-                if (match) {
-                    match.points = active.points;
-                    match.pointCount = active.points.length;
-                    match.dwells = active.dwells;
-                    match.clicks = active.clicks;
-                } else if (active.points.length > 0) {
-                    // Active trace not yet in allTraces: insert it into current era!
-                    const activeItem = {
-                        id: active.id,
-                        traceNumber: active.traceNumber || ('TRACE_' + String(allTraces.length + 1).padStart(4, '0')),
-                        date: active.date,
-                        time: active.time,
-                        started: active.started,
-                        pointCount: active.points.length,
-                        points: active.points,
-                        dwells: active.dwells,
-                        clicks: active.clicks,
-                        isActiveSession: true
-                    };
-                    allTraces.push(activeItem);
-                    applyFilters();
-                    return;
-                }
-
-                // 2. Sync Card DOM
-                const activeCard = document.querySelector(`.trace-card[data-trace-id="${active.id}"]`);
-                if (activeCard) {
-                    const ptsEl = activeCard.querySelector('.trace-card-pts');
-                    if (ptsEl) ptsEl.textContent = `${active.points.length.toLocaleString()} pts`;
-
-                    const canvas = activeCard.querySelector('.trace-card-canvas');
-                    if (canvas) {
-                        const temp = tracker.renderToCanvas(active, 400, 400);
-                        const ctx = canvas.getContext('2d');
-                        ctx.clearRect(0, 0, 400, 400);
-                        ctx.drawImage(temp, 0, 0);
-                    }
-                }
-
-                // 3. Sync Modal if open & inspecting active trace
-                if (selectedModalTrace && selectedModalTrace.id === active.id) {
-                    const modalMeta = document.getElementById('modal-trace-meta');
-                    const modalCanvas = document.getElementById('modal-trace-canvas');
-                    if (modalMeta) {
-                        modalMeta.textContent = `DATE: ${active.date || '-'}  •  TIME: ${active.time || '-'}  •  POINTS: ${active.points.length.toLocaleString()} (LIVE)`;
-                    }
-                    if (modalCanvas) {
-                        const temp = tracker.renderToCanvas(active, 700, 700);
-                        const ctx = modalCanvas.getContext('2d');
-                        ctx.clearRect(0, 0, 700, 700);
-                        ctx.drawImage(temp, 0, 0);
-                    }
-                }
-            }
-
-            window.addEventListener('traces:live_point', syncActiveTraceLive);
-            setInterval(syncActiveTraceLive, 1000);
-
-            // 5. Render Trace Grids (Separated into Current Sessions & Legacy Dossier Folder)
-            function renderTracesGrid() {
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                const currentGrid = document.getElementById('current-traces-grid');
-                const legacyGrid = document.getElementById('legacy-traces-grid');
-                const countPill = document.getElementById('traces-count-pill');
-                const currentCountPill = document.getElementById('current-traces-count-pill');
-                const legacyCountPill = document.getElementById('legacy-traces-count-pill');
-
-                if (!tracker) return;
-
-                const currentList = filteredTraces.filter(t => !tracker.isLegacyTrace(t));
-                const legacyList = filteredTraces.filter(t => tracker.isLegacyTrace(t));
-
-                if (countPill) {
-                    countPill.textContent = `${filteredTraces.length} OF ${allTraces.length} TRACES (${currentList.length} CURRENT / ${legacyList.length} ARCHIVE FOLDER)`;
-                }
-
-                // A. Render Current Era Sessions
-                if (currentGrid) {
-                    currentGrid.innerHTML = '';
-                    if (currentList.length === 0) {
-                        currentGrid.innerHTML = `
-                            <div class="current-empty-state">
-                                No sessions recorded in this section yet.<br>
-                                If you choose to participate, your drawing will appear here.
-                            </div>
-                        `;
-                    } else {
-                        currentList.forEach(trace => currentGrid.appendChild(createTraceCardElement(trace)));
-                    }
-                }
-                if (currentCountPill) {
-                    currentCountPill.textContent = `${currentList.length} SESSIONS`;
-                }
-
-                // B. Render Legacy Archive Folder Traces (<= 08.10.2026)
-                if (legacyGrid) {
-                    legacyGrid.innerHTML = '';
-                    if (legacyList.length === 0) {
-                        legacyGrid.innerHTML = '<div class="traces-empty-state">No archived traces match the selected filters.</div>';
-                    } else {
-                        legacyList.forEach(trace => legacyGrid.appendChild(createTraceCardElement(trace)));
-                    }
-                }
-                if (legacyCountPill) {
-                    legacyCountPill.textContent = `${legacyList.length} ARCHIVED DRAWINGS`;
-                }
-
-                // C. Render Legacy Collective Palimpsest inside the folder
-                renderLegacyCollectiveCanvas();
-            }
-
-            // 6. Legacy Collective Canvas Rendering (Preserved Historical Drawings)
-            function renderLegacyCollectiveCanvas() {
-                const canvas = document.getElementById('legacy-collective-canvas');
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (!canvas || !tracker) return;
-
-                const parent = canvas.parentElement;
-                const rect = parent ? parent.getBoundingClientRect() : canvas.getBoundingClientRect();
-                const displayW = Math.max(300, Math.round(rect.width || canvas.clientWidth || 1200));
-                const displayH = Math.max(200, Math.round(rect.height || canvas.clientHeight || 460));
-
-                const legacyTraces = tracker.getLegacyTraces(allTraces);
-                tracker.renderCollectivePalimpsest(canvas, legacyTraces, {
-                    width: displayW,
-                    height: displayH,
-                    dpr: Math.min(window.devicePixelRatio || 1, 2),
-                    title: 'PREVIOUS WEBSITE ARCHIVE (≤ 2026)',
-                    excludeActive: true
-                });
-            }
-
-            // 7. Collective Overlay Canvas Rendering
-            function renderCollectiveCanvas() {
-                const canvas = document.getElementById('collective-canvas-overlay');
-                const statsText = document.getElementById('collective-stats-text');
-                const watermarkLabel = document.getElementById('stage-watermark-label');
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (!canvas || !tracker) return;
-
-                const parent = canvas.parentElement;
-                const rect = parent ? parent.getBoundingClientRect() : canvas.getBoundingClientRect();
-                const displayW = Math.max(300, Math.round(rect.width || canvas.clientWidth || 1200));
-                const displayH = Math.max(200, Math.round(rect.height || canvas.clientHeight || 520));
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-                if (window.collectiveEraMode === 'LEGACY') {
-                    const legacyList = tracker.getLegacyTraces(allTraces);
-                    const pts = legacyList.reduce((sum, t) => sum + (t.pointCount || (t.points ? t.points.length : 0)), 0);
-                    tracker.renderCollectivePalimpsest(canvas, legacyList, {
-                        width: displayW,
-                        height: displayH,
-                        dpr: dpr,
-                        title: 'PREVIOUS WEBSITE ARCHIVE (≤ 2026)',
-                        excludeActive: true
-                    });
-                    if (statsText) statsText.textContent = `${legacyList.length} ARCHIVED DRAWINGS • ${pts.toLocaleString()} PTS (PREVIOUS ARCHIVE)`;
-                    if (watermarkLabel) watermarkLabel.textContent = 'PREVIOUS WEBSITE ARCHIVE (≤ 2026)';
-                } else if (window.collectiveEraMode === 'CURRENT') {
-                    const currentList = tracker.getCurrentTraces(allTraces);
-                    const pts = currentList.reduce((sum, t) => sum + (t.pointCount || (t.points ? t.points.length : 0)), 0);
-                    tracker.renderCollectivePalimpsest(canvas, currentList, {
-                        width: displayW,
-                        height: displayH,
-                        dpr: dpr,
-                        title: 'RECENT WEBSITE SESSIONS (2026)'
-                    });
-                    if (statsText) statsText.textContent = `${currentList.length} SESSIONS • ${pts.toLocaleString()} PTS`;
-                    if (watermarkLabel) watermarkLabel.textContent = 'RECENT SESSIONS • YOU WERE HERE.';
-                } else {
-                    const totalPoints = allTraces.reduce((sum, t) => sum + (t.pointCount || (t.points ? t.points.length : 0)), 0);
-                    tracker.renderCollectivePalimpsest(canvas, allTraces, {
-                        width: displayW,
-                        height: displayH,
-                        dpr: dpr,
-                        title: 'YOU WERE HERE. // SHARED DRAWINGS'
-                    });
-                    if (statsText) statsText.textContent = `${allTraces.length} DRAWINGS • ${totalPoints.toLocaleString()} PTS TOTAL`;
-                    if (watermarkLabel) watermarkLabel.textContent = 'SHARED DRAWINGS • YOU WERE HERE.';
-                }
-            }
-
-            // Window resize handler for crisp, stretch-free rendering
-            let resizeTimeout;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(() => {
-                    renderCollectiveCanvas();
-                    renderLegacyCollectiveCanvas();
-                }, 120);
-            });
-
-            // Re-render button
-            document.getElementById('btn-re-render-collective').addEventListener('click', renderCollectiveCanvas);
-
-            // Temporal Era Switcher Buttons
-            document.querySelectorAll('.era-tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.era-tab-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const era = btn.getAttribute('data-era');
-                    window.collectiveEraMode = era;
-                    renderCollectiveCanvas();
-
-                    // If user selects LEGACY era, expand the folder automatically if closed
-                    if (era === 'LEGACY') {
-                        if (archiveFolder && archiveFolder.classList.contains('folder-collapsed')) {
-                            archiveFolder.classList.remove('folder-collapsed');
-                            const iconEl = folderToggleBtn ? folderToggleBtn.querySelector('.toggle-icon') : null;
-                            const textEl = folderToggleBtn ? folderToggleBtn.querySelector('.toggle-text') : null;
-                            if (iconEl) iconEl.textContent = '−';
-                            if (textEl) textEl.textContent = 'COLLAPSE FOLDER';
-                            if (folderToggleBtn) folderToggleBtn.setAttribute('aria-expanded', 'true');
-                            setTimeout(renderLegacyCollectiveCanvas, 40);
-                        }
-                    }
-                });
-            });
-
-            // Archive Folder Accordion Toggle
-            const folderToggleBtn = document.getElementById('folder-toggle-btn');
-            const archiveFolder = document.getElementById('legacy-archive-folder');
-            if (folderToggleBtn && archiveFolder) {
-                const toggleFolder = () => {
-                    const isCollapsed = archiveFolder.classList.toggle('folder-collapsed');
-                    const iconEl = folderToggleBtn.querySelector('.toggle-icon');
-                    const textEl = folderToggleBtn.querySelector('.toggle-text');
-                    if (iconEl) iconEl.textContent = isCollapsed ? '+' : '−';
-                    if (textEl) textEl.textContent = isCollapsed ? 'OPEN FOLDER' : 'COLLAPSE FOLDER';
-                    folderToggleBtn.setAttribute('aria-expanded', !isCollapsed);
-                    if (!isCollapsed) {
-                        setTimeout(renderLegacyCollectiveCanvas, 40);
-                    }
-                };
-
-                folderToggleBtn.addEventListener('click', toggleFolder);
-                folderToggleBtn.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleFolder();
-                    }
-                });
-            }
-
-            // Download Main Stage Composite as High-Resolution PNG
-            document.getElementById('btn-download-collective').addEventListener('click', () => {
-                const offscreen = document.createElement('canvas');
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (!tracker) return;
-
-                let exportList = allTraces;
-                let exportOptions = { width: 1920, height: 1200, dpr: 1 };
-                let exportFilename = 'YOU_WERE_HERE_COMPOSITE.png';
-
-                if (window.collectiveEraMode === 'LEGACY') {
-                    exportList = tracker.getLegacyTraces(allTraces);
-                    exportOptions.title = 'PREVIOUS WEBSITE ARCHIVE (≤ 2026)';
-                    exportOptions.excludeActive = true;
-                    exportFilename = 'YOU_WERE_HERE_PREVIOUS_ARCHIVE.png';
-                } else if (window.collectiveEraMode === 'CURRENT') {
-                    exportList = tracker.getCurrentTraces(allTraces);
-                    exportOptions.title = 'RECENT WEBSITE SESSIONS (2026)';
-                    exportFilename = 'YOU_WERE_HERE_RECENT_SESSIONS.png';
-                }
-
-                tracker.renderCollectivePalimpsest(offscreen, exportList, exportOptions);
-                offscreen.toBlob(blob => {
-                    if (!blob) return;
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = exportFilename;
-                    document.body.appendChild(a);
-                    a.click();
-                    setTimeout(() => {
-                        a.remove();
-                        URL.revokeObjectURL(url);
-                    }, 1000);
-                }, 'image/png');
-            });
-
-            // Download Legacy Website Composite PNG from inside the folder
-            const btnDlLegacy = document.getElementById('btn-download-legacy-collective');
-            if (btnDlLegacy) {
-                btnDlLegacy.addEventListener('click', () => {
-                    const offscreen = document.createElement('canvas');
-                    const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                    if (!tracker) return;
-                    const legacyList = tracker.getLegacyTraces(allTraces);
-                    tracker.renderCollectivePalimpsest(offscreen, legacyList, {
-                        width: 1920,
-                        height: 1200,
-                        dpr: 1,
-                        title: 'PREVIOUS WEBSITE ARCHIVE (≤ 2026)',
-                        excludeActive: true
-                    });
-                    offscreen.toBlob(blob => {
-                        if (!blob) return;
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `YOU_WERE_HERE_PREVIOUS_ARCHIVE.png`;
-                        document.body.appendChild(a);
-                        a.click();
-                        setTimeout(() => {
-                            a.remove();
-                            URL.revokeObjectURL(url);
-                        }, 1000);
-                    }, 'image/png');
-                });
-            }
-
-            // 6. Inspection Modal
-            const modal = document.getElementById('trace-modal');
-            const modalClose = document.getElementById('btn-close-modal');
-            const modalCanvas = document.getElementById('modal-trace-canvas');
-            const modalTitle = document.getElementById('modal-trace-num');
-            const modalMeta = document.getElementById('modal-trace-meta');
-            const modalDownloadBtn = document.getElementById('modal-download-btn');
-
-            function openInspectModal(trace) {
-                selectedModalTrace = trace;
-                modalTitle.textContent = trace.traceNumber || 'TRACE';
-                const ptsCount = trace.pointCount || (trace.points ? trace.points.length : 0);
-                modalMeta.textContent = `DATE: ${trace.date || '-'}  •  TIME: ${trace.time || '-'}  •  POINTS: ${ptsCount.toLocaleString()}`;
-
-                const tracker = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (tracker) {
-                    const temp = tracker.renderToCanvas(trace, 700, 700);
-                    const ctx = modalCanvas.getContext('2d');
-                    ctx.clearRect(0, 0, 700, 700);
-                    ctx.drawImage(temp, 0, 0);
-                }
-
-                modal.classList.add('active');
-            }
-
-            function closeModal() {
-                modal.classList.remove('active');
-                selectedModalTrace = null;
-            }
-
-            modalClose.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-
-            modalDownloadBtn.addEventListener('click', () => {
-                const t = window.YouWereHereTracker || window.WeWereHereTracker;
-                if (selectedModalTrace && t) {
-                    t.downloadAsPNG(selectedModalTrace);
-                }
-            });
-
-            // ESC key closes modal
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal.classList.contains('active')) {
-                    closeModal();
-                }
-            });
-
-            // Start initialization once DOM is ready
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', loadTracesArchive);
-            } else {
-                loadTracesArchive();
-            }
-        })();
-    </script>
+    <script src="../../assets/traces-tracker.js?v=20261129-v3" defer></script>
+    <script src="./stage.js?v=20261129-v1" defer></script>
 </body>
 </html>
