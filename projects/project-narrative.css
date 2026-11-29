@@ -42,7 +42,7 @@ html body .nr-figure figcaption {
     color: var(--nr-muted);
 }
 
-.nr-figure figcaption span,
+.nr-figure figcaption > span:first-child,
 .nr-kicker {
     display: block;
     margin-bottom: 4px;
