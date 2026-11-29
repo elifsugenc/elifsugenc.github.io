@@ -653,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "EMEK MUSEUM",
         "BIO-DECAY",
         "STRAY",
-        "BAJO LA FRESCA"
+        "YOU WERE HERE."
     ]);
 
     const SELECTED_PROJECT_IDS = new Set([
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'stray',
         'the-earthen',
         'bio-decay',
-        'bajo-la-fresca'
+        'you-were-here'
     ]);
 
     let hasEgIntroPulsed = false;
@@ -3166,7 +3166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             question: 'What remains of the movements we forget in the attention economy?',
             img: './assets/you-were-here-cover.png',
             url: './projects/you-were-here/',
-            isCluster: false,
+            isCluster: true,
             star: 'Unseen Star',
             disciplines: ['Interactive & Simulation', 'Spatial Design']
         },
@@ -3214,7 +3214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             question: 'How do you highlight beauty without stealing its spotlight?',
             img: './assets/bajo-la-fresca-hero.jpg',
             url: './projects/bajo-la-fresca/',
-            isCluster: true,
+            isCluster: false,
             star: 'Unseen Star',
             disciplines: ['Spatial Design', 'Exhibition Design', 'Bio-Material & Ecological']
         },
@@ -3286,7 +3286,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { type: 'alcyone' },                             // (0, 0)
         { type: 'project', id: 'emek-museum' },          // (1, 0) #1 newest
         { type: 'project', id: 'the-earthen' },          // (2, 0) #6
-        { type: 'project', id: 'bajo-la-fresca' },        // (3, 0)
+        { type: 'project', id: 'you-were-here' },         // (3, 0)
 
         { type: 'diagram' },                         // (0, 1) Vector Unseen Stars Plate
         { type: 'project', id: 'stray' },                 // (1, 1) #9
@@ -3298,8 +3298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { a: 'emek-museum', b: 'stray', label: 'INVISIBLE URBAN RHYTHMS', ambient: true },
         { a: 'stray', b: 'the-earthen', label: 'CARE · PAUSE · NONHUMAN AGENCY', ambient: true },
         { a: 'the-earthen', b: 'bio-decay', label: 'EARTH CYCLES · MATERIAL DECAY', ambient: true },
-        { a: 'the-earthen', b: 'bajo-la-fresca', label: 'TACTILE CRAFT · SPATIAL PRESENCE', ambient: true },
-        { a: 'bajo-la-fresca', b: 'bio-decay', label: 'CLIMATIC COMFORT · ECOLOGIES', ambient: true }
+        { a: 'stray', b: 'you-were-here', label: 'PRESENCE · TRACES · PARTICIPATION', ambient: true }
     ];
     // 4x5 Spatial Grid on See All Projects
     // Strictly ordered according to Elif's exact creation chronology:

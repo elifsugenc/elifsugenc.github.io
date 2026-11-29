@@ -59,7 +59,7 @@
             question: 'What remains of the movements we forget in the attention economy?',
             img: '../../assets/you-were-here-cover.png',
             url: '../you-were-here/',
-            isCluster: false
+            isCluster: true
         },
         'chronoclines': {
             id: 'chronoclines',
@@ -99,7 +99,7 @@
             question: 'How can we design a microclimate of care in extreme heat?',
             img: '../../assets/bajo-la-fresca-hero.jpg',
             url: '../bajo-la-fresca/',
-            isCluster: true
+            isCluster: false
         },
         'wood-weave': {
             id: 'wood-weave',
