@@ -1735,6 +1735,17 @@ html body .te-note {
     color: var(--te-ink);
 }
 
+.te-figure figcaption .te-ai {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--te-mono);
+    font-size: 0.63rem;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--te-muted);
+}
+
 /* ---------- Body / matter score ---------- */
 html body .te-score {
     width: 100%;
