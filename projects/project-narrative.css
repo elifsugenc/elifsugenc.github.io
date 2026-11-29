@@ -317,19 +317,22 @@ html body .nr-ages p {
     /* Definitions open from the paragraph's left edge so they stay on screen */
     html body .nr-lead,
     html body .nr-figure figcaption,
-    html body .nr-conditions p {
-        position: relative;
+    html body .nr-conditions p,
+    html body .editorial-col-text {
+        position: relative !important;
     }
 
     html body .nr-lead .vocab-term,
     html body .nr-figure figcaption .vocab-term,
-    html body .nr-conditions p .vocab-term {
+    html body .nr-conditions p .vocab-term,
+    html body .editorial-col-text .vocab-term {
         position: static !important;
     }
 
     html body .project-page-container .nr-lead .vocab-tip,
     html body .project-page-container .nr-figure figcaption .vocab-tip,
-    html body .project-page-container .nr-conditions .vocab-tip {
+    html body .project-page-container .nr-conditions .vocab-tip,
+    html body .project-page-container .editorial-col-text .vocab-tip {
         left: 0 !important;
         right: auto !important;
         transform: none !important;
