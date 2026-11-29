@@ -2002,7 +2002,9 @@ html body .te-system h3 {
         padding: 14px 0;
     }
 
-    html body .te-score tbody tr > * {
+    html body .te-score tbody tr > *,
+    html body .te-score tbody tr:last-child > * {
+        width: 100%;
         border: none;
         padding: 4px 0;
     }
