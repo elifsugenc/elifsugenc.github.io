@@ -314,6 +314,28 @@ html body .nr-ages p {
         position: static;
     }
 
+    /* Definitions open from the paragraph's left edge so they stay on screen */
+    html body .nr-lead,
+    html body .nr-figure figcaption,
+    html body .nr-conditions p {
+        position: relative;
+    }
+
+    html body .nr-lead .vocab-term,
+    html body .nr-figure figcaption .vocab-term,
+    html body .nr-conditions p .vocab-term {
+        position: static !important;
+    }
+
+    html body .project-page-container .nr-lead .vocab-tip,
+    html body .project-page-container .nr-figure figcaption .vocab-tip,
+    html body .project-page-container .nr-conditions .vocab-tip {
+        left: 0 !important;
+        right: auto !important;
+        transform: none !important;
+        max-width: 100% !important;
+    }
+
     html body .nr-ages {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
