@@ -18,6 +18,11 @@ html body .project-page-container {
     scroll-margin-top: 72px;
 }
 
+/* A page that opens straight into its first chapter, without a hero image */
+html body .project-page-container #mapping {
+    margin-top: 0 !important;
+}
+
 /* ---------- Figures ---------- */
 html body .nr-figure {
     margin: 0;
@@ -148,6 +153,44 @@ html body .nr-columns p {
     color: var(--nr-soft);
 }
 
+/* ---------- A large map read beside its argument ---------- */
+.nr-split-map {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.nr-sticky {
+    position: sticky;
+    top: 84px;
+}
+
+html body .nr-sticky .nr-lead {
+    margin-bottom: 24px;
+}
+
+.nr-conditions > div {
+    border-top: 1px solid var(--nr-rule);
+    padding: 14px 0;
+}
+
+html body .nr-conditions p {
+    margin: 0;
+    font-family: var(--nr-sans);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--nr-soft);
+}
+
+html body .nr-conclusion {
+    margin: 0;
+    border-top: 1px solid var(--nr-ink);
+    padding-top: 18px;
+    font-family: var(--nr-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--nr-ink);
+}
+
 /* ---------- Tables ---------- */
 html body .nr-table {
     width: 100%;
@@ -263,6 +306,10 @@ html body .nr-ages p {
     .nr-pair,
     .nr-columns {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nr-sticky {
+        position: static;
     }
 
     html body .nr-ages {

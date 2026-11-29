@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261126-folio-v3">
-    <link rel="stylesheet" href="../project-narrative.css?v=20261129">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261129-map">
     <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -54,9 +54,9 @@
                 <span class="crumb-tag">AWARD WINNER</span>
             </div>
             <nav class="section-quicklinks">
-                <a href="#overview">OVERVIEW</a>
+                <a href="#mapping">MAPPING</a>
                 <a href="#concept">ARCHIVE</a>
-                <a href="#chemistry">WASTE</a>
+                <a href="#chemistry">RECIPES</a>
                 <a href="#decay-cycle">DECAY</a>
                 <a href="#tectonics">GRID</a>
                 <a href="#experience">PUBLIC</a>
@@ -69,7 +69,7 @@
     <main class="project-page-container">
         <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
             <span class="authorship-dot" aria-hidden="true"></span>
-            <span class="authorship-text">NO AI HAS BEEN USED IN THIS PROJECT UNLESS STATED.<br>STATED: AI ASSISTED WITH THE TEXT EDITING AND LAYOUT OF THIS PAGE.</span>
+            <span class="authorship-text">NO AI HAS BEEN USED IN THIS PROJECT UNLESS STATED.<br>STATED: AI HAS BEEN USED TO REFINE THE TEXT.</span>
         </div>
 
         
@@ -85,7 +85,7 @@
                             <div class="narrative-col">
                                 <span class="editorial-col-label">Project Manifesto</span>
                                 <p class="editorial-col-text">
-                                    A living archive in the Milli Reas&uuml;rans passage that turns neighbouring food waste into bioplastic skins, then keeps a record of how they age, crack and disappear. It investigates microplastic consumption and circular bio-material systems through temporal architectural membranes.
+                                    It started with a joke video on YouTube: how much microplastic can a person eat in a single day? If microplastics hide in so much of what we eat, then, in theory, couldn&rsquo;t everything we eat be turned into plastic of its own? <em>Bio-Decay</em> takes that leap seriously, turning the food waste of the Milli Reas&uuml;rans passage into bioplastic skins that record how they age, crack and disappear.
                                 </p>
                             </div>
                             <div class="narrative-col inquiry-col">
@@ -94,7 +94,7 @@
                                     &ldquo;How many microplastics can we eat in a day?&rdquo;
                                 </blockquote>
                                 <p class="editorial-col-text sub-inquiry">
-                                    Can architecture dissolve the boundary between consumption and construction, and treat decay as something worth recording rather than preventing?
+                                    Can architecture dissolve the boundary between consumption and construction, so that what a place eats and throws away becomes a space that keeps its own record?
                                 </p>
                             </div>
                         </div>
@@ -141,16 +141,78 @@
                 </div>
             </div>
 
-            <!-- Hero Showcase Visual: 3D Section Perspective & Opacity Lifecycle -->
-            <div class="hero-visual-card">
-                <img src="./assets/crop-section-perspective-3d.png" alt="Bio-Decay 3D Section Perspective &amp; Opacity Lifecycle" class="hero-visual-img" loading="eager" decoding="async">
+        </section>
+
+        <!-- 01 · MAPPING -->
+        <section id="mapping" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">01</span>
+                <span class="sec-title">Reading the passage</span>
+            </div>
+
+            <div class="nr-split nr-split-map">
+                <figure class="nr-figure">
+                    <img src="./assets/crop-waste-harvesting.png" alt="Mapping of the Milli Reasürans passage: people, vehicles, birds, restaurants and cafes, and the food waste that can or cannot be the base of a bioplastic" width="1107" height="2386" decoding="async">
+                    <figcaption><span>Urban Harvesting Map</span> Tracing waste flows from neighbouring restaurants and caf&eacute;s through a passage full of movement.</figcaption>
+                </figure>
+                <div class="nr-sticky">
+                    <p class="nr-lead">The mapping showed a place where material, people and weather never stop arriving.</p>
+                    <div class="nr-conditions">
+                        <div>
+                            <span class="nr-kicker">Food</span>
+                            <p>Restaurants and caf&eacute;s such as Ranchero, Lavie Cafe, MidPoint and Salt Bae produce food waste every day. The raw material is already here.</p>
+                        </div>
+                        <div>
+                            <span class="nr-kicker">People</span>
+                            <p>Human circulation is intense. Everyone passing through leaves traces, intentionally or not.</p>
+                        </div>
+                        <div>
+                            <span class="nr-kicker">Weather</span>
+                            <p>The passage is highly exposed to the weather. Humidity, air and pollution keep working on every surface.</p>
+                        </div>
+                    </div>
+                    <p class="nr-conclusion">That makes it an ideal site for a space that archives itself: what people consume becomes its material, and people and weather write on it. The archive does not need to bring objects in from elsewhere.</p>
+                </div>
+            </div>
+
+            <div class="nr-space">
+                <span class="nr-kicker">Sorting the waste</span>
+                <p class="nr-lead">The map separates what can carry a bioplastic from what cannot do so on its own. The line is not absolute: tea, for example, can go into a bioplastic, but it cannot be its main substance.</p>
+                <table class="nr-table">
+                    <caption class="nr-visually-hidden">Food waste from four neighbouring restaurants, sorted by whether it can be the main ingredient of a bioplastic</caption>
+                    <thead>
+                        <tr><th scope="col">Source</th><th scope="col">Can be the main ingredient</th><th scope="col">Not as a main ingredient</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Ranchero</th>
+                            <td data-label="Can be the main ingredient">Corn, beans, potato, onion, cucumber, tomatoes, lettuce, bell pepper</td>
+                            <td data-label="Not as a main ingredient" class="nr-no">Basil, mint, parsley, spinach, red pepper, avocado, olive, cheese, sour cream</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Lavie Cafe</th>
+                            <td data-label="Can be the main ingredient">Oranges, apples, wheat, rice</td>
+                            <td data-label="Not as a main ingredient" class="nr-no">&mdash;</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">MidPoint</th>
+                            <td data-label="Can be the main ingredient">Beans, bread</td>
+                            <td data-label="Not as a main ingredient" class="nr-no">Tea, coffee</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Salt Bae</th>
+                            <td data-label="Can be the main ingredient">Rice, potatoes</td>
+                            <td data-label="Not as a main ingredient" class="nr-no">Meat</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-        <!-- 01 · THE IDEA -->
+        <!-- 02 · THE IDEA -->
         <section id="concept" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">01</span>
+                <span class="sec-index">02</span>
                 <span class="sec-title">An archive of disappearance</span>
             </div>
 
@@ -183,52 +245,14 @@
             </div>
         </section>
 
-        <!-- 02 · WASTE AND RECIPES -->
+        <!-- 03 · RECIPES -->
         <section id="chemistry" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">02</span>
-                <span class="sec-title">From the table to the panel</span>
+                <span class="sec-index">03</span>
+                <span class="sec-title">From scrap to skin</span>
             </div>
 
-            <div class="nr-split nr-split-media-wide">
-                <figure class="nr-figure">
-                    <img src="./assets/crop-waste-harvesting.png" alt="Exploded isometric mapping restaurant food waste in the Milli Reasürans passage, marking what can and cannot become bioplastic" width="1107" height="2386" loading="lazy" decoding="async">
-                    <figcaption><span>Urban Harvesting</span> Tracing waste flows from neighbouring establishments and classifying what can become bioplastic.</figcaption>
-                </figure>
-                <div>
-                    <p class="nr-lead">The first act of the archive is sorting. Not everything left on a plate can become material.</p>
-                    <table class="nr-table">
-                        <caption class="nr-visually-hidden">Food waste from four neighbouring restaurants, sorted by whether it can become bioplastic</caption>
-                        <thead>
-                            <tr><th scope="col">Source</th><th scope="col">Can become bioplastic</th><th scope="col">Cannot</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Ranchero</th>
-                                <td data-label="Can become bioplastic">Corn, beans, potato, onion, cucumber, tomatoes, lettuce, bell pepper</td>
-                                <td data-label="Cannot" class="nr-no">Basil, mint, parsley, spinach, red pepper, avocado, olive, cheese, sour cream</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Lavie Cafe</th>
-                                <td data-label="Can become bioplastic">Oranges, apples, wheat, rice</td>
-                                <td data-label="Cannot" class="nr-no">&mdash;</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">MidPoint</th>
-                                <td data-label="Can become bioplastic">Beans, bread</td>
-                                <td data-label="Cannot" class="nr-no">Tea, coffee</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Salt Bae</th>
-                                <td data-label="Can become bioplastic">Rice, potatoes</td>
-                                <td data-label="Cannot" class="nr-no">Meat</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="nr-split nr-space">
+            <div class="nr-split">
                 <div>
                     <span class="nr-kicker">Four recipes</span>
                     <table class="nr-table">
@@ -260,15 +284,20 @@
             </div>
         </section>
 
-        <!-- 03 · TIME -->
+        <!-- 04 · TIME -->
         <section id="decay-cycle" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">03</span>
+                <span class="sec-index">04</span>
                 <span class="sec-title">The skin keeps time</span>
             </div>
             <p class="nr-lead">Here time is visible. A panel tells its age through light: how clear it is, how stiff, how dark.</p>
 
-            <ol class="nr-ages">
+            <figure class="nr-figure">
+                <img src="./assets/crop-section-perspective-3d.png" alt="Bio-Decay 3D Section Perspective &amp; Opacity Lifecycle" width="2139" height="1174" loading="lazy" decoding="async">
+                <figcaption><span>3D Section Perspective</span> Four ages of the skin placed in one section of the archive.</figcaption>
+            </figure>
+
+            <ol class="nr-ages nr-space">
                 <li>
                     <div class="nr-swatch" style="--age: 0.1;" aria-hidden="true"></div>
                     <span class="nr-kicker">0&ndash;1 week</span>
@@ -309,10 +338,10 @@
             </blockquote>
         </section>
 
-        <!-- 04 · STRUCTURE -->
+        <!-- 05 · STRUCTURE -->
         <section id="tectonics" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">04</span>
+                <span class="sec-index">05</span>
                 <span class="sec-title">A skeleton that stays</span>
             </div>
             <p class="nr-lead">The steel grid works like a skeleton and the bioplastic like skin. When the skin breaks or changes, the skeleton shows again; new pieces and patches are added, and construction never ends.</p>
@@ -334,10 +363,10 @@
             </div>
         </section>
 
-        <!-- 05 · PUBLIC LIFE -->
+        <!-- 06 · PUBLIC LIFE -->
         <section id="experience" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">05</span>
+                <span class="sec-index">06</span>
                 <span class="sec-title">An archive of actions</span>
             </div>
             <p class="nr-lead">Anyone walking through the passage can drop food waste into the public bins, sit in the amphitheatre, join a workshop, touch a panel and leave a mark. Those reactions become part of the archive.</p>
@@ -381,10 +410,10 @@
             </blockquote>
         </section>
 
-        <!-- 06 · DRAWINGS -->
+        <!-- 07 · DRAWINGS -->
         <section id="drawings" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">06</span>
+                <span class="sec-index">07</span>
                 <span class="sec-title">Architectural drawings</span>
             </div>
             <div class="nr-pair">
@@ -399,10 +428,10 @@
             </div>
         </section>
 
-        <!-- 07 · BOARDS -->
+        <!-- 08 · BOARDS -->
         <section id="boards" class="project-section">
             <div class="section-badge-header">
-                <span class="sec-index">07</span>
+                <span class="sec-index">08</span>
                 <span class="sec-title">Presentation boards</span>
             </div>
             <figure class="nr-figure">
