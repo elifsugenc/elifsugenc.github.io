@@ -891,3 +891,4 @@ body.project-detail-body {
 html body .nr-figure.ml-axon { max-width: 760px; margin-left: auto; margin-right: auto; }
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }
+html body .nr-figure.ml-ceiling { max-width: 520px; margin-left: auto; margin-right: auto; }
