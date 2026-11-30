@@ -1164,3 +1164,8 @@ body.project-detail-body {
 html body .nr-figure.sg-axo { max-width: 620px; margin-left: auto; margin-right: auto; }
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }
+@media (min-width: 761px) {
+    .nr-split.sg-sketch-a { grid-template-columns: minmax(0, 17.19fr) minmax(0, 16.82fr); gap: 20px; }
+    .nr-split.sg-sketch-b { grid-template-columns: minmax(0, 14.65fr) minmax(0, 9.69fr); gap: 20px; }
+}
+html body .nr-figure.sg-sketch-toilet { max-width: 720px; margin-left: auto; margin-right: auto; }
