@@ -3360,4 +3360,7 @@ body.project-detail-body {
     color: var(--folio-indigo) !important;
 }
 
-
+/* No divider lines between chapters: space alone separates them */
+html body .project-page-container .project-section {
+    border-top: none !important;
+}
