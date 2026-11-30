@@ -10,8 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=20261130-narrative">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261126-folio-v3">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261129-views">
     <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -34,7 +35,7 @@
         };
     </script>
 </head>
-<body class="project-detail-body" style="--proj-color: #16a34a; --proj-rgb: 22, 163, 74; --proj-accent2: #d97706; --proj-accent2-rgb: 217, 119, 6;">
+<body class="project-detail-body" style="--proj-color: #16a34a; --proj-rgb: 22, 163, 74; --proj-accent2: #d97706; --proj-accent2-rgb: 217, 119, 6; --nr-accent: #a4580c;">
     <!-- Architectural Grid & Registration Marks Background -->
     <div class="blueprint-bg"></div>
 
@@ -53,10 +54,11 @@
                 <span class="crumb-tag">AWARD WINNER</span>
             </div>
             <nav class="section-quicklinks">
-                <a href="#overview">OVERVIEW</a>
-                <a href="#concept">CONCEPT</a>
+                <a href="#mapping">MAPPING</a>
                 <a href="#ritual">RITUAL</a>
-                <a href="#axonometric">STRUCTURE</a>
+                <a href="#decisions">DECISIONS</a>
+                <a href="#details">DETAILS</a>
+                <a href="#atmosphere">ATMOSPHERE</a>
                 <a href="#drawings">DRAWINGS</a>
                 <a href="#boards">BOARDS</a>
             </nav>
@@ -64,6 +66,10 @@
     </header>
 
     <main class="project-page-container">
+        <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
+            <span class="authorship-dot" aria-hidden="true"></span>
+            <span class="authorship-text">NO AI HAS BEEN USED IN THIS PROJECT UNLESS STATED.<br>STATED: AI HAS BEEN USED TO REFINE THE TEXT.</span>
+        </div>
         
         <!-- HERO SECTION -->
         <section id="overview" class="project-hero">
@@ -135,281 +141,114 @@
 
             <!-- Hero Showcase Image -->
             <div class="hero-visual-card">
-                <img src="./assets/atmosphere-collage.png" alt="Sprouting Garden Atmosphere Collage" class="hero-visual-img" loading="eager" decoding="async">
+                <img src="./assets/sg-hero.jpg" alt="Sprouting Garden Atmosphere Collage" class="hero-visual-img" loading="eager" decoding="async">
             </div>
         </section>
 
-        <!-- CONCEPT & MANIFESTO SECTION (BILINGUAL) -->
-        <section id="concept" class="project-section">
+        <section id="mapping" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
-                <span class="sec-title">CONCEPT & MANIFESTO</span>
+                <span class="sec-title">MAPPING // KUZGUNCUK</span>
             </div>
 
-            <!-- Manifesto Quotes Carousel / Cards -->
-            <div class="manifesto-grid">
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
-                    <h3>The user is not only human.</h3>
-                    <p>Architecture that recognizes trees, soil, climbing legumes, and seasonal organisms as equal inhabitants of the public realm.</p>
-                </div>
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
-                    <h3>How to settle down without chopping the trees down?</h3>
-                    <p>The timber waffle envelope curves organically around existing canopies, preserving every single trunk and root bed in the park.</p>
-                </div>
-                <div class="manifesto-card">
-                    <span class="manifesto-num">&ldquo;</span>
-                    <h3>Hide everything, but don't hide anything.</h3>
-                    <p>Services (kitchen storage, preparation, public restroom) do not form intrusive opaque volumes; they dissolve directly into the structural geometry.</p>
-                </div>
-            </div>
+            <p class="nr-lead"><em>How to settle down without chopping the trees down?</em> The site is a park near Kuzguncuk Bostanı in Üsküdar. The structure fits among the existing trees and keeps the way open between the two streets.</p>
 
-            <!-- Research Statement -->
-            <div class="bilingual-container">
-                <div id="statement-en" class="statement-pane active">
-                    <p class="lead-text">
-                        This project is situated in a public park right beside the historical <strong>Kuzguncuk Bostanı</strong> in Üsküdar, Istanbul. Its primary objective is to forge a shared-use community pavilion dedicated to cultivating, preparing, and serving a specialty culinary dish crafted from native bean varieties specifically adapted to Kuzguncuk’s microclimate.
-                    </p>
-                    <p>
-                        Designed to weave gracefully into the park without severing the historical foot-traffic between the upper and lower street frontages, the pavilion is constructed entirely of wood with an open, perforated waffle structure. This porous skin provides climbing beans with an organic trellis while honoring the height and spread of mature park trees.
-                    </p>
-                    <p>
-                        The communal kitchen borrows its geometric rhythm directly from the structural ribs, embedding cooktops, drying racks, prep counters, and seed archives into a continuous sequence. Similarly, the public restrooms are woven into the thickest curve of the waffle envelope, serving civic needs without imposing an aggressive, out-of-place volume onto the serene green landscape.
-                    </p>
-                </div>
+            <div class="nr-split sg-mapping">
+                <figure class="nr-figure"><img src="./assets/sg-site-plan.jpg" alt="1/200 site plan of the waffle structure in the park" width="1800" height="2245" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sg-permeability.jpg" alt="Diagram showing that the structure does not block the way between the streets" width="1500" height="1042" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
-        <!-- THE CULINARY RITUAL SECTION -->
+
         <section id="ritual" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
-                <span class="sec-title">THE CULINARY RITUAL &bull; SPROUTING PLATE</span>
+                <span class="sec-title">RITUAL // THE SPROUTING PLATE</span>
             </div>
 
-            <div class="feature-two-col">
-                <div class="feature-text-side">
-                    <span class="eyebrow-accent">SEED TO DISH LIFECYCLE</span>
-                    <h2 class="sub-headline">"Sustainability is about understanding what we eat and where it comes from."</h2>
-                    <p class="quote-dan-barber">
-                        <em>"It doesn't matter how good your technique is... By producing our own seeds and understanding their use, we pave the way to 'good' ingredients... Good food comes from deep respect for the land."</em>
-                        <span class="quote-author">Inspired by Dan Barber's Third Plate Philosophy</span>
-                    </p>
-                    
-                    <div class="ritual-steps-list">
-                        <div class="step-card">
-                            <span class="step-badge">DAY 0 &ndash; 2</span>
-                            <div class="step-info">
-                                <h4>Germination & Soaking</h4>
-                                <p>Native bean seeds are hydrated in soaking basins integrated into the lower moisture-retaining ribs.</p>
-                            </div>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-badge">DAY 2 &ndash; 7</span>
-                            <div class="step-info">
-                                <h4>Sprouting & Waffle Vine Climbing</h4>
-                                <p>Young sprouts emerge and begin threading along the diagonal timber mesh, nurtured by sunlight filtered through the tree canopies.</p>
-                            </div>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-badge">DAY 7 &ndash; 9</span>
-                            <div class="step-info">
-                                <h4>Harvesting & Sun-Drying</h4>
-                                <p>Pod maturity allows communal harvesting directly from the walkable timber ramp. Extra beans are air-dried in specialized slatted niches.</p>
-                            </div>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-badge">DAY 9 &ndash; 11</span>
-                            <div class="step-info">
-                                <h4>Cooking Sprout Fries & Bean Mousse</h4>
-                                <p>Preparation of crisp sprout fries over built-in sunken stoves and serving the layered "Sprouting Plate" to passing pedestrians.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <p class="nr-lead"><em>The user is not only human.</em> Beans climb the structure, are harvested and cooked there, and are served as the sprouting plate.</p>
 
-                <div class="feature-visual-side">
-                    <div class="visual-frame zoomable-image-container" onclick="openLightbox('./assets/diagram-culinary-ritual.jpg', 'Sprouting Plate Preparation Diagram: The 11-day cyclical transformation from seed watering to community meal.')">
-                        <img src="./assets/diagram-culinary-ritual.jpg" alt="Sprouting Plate Preparation Diagram" class="contain-img" loading="lazy" decoding="async">
-                        <div class="frame-caption">
-                            <span>'SPROUTING PLATE' PREPARING DIAGRAM</span>
-                            <span class="zoom-btn">[ EXPAND ↗ ]</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="nr-split sg-ritual">
+                <figure class="nr-figure"><img src="./assets/sg-plate-diagram.jpg" alt="Sprouting plate preparing diagram from watering the beans to serving" width="2000" height="1425" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sg-plate-photos.jpg" alt="Two photographs of the sprouting plate" width="820" height="1171" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
-        <!-- EXPLODED AXONOMETRIC & STRUCTURAL SYSTEM -->
-        <section id="axonometric" class="project-section">
+
+        <section id="decisions" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
-                <span class="sec-title">STRUCTURAL MORPHOLOGY & EXPLO-AXO</span>
+                <span class="sec-title">SPATIAL DECISIONS // A WAFFLE FOR THE BEANS</span>
             </div>
 
-            <div class="axo-highlight-wrapper">
-                <div class="axo-image-panel zoomable-image-container" onclick="openLightbox('./assets/diagram-exploded-axonometric.jpg', 'Exploded Axonometric: Waffle canopy trellis, topographical ramp bridge, and nested service modules.')">
-                    <img src="./assets/diagram-exploded-axonometric.jpg" alt="Exploded Axonometric Diagram" class="axo-img" loading="lazy" decoding="async">
-                    <div class="panel-tag">[ CLICK TO ZOOM EXPLODED AXONOMETRIC ↗ ]</div>
-                </div>
+            <p class="nr-lead">An open wooden waffle gives climbing beans a place to wrap around while respecting the size and spread of the trees.</p>
 
-                <div class="axo-breakdown-panel">
-                    <div class="layer-item">
-                        <div class="layer-indicator">01</div>
-                        <div class="layer-content">
-                            <h4>Upper Porous Waffle Canopy</h4>
-                            <p>An interlocking curved timber grid structure that filters direct southern sunlight, supports lush bean vines, and creates dynamic shadow play on the ground.</p>
-                        </div>
-                    </div>
+            <figure class="nr-figure"><img src="./assets/sg-layout-sketches.jpg" alt="Nine layout plan sketches leading to the final design idea" width="2000" height="800" loading="lazy" decoding="async"></figure>
 
-                    <div class="layer-item">
-                        <div class="layer-indicator">+</div>
-                        <div class="layer-content">
-                            <h4>Topographical Walkway & Ramp Plate</h4>
-                            <p>A continuous gentle slope bridging the elevation change between the lower street (+18.00m) and upper residential street (+22.50m).</p>
-                        </div>
-                    </div>
-
-                    <div class="layer-item">
-                        <div class="layer-indicator">+</div>
-                        <div class="layer-content">
-                            <h4>Sub-Structure Lattice & Ribbed Columns</h4>
-                            <p>Vertical wooden slats anchored to low-impact footings, deliberately shaped to weave around existing tree trunks without cutting roots.</p>
-                        </div>
-                    </div>
-
-                    <div class="layer-item">
-                        <div class="layer-indicator">&darr;</div>
-                        <div class="layer-content">
-                            <h4>Nested Functional Chambers</h4>
-                            <p><strong>Zone A&ndash;B&ndash;C Kitchen:</strong> Prep counter, recessed stoves, and street-facing tasting ledge.<br><strong>Camouflaged Restroom:</strong> Folded into the interior spine to avoid foreign visual volume in the public garden.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Programmatic Diagram Cards -->
-            <div class="programs-dual-grid">
-                <div class="prog-card zoomable-image-container" onclick="openLightbox('./assets/diagram-kitchen-program.jpg', 'Kitchen Program Diagram: Bean storage, drying shelves, stove niche, and public serving counter.')">
-                    <div class="prog-meta">
-                        <h3>KITCHEN PROGRAM DIAGRAM</h3>
-                        <p><strong>A:</strong> Bean drying niches &bull; <strong>B:</strong> Cooking sprout fries on recessed burners &bull; <strong>C:</strong> Public tasting counter for visitors.</p>
-                    </div>
-                    <div class="prog-img-box">
-                        <img src="./assets/diagram-kitchen-program.jpg" alt="Kitchen Program Diagram" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <div class="prog-card zoomable-image-container" onclick="openLightbox('./assets/diagram-toilet-system.jpg', 'Restroom Integration Diagram: Volume hidden within the curvature of the timber waffle wall.')">
-                    <div class="prog-meta">
-                        <h3>RESTROOM INTEGRATION</h3>
-                        <p>The sanitary facilities conform to the building's organic curvature, eliminating the jarring image of a stand-alone toilet booth in a neighborhood park.</p>
-                    </div>
-                    <div class="prog-img-box">
-                        <img src="./assets/diagram-toilet-system.jpg" alt="Toilet Integration Diagram" loading="lazy" decoding="async">
-                    </div>
-                </div>
-            </div>
+            <figure class="nr-figure nr-space sg-axo"><img src="./assets/sg-exploded-axonometric.jpg" alt="Exploded axonometric: waffle layers, kitchen area and toilet" width="1800" height="2774" loading="lazy" decoding="async"></figure>
         </section>
 
-        <!-- ARCHITECTURAL DRAWINGS & SECTIONS -->
-        <section id="drawings" class="project-section">
+
+        <section id="details" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
-                <span class="sec-title">ARCHITECTURAL DRAWINGS &bull; SECTIONS & PLANS</span>
+                <span class="sec-title">DETAILS // KITCHEN &amp; TOILET</span>
             </div>
 
-            <div class="drawings-gallery">
-                <!-- 1/200 Site Plan -->
-                <div class="drawing-item">
-                    <img src="./assets/drawing-site-plan.jpg" alt="1/200 Site Plan" loading="lazy" decoding="async">
-                </div>
+            <p class="nr-lead"><em>Hide everything, but don’t hide anything.</em> The kitchen and the toilet take their shape from the structure, so neither stands apart in the park.</p>
 
-                <!-- 1/100 Floor Plans -->
-                <div class="drawing-item">
-                    <img src="./assets/drawing-floor-plans.jpg" alt="1/100 Floor Plans" loading="lazy" decoding="async">
-                </div>
-
-                <!-- Architectural Sections AA' & BB' -->
-                <div class="drawing-item span-full">
-                    <img src="./assets/drawing-sections.jpg" alt="Architectural Sections AA' and BB'" loading="lazy" decoding="async">
-                </div>
+            <div class="nr-split sg-details">
+                <figure class="nr-figure"><img src="./assets/sg-kitchen.jpg" alt="Kitchen area diagrams: bean storage, harvesting, cooking, drying and serving" width="1200" height="3914" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sg-toilet.jpg" alt="Toilet diagrams: plan, sections and storage space" width="1200" height="2927" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
-        <!-- PHYSICAL STUDY MODELS & MATERIAL EXPLORATION -->
-        <section class="project-section">
+
+        <section id="atmosphere" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
-                <span class="sec-title">MATERIALITY & PHYSICAL STUDY MODELS</span>
+                <span class="sec-title">ATMOSPHERE &amp; MODEL</span>
             </div>
 
-            <div class="models-grid">
-                <div class="model-card zoomable-image-container" onclick="openLightbox('./assets/photo-physical-models.jpg', 'Physical Scale Models: Laser-cut timber waffle mockups, context massing blocks, and topographic contour study.')">
-                    <div class="model-caption">
-                        <h4>1/100 PHYSICAL TIMBER MOCKUPS</h4>
-                        <p>Constructed with laser-cut basswood waffle ribs and contextual massing blocks to evaluate organic shadows and vine climbing clearances.</p>
-                    </div>
-                    <img src="./assets/photo-physical-models.jpg" alt="Physical Scale Model Study" loading="lazy" decoding="async">
-                </div>
+            <figure class="nr-figure"><img src="./assets/sg-collage-model.jpg" alt="Atmosphere collage built from the physical model" width="2000" height="1092" loading="lazy" decoding="async"></figure>
 
-                <div class="model-card zoomable-image-container" onclick="openLightbox('./assets/photo-atmosphere-model.jpg', 'Atmospheric Material Collages: Shredded paper foliage, corrugated cardboard contours, and natural daylight tests.')">
-                    <div class="model-caption">
-                        <h4>ATMOSPHERE & TACTILITY STUDIES</h4>
-                        <p>Exploring tactile material agencies using corrugated cardboard, shredded paper foliage, and natural daylight penetration.</p>
-                    </div>
-                    <img src="./assets/photo-atmosphere-model.jpg" alt="Atmospheric Material Model" loading="lazy" decoding="async">
-                </div>
+            <div class="nr-split sg-models nr-space">
+                <figure class="nr-figure"><img src="./assets/sg-model-top.jpg" alt="Structure model seen from above" width="1200" height="1293" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sg-model-side.jpg" alt="Structure model seen from the side" width="1400" height="1199" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
-        <!-- ORIGINAL PRESENTATION BOARDS & BOOKLET -->
-        <section id="boards" class="project-section">
+
+        <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
-                <span class="sec-title">FULL JURY PRESENTATION BOARDS & BOOKLET</span>
+                <span class="sec-title">PLANS &amp; SECTIONS</span>
             </div>
 
-            <p class="boards-intro">
-                High-resolution exhibition boards presented during the Final Review for <em>Rituals of Otherworldly</em> studio and selected for the <strong>MEF University Dean's Awards: 1st Year Category (Best Projects)</strong>. Click either sheet to view the full presentation in high detail.
-            </p>
+            <div class="nr-pair">
+                <figure class="nr-figure"><img src="./assets/sg-plan-ground.jpg" alt="1/100 plan at the lower level" width="1600" height="2368" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sg-plan-upper.jpg" alt="1/100 plan at the upper level" width="1600" height="2369" loading="lazy" decoding="async"></figure>
+            </div>
 
-            <div class="boards-grid">
-                <div class="board-item zoomable-image-container" onclick="openLightbox('./assets/sprouting-garden-sheet-1.jpg', 'Exhibition Sheet 01: Site Plan 1/200, Sprouting Plate Preparation Cycle, Level Plans 1/100, and Project Manifestos.')">
-                    <div class="board-thumb-frame">
-                        <img src="./assets/sprouting-garden-sheet-1.jpg" alt="Sprouting Garden Sheet 01" loading="lazy" decoding="async">
-                        <span class="board-pill">SHEET 01 &bull; SITE & RITUAL</span>
-                    </div>
-                    <div class="board-info">
-                        <h3>SHEET 01: SITE, RITUAL & PLANS</h3>
-                        <p>Site plan 1/200, 11-day sprout cycle, +18.00/+22.50 floor plans, and model photographs.</p>
-                    </div>
-                </div>
+            <figure class="nr-figure nr-space sg-section-bb"><img src="./assets/sg-section-bb.jpg" alt="1/100 section BB" width="2000" height="802" loading="lazy" decoding="async"></figure>
 
-                <div class="board-item zoomable-image-container" onclick="openLightbox('./assets/sprouting-garden-sheet-2.jpg', 'Exhibition Sheet 02: Atmosphere Collages, Exploded Axonometric, Kitchen Program, Restroom Integration, and 1/100 Sections.')">
-                    <div class="board-thumb-frame">
-                        <img src="./assets/sprouting-garden-sheet-2.jpg" alt="Sprouting Garden Sheet 02" loading="lazy" decoding="async">
-                        <span class="board-pill">SHEET 02 &bull; SECTIONS & AXO</span>
-                    </div>
-                    <div class="board-info">
-                        <h3>SHEET 02: AXONOMETRIC & SECTIONS</h3>
-                        <p>Exploded timber structure, kitchen & toilet integration diagrams, and 1/100 architectural sections.</p>
-                    </div>
-                </div>
+            <figure class="nr-figure nr-space"><img src="./assets/sg-section-aa.jpg" alt="1/100 section AA" width="2400" height="675" loading="lazy" decoding="async"></figure>
+        </section>
+
+
+        <section id="boards" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">07</span>
+                <span class="sec-title">PROJECT BOARDS</span>
+            </div>
+
+            <div class="nr-pair">
+                <figure class="nr-figure"><img src="./assets/sprouting-garden-sheet-1.jpg" alt="Sprouting Garden board 1" width="723" height="1024" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img src="./assets/sprouting-garden-sheet-2.jpg" alt="Sprouting Garden board 2" width="723" height="1024" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
     </main>
-
-    <!-- Fullscreen Lightbox Modal -->
-    <div id="lightbox-modal" class="lightbox-modal hidden" onclick="closeLightbox(event)">
-        <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close image">&times;</button>
-        <div class="lightbox-content-box" onclick="event.stopPropagation()">
-            <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged architectural drawing" onclick="closeLightbox(event)" decoding="async">
-            <p id="lightbox-caption" class="lightbox-caption"></p>
-        </div>
-    </div>
 
     <!-- Interactive Script -->
     <script src="../project-cursor.js?v=20261126-authorship-v1"></script>

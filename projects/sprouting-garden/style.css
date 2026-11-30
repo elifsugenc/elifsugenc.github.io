@@ -1151,3 +1151,16 @@ body.project-detail-body {
         align-items: flex-start;
     }
 }
+
+/* Narrative rows: column widths follow the drawings' proportions */
+@media (min-width: 761px) {
+    .nr-split.sg-mapping { grid-template-columns: minmax(0, 8.02fr) minmax(0, 14.4fr); gap: 20px; }
+    .nr-split.sg-ritual { grid-template-columns: minmax(0, 14.04fr) minmax(0, 7.0fr); gap: 20px; }
+    .nr-split.sg-details { grid-template-columns: minmax(0, 3.07fr) minmax(0, 4.1fr); gap: 20px; }
+    .nr-split.sg-models { grid-template-columns: minmax(0, 9.28fr) minmax(0, 11.68fr); gap: 20px; }
+    html body .nr-figure.sg-section-bb { width: 76.5%; margin-left: auto; margin-right: auto; }
+}
+
+html body .nr-figure.sg-axo { max-width: 620px; margin-left: auto; margin-right: auto; }
+.hero-visual-card { cursor: default; }
+.hero-visual-card:hover .hero-visual-img { transform: none; }
