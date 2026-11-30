@@ -872,3 +872,22 @@ body.project-detail-body {
         padding: 24px 20px;
     }
 }
+
+/* Narrative rows: column widths follow the drawings' proportions */
+@media (min-width: 761px) {
+    .nr-split.ml-maps { grid-template-columns: minmax(0, 1.066fr) minmax(0, 1.268fr); gap: 20px; }
+    .nr-split.ml-users { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 20px; }
+    .nr-split.ml-logic { grid-template-columns: minmax(0, 0.28fr) minmax(0, 1.0fr); gap: 20px; }
+    .nr-split.ml-identity { grid-template-columns: minmax(0, 1.548fr) minmax(0, 0.93fr); gap: 20px; }
+    .nr-split.ml-zones { grid-template-columns: minmax(0, 1.647fr) minmax(0, 1.027fr); gap: 20px; }
+    .nr-split.ml-ribbon { grid-template-columns: minmax(0, 1.116fr) minmax(0, 1.268fr); gap: 20px; }
+    .nr-split.ml-furniture { grid-template-columns: minmax(0, 1.547fr) minmax(0, 1.928fr); gap: 20px; }
+    .nr-split.ml-materials { grid-template-columns: minmax(0, 1.584fr) minmax(0, 0.827fr); gap: 20px; }
+    .nr-split.ml-views { grid-template-columns: minmax(0, 1.778fr) minmax(0, 0.94fr); gap: 20px; }
+    .nr-split.ml-bar-section { grid-template-columns: minmax(0, 0.781fr) minmax(0, 1.175fr); gap: 20px; }
+    .nr-split.ml-bar-plans { grid-template-columns: minmax(0, 1.082fr) minmax(0, 1.106fr); gap: 20px; }
+}
+
+html body .nr-figure.ml-axon { max-width: 760px; margin-left: auto; margin-right: auto; }
+.hero-visual-card { cursor: default; }
+.hero-visual-card:hover .hero-visual-img { transform: none; }
