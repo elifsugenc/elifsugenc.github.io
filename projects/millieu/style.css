@@ -883,11 +883,9 @@ body.project-detail-body {
     .nr-split.ml-ribbon { grid-template-columns: minmax(0, 1.116fr) minmax(0, 1.268fr); gap: 20px; }
     .nr-split.ml-furniture { grid-template-columns: minmax(0, 1.547fr) minmax(0, 1.928fr); gap: 20px; }
     .nr-split.ml-materials { grid-template-columns: minmax(0, 1.584fr) minmax(0, 0.827fr); gap: 20px; }
-    .nr-split.ml-views { grid-template-columns: minmax(0, 1.778fr) minmax(0, 0.94fr); gap: 20px; }
     .nr-split.ml-bar-section { grid-template-columns: minmax(0, 0.781fr) minmax(0, 1.175fr); gap: 20px; }
     .nr-split.ml-bar-plans { grid-template-columns: minmax(0, 1.082fr) minmax(0, 1.106fr); gap: 20px; }
 }
 
-html body .nr-figure.ml-axon { max-width: 660px; margin-left: auto; margin-right: auto; }
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }
