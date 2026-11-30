@@ -889,3 +889,4 @@ body.project-detail-body {
 
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }
+html body .nr-kicker.ml-board-label { margin-bottom: 14px; font-size: 0.72rem; }
