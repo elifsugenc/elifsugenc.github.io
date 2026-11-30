@@ -888,7 +888,7 @@ body.project-detail-body {
     .nr-split.ml-bar-plans { grid-template-columns: minmax(0, 1.082fr) minmax(0, 1.106fr); gap: 20px; }
 }
 
-html body .nr-figure.ml-axon { max-width: 760px; margin-left: auto; margin-right: auto; }
+html body .nr-figure.ml-axon { max-width: 660px; margin-left: auto; margin-right: auto; }
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }
 html body .nr-figure.ml-ceiling { max-width: 520px; margin-left: auto; margin-right: auto; }
