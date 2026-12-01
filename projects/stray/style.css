@@ -1289,3 +1289,65 @@ body.project-detail-body {
         justify-content: center;
     }
 }
+
+/* ── Scroll-driven exploded axonometric ── */
+.axo-motion .axo-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2000 / 2923;
+    margin: 0 auto;
+    background: #fff;
+    overflow: hidden;
+}
+.axo-motion .axo-stage img {
+    display: block;
+    max-width: none;
+}
+.axo-motion .axo-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.axo-motion .axo-layer { position: absolute; left: 29.7%; width: 70.3%; will-change: transform; }
+.axo-motion .axo-layer img { width: 100%; height: auto; }
+.axo-motion .axo-layer--top { top: 6.158%; }
+.axo-motion .axo-layer--mid { top: 36.674%; }
+.axo-motion .axo-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: var(--axo-lines, 1);
+}
+.axo-motion .axo-lines line {
+    stroke: #de6ab3;
+    stroke-width: 3.4;
+    stroke-dasharray: 50 43;
+}
+.axo-motion .axo-dim {
+    position: absolute;
+    left: 0;
+    width: 29.5%;
+    background: rgb(245, 249, 248);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+.axo-motion.is-ready .axo-dim { opacity: 0.72; }
+.axo-motion.is-ready .axo-dim.is-lit { opacity: 0; }
+
+.axo-motion.is-ready .axo-track { height: 260vh; }
+.axo-motion { --axo-top: 96px; --axo-h: calc(100vh - var(--axo-top) - 3vh); }
+.axo-motion.is-ready .axo-sticky {
+    position: sticky;
+    top: var(--axo-top);
+    height: var(--axo-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.axo-motion.is-ready .axo-stage {
+    width: min(100%, calc(var(--axo-h) / 1.4615));
+}
+@media (prefers-reduced-motion: reduce) {
+    .axo-motion.is-ready .axo-track { height: auto; }
+    .axo-motion.is-ready .axo-sticky { position: static; height: auto; display: block; }
+    .axo-motion.is-ready .axo-stage { width: 100%; height: auto; }
+    .axo-motion.is-ready .axo-dim { opacity: 0; }
+}
