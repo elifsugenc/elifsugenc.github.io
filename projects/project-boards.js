@@ -7,8 +7,8 @@
 // To fill a page, set before this script:
 //   <script>window.PROJECT_BOARDS = [{ src: './assets/board-1.jpg', full: './assets/board-1-full.jpg',
 //       title: 'Board 01', w: 2000, h: 1125 }, ...];</script>
-// src is the small preview beside the text; full (optional) is the sharp file
-// opened in the zoomable viewer.
+// src is the small preview beside the text; srcset (optional) gives sharp 1x/2x
+// previews; full (optional) is the sharp file opened in the zoomable viewer.
 // Without it, four empty placeholders are shown.
 (function () {
     'use strict';
@@ -41,6 +41,11 @@
         if (b.src) {
             var img = document.createElement('img');
             img.src = b.src;
+            // Small previews: sharp 1x/2x files chosen for the screen
+            if (b.srcset && cls !== 'pb-large') {
+                img.srcset = b.srcset;
+                img.sizes = '320px';
+            }
             img.alt = b.title || label(i);
             img.loading = 'lazy';
             el.appendChild(img);
