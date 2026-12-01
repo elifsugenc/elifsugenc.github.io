@@ -20,7 +20,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-6';
+    css.href = base + 'project-boards.css?v=20261202-8';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -328,6 +328,15 @@
         window.addEventListener('load', layout);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-    else build();
+    // Build once both the page and the board styles are ready, so nothing
+    // shows unstyled for a moment
+    var cssReady = new Promise(function (res) {
+        css.onload = res;
+        css.onerror = res;
+    });
+    var domReady = new Promise(function (res) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', res);
+        else res();
+    });
+    Promise.all([cssReady, domReady]).then(build);
 })();

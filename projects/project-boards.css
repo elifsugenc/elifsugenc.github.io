@@ -155,19 +155,15 @@ html[data-pb-mode="stack"] .pb-stack {
     position: fixed;
     inset: 0;
     z-index: 100000;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 4vh 4vw;
-    background: rgba(251, 250, 247, 0.94);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    background: rgba(251, 250, 247, 0.96);
 }
+/* Fully removed while closed, so it can never sit over the page */
 .pb-lightbox.is-open {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.25s ease;
+    display: flex;
 }
 .pb-lightbox-body {
     height: 100%;
@@ -181,10 +177,7 @@ html[data-pb-mode="stack"] .pb-stack {
     width: auto;
     max-width: 100%;
     max-height: 92vh;
-    transform: scale(0.96);
-    transition: transform 0.3s ease;
 }
-.pb-lightbox.is-open .pb-large { transform: none; }
 .pb-large .pb-ph { font-size: 0.8rem; left: 16px; top: 14px; }
 .pb-close {
     position: absolute;
