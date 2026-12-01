@@ -208,31 +208,11 @@
         return best;
     }
 
-    let hoverFrame = 0;
-    function setHover(id) {
-        if (id === hoverId) return;
-        hoverId = id;
-        stageCanvas.classList.toggle('is-pointing', !!id);
-        cancelAnimationFrame(hoverFrame);
-        hoverFrame = requestAnimationFrame(renderStage);
-    }
-
-    stageCanvas.addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch') return;
-        const hit = traceAt(e.clientX, e.clientY);
-        setHover(hit ? keyOf(hit) : null);
-    });
-    stageCanvas.addEventListener('pointerleave', e => {
-        if (e.pointerType !== 'touch') setHover(null);
-    });
-    let lastPointerType = 'mouse';
-    stageCanvas.addEventListener('pointerdown', e => { lastPointerType = e.pointerType; });
+    // Hover highlighting was removed: tracking every line under a moving
+    // pointer made the drawing stutter. A click still opens the drawing.
     stageCanvas.addEventListener('click', e => {
         const hit = traceAt(e.clientX, e.clientY);
-        if (!hit) { setHover(null); return; }
-        // Touch: first tap isolates, second tap opens
-        if (lastPointerType === 'touch' && hoverId !== keyOf(hit)) { setHover(keyOf(hit)); return; }
-        openViewer(hit, stageList());
+        if (hit) openViewer(hit, stageList());
     });
 
     function bindTabs(containerId, onSelect) {
