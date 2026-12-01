@@ -1498,3 +1498,24 @@ body,
         font-size: 1.28rem !important;
     }
 }
+
+/* --------------------------------------------------------------------------
+   SELECTED CLUSTER FITS ONE SCREEN
+   The two rows of plates fit under the header without scrolling: tighter
+   vertical rhythm, and the grid narrows (so the square plates shrink) when
+   the window is short. --cluster-fixed is everything above, between and
+   below the two image squares.
+   -------------------------------------------------------------------------- */
+#tab-main .matrix-stage-wrap {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
+#tab-main .matrix-inner {
+    --cluster-fixed: 428px;
+    gap: 1.4rem !important;
+    max-width: min(1240px, calc((100vh - var(--cluster-fixed)) * 2 + 7.8rem)) !important;
+}
+#tab-main .spatial-square-grid {
+    row-gap: 1.9rem !important;
+    margin-top: 0.4rem !important;
+}
