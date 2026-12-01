@@ -664,3 +664,62 @@ body.project-detail-body {
 @media (max-width: 640px) {
     .em-equal { flex-direction: column; }
 }
+
+/* A caption read under a pair of images, centred */
+html body .em-center {
+    max-width: 62ch;
+    margin: 22px auto 0;
+    text-align: center;
+}
+html body .em-center p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #4e4d47;
+}
+
+/* The three numbered stops of the long section */
+html body .em-route {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+html body .em-route li {
+    border-top: 1px solid #e4e4e0;
+    padding-top: 16px;
+}
+.em-route-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #e0a48c;
+    color: #fff;
+    font: 600 0.8rem/1 'DM Sans', sans-serif;
+}
+html body .em-route h3 {
+    margin: 0 0 8px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: none;
+    color: #191d23;
+}
+html body .em-route p {
+    margin: 0 0 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #4e4d47;
+}
+@media (max-width: 760px) {
+    html body .em-route { grid-template-columns: 1fr; }
+}
