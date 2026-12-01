@@ -650,3 +650,17 @@ body.project-detail-body {
         justify-content: center;
     }
 }
+
+/* Two drawings side by side at the same height: each grows by its aspect ratio */
+.em-equal {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.em-equal > .nr-figure {
+    flex: var(--r) 1 0;
+    min-width: 0;
+}
+@media (max-width: 640px) {
+    .em-equal { flex-direction: column; }
+}
