@@ -2055,6 +2055,7 @@ html body .te-system-intro p {
 }
 
 /* Earthen: section titles in the page serif, larger System labels */
+html body .sec-index,
 html body .sec-title {
     font-family: var(--te-serif) !important;
     font-weight: 400 !important;
@@ -2065,4 +2066,8 @@ html body .sec-title {
 .te-system .te-when {
     font-size: 0.85rem;
     letter-spacing: 0.16em;
+}
+
+html body .sec-index {
+    color: var(--te-clay) !important;
 }
