@@ -137,8 +137,9 @@
             if (z.s <= 1) { z.x = 0; z.y = 0; }
             z.x = Math.max(-limX, Math.min(limX, z.x));
             z.y = Math.max(-limY, Math.min(limY, z.y));
-            z.img.style.transition = animate ? 'transform 0.22s ease' : 'none';
-            z.img.style.transform = 'translate(' + z.x + 'px,' + z.y + 'px) scale(' + z.s + ')';
+            // !important: the shared project theme resets transforms on images
+            z.img.style.setProperty('transition', animate ? 'transform 0.22s ease' : 'none', 'important');
+            z.img.style.setProperty('transform', 'translate(' + z.x + 'px,' + z.y + 'px) scale(' + z.s + ')', 'important');
             box.classList.toggle('is-zoomed', z.s > 1.01);
             zoomLevel.textContent = Math.round(z.s * 100) + '%';
         }
@@ -154,10 +155,10 @@
         // Untransformed size and centre of the board image
         function measure() {
             if (!z.img) return;
-            var t = z.img.style.transform;
-            z.img.style.transform = 'none';
+            var t = z.img.style.getPropertyValue('transform');
+            z.img.style.setProperty('transform', 'none', 'important');
             var r = z.img.getBoundingClientRect();
-            z.img.style.transform = t;
+            z.img.style.setProperty('transform', t, 'important');
             z.cx = r.left + r.width / 2;
             z.cy = r.top + r.height / 2;
             z.w = r.width;
