@@ -277,3 +277,6 @@ html.pb-locked { overflow: hidden; }
 .pb-lightbox.is-zoomed .pb-zoomhint { opacity: 0; }
 .pb-close { z-index: 3; }
 @media (max-width: 760px) { .pb-zoomhint { display: none !important; } }
+
+/* While the sharp file loads */
+.pb-lightbox.is-loading .pb-zoom-level::after { content: ' …'; }
