@@ -3374,3 +3374,23 @@ body.project-detail-body > .project-page-container {
     --page-zoom: 0.9;
     zoom: var(--page-zoom);
 }
+
+/* Section headers read as real headings: number + large title */
+.section-badge-header {
+    align-items: baseline !important;
+    gap: 16px !important;
+}
+
+.sec-index {
+    font-size: 0.95rem !important;
+}
+
+.sec-title {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(1.55rem, 2.5vw, 2.1rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+    text-transform: none !important;
+    line-height: 1.2 !important;
+    color: var(--folio-ink, #0f172a) !important;
+}

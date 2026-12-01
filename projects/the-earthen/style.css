@@ -2053,3 +2053,16 @@ html body .te-system-intro p {
     grid-column: 1 / -1;
     margin-bottom: -24px;
 }
+
+/* Earthen: section titles in the page serif, larger System labels */
+html body .sec-title {
+    font-family: var(--te-serif) !important;
+    font-weight: 400 !important;
+    color: var(--te-ink) !important;
+}
+
+.te-system-intro > .te-when,
+.te-system .te-when {
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+}
