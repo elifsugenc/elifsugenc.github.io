@@ -1302,3 +1302,10 @@ body.project-detail-body {
         padding: 32px 20px 80px;
     }
 }
+
+/* Recipes flowchart stands alone, centred */
+html body .nr-figure.bd-recipes {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
