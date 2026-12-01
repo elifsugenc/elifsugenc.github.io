@@ -5,7 +5,10 @@
 // tap. Any board opens large on click.
 //
 // To fill a page, set before this script:
-//   <script>window.PROJECT_BOARDS = [{ src: './assets/board-1.jpg', title: 'Board 01' }, ...];</script>
+//   <script>window.PROJECT_BOARDS = [{ src: './assets/board-1.jpg', full: './assets/board-1-full.jpg',
+//       title: 'Board 01', w: 2000, h: 1125 }, ...];</script>
+// src is the small preview beside the text; full (optional) is the sharp file
+// opened in the zoomable viewer.
 // Without it, four empty placeholders are shown.
 (function () {
     'use strict';
@@ -20,7 +23,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-8';
+    css.href = base + 'project-boards.css?v=20261202-10';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -236,6 +239,17 @@
             if (z.img) {
                 z.img.loading = 'eager';
                 z.img.draggable = false;
+                // Show the preview at once, then swap in the sharp file
+                if (b.full) {
+                    var shown = z.img, hi = new Image();
+                    box.classList.add('is-loading');
+                    hi.onload = function () {
+                        if (z.img === shown) shown.src = b.full;
+                        box.classList.remove('is-loading');
+                    };
+                    hi.onerror = function () { box.classList.remove('is-loading'); };
+                    hi.src = b.full;
+                }
             }
             z.s = 1; z.x = 0; z.y = 0;
             box.classList.toggle('can-zoom', !!z.img);
