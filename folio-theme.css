@@ -1548,3 +1548,8 @@ body,
 
 /* Keep CV date ranges on one line */
 .date-badge { white-space: nowrap !important; }
+
+/* Methodology: no divider lines between the quote and the diagram */
+.approach-header { border-bottom: 0 !important; padding-bottom: 8px !important; }
+.approach-block { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+.ulker-method-field { border-top: 0 !important; }
