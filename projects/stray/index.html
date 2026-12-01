@@ -211,18 +211,23 @@
             <figure class="nr-figure axo-motion" data-axo-motion>
                 <div class="axo-track">
                     <div class="axo-sticky">
-                        <div class="axo-stage" role="img" aria-label="STRAY Exploded Axonometric Diagram">
-                            <img class="axo-base" src="./assets/axo-motion/axo-base.jpg" alt="" width="2000" height="2923" decoding="async">
+                        <div class="axo-stage">
+                            <img class="axo-base" src="./assets/axo-motion/axo-panel.jpg" alt="STRAY Exploded Axonometric Diagram" width="2000" height="2923" decoding="async">
+                            <div class="axo-layer axo-layer--ground"><img class="axo-full" src="./assets/axo-motion/ground-full.webp" alt="" width="1406" height="2923" decoding="async"><img class="axo-sys" data-sys="ramp" src="./assets/axo-motion/ground-ramp.webp" alt="" width="1406" height="2923" loading="lazy" decoding="async"><img class="axo-sys" data-sys="metal" src="./assets/axo-motion/ground-metal.webp" alt="" width="1406" height="2923" loading="lazy" decoding="async"><img class="axo-sys" data-sys="other" src="./assets/axo-motion/ground-other.webp" alt="" width="1406" height="2923" loading="lazy" decoding="async"><img class="axo-sys" data-sys="present" src="./assets/axo-motion/ground-present.webp" alt="" width="1406" height="2923" loading="lazy" decoding="async"></div>
                             <svg class="axo-lines" viewBox="0 0 2000 2923" preserveAspectRatio="none" aria-hidden="true">
                                 <line x1="788" x2="788" y1="505" y2="2331" data-y1="505"></line>
                                 <line x1="1576" x2="1576" y1="470" y2="2294" data-y1="470"></line>
                             </svg>
-                            <div class="axo-layer axo-layer--mid"><img src="./assets/axo-motion/axo-mid.webp" alt="" width="1406" height="586" decoding="async"></div>
-                            <div class="axo-layer axo-layer--top"><img src="./assets/axo-motion/axo-top.webp" alt="" width="1406" height="535" decoding="async"></div>
-                            <span class="axo-dim" data-step="3" style="top:0;height:16.4%"></span>
-                            <span class="axo-dim" data-step="2" style="top:25.3%;height:17.8%"></span>
-                            <span class="axo-dim" data-step="1" style="top:53.4%;height:15.7%"></span>
-                            <span class="axo-dim" data-step="0" style="top:76.3%;height:23.7%"></span>
+                            <div class="axo-layer axo-layer--mid"><img class="axo-full" src="./assets/axo-motion/mid-full.webp" alt="" width="1406" height="586" decoding="async"><img class="axo-sys" data-sys="ramp" src="./assets/axo-motion/mid-ramp.webp" alt="" width="1406" height="586" loading="lazy" decoding="async"><img class="axo-sys" data-sys="metal" src="./assets/axo-motion/mid-metal.webp" alt="" width="1406" height="586" loading="lazy" decoding="async"><img class="axo-sys" data-sys="other" src="./assets/axo-motion/mid-other.webp" alt="" width="1406" height="586" loading="lazy" decoding="async"></div>
+                            <div class="axo-layer axo-layer--top"><img class="axo-full" src="./assets/axo-motion/top-full.webp" alt="" width="1406" height="535" decoding="async"><img class="axo-sys" data-sys="ramp" src="./assets/axo-motion/top-ramp.webp" alt="" width="1406" height="535" loading="lazy" decoding="async"><img class="axo-sys" data-sys="metal" src="./assets/axo-motion/top-metal.webp" alt="" width="1406" height="535" loading="lazy" decoding="async"><img class="axo-sys" data-sys="other" src="./assets/axo-motion/top-other.webp" alt="" width="1406" height="535" loading="lazy" decoding="async"></div>
+                            <span class="axo-dim" data-step="3" data-sys="ramp" style="top:0;height:16.4%"></span>
+                            <span class="axo-dim" data-step="2" data-sys="metal" style="top:25.3%;height:17.8%"></span>
+                            <span class="axo-dim" data-step="1" data-sys="other" style="top:53.4%;height:15.7%"></span>
+                            <span class="axo-dim" data-step="0" data-sys="present" style="top:76.3%;height:23.7%"></span>
+                            <button type="button" class="axo-pick" data-sys="ramp" style="top:0;height:16.4%" aria-label="Highlight the ramp system"></button>
+                            <button type="button" class="axo-pick" data-sys="metal" style="top:25.3%;height:17.8%" aria-label="Highlight the metal structure"></button>
+                            <button type="button" class="axo-pick" data-sys="other" style="top:53.4%;height:15.7%" aria-label="Highlight the other elements"></button>
+                            <button type="button" class="axo-pick" data-sys="present" style="top:76.3%;height:23.7%" aria-label="Highlight the present structure"></button>
                         </div>
                     </div>
                 </div>
@@ -408,7 +413,7 @@
             });
         }, { passive: true });
     </script>
-    <script src="./assets/axo-motion/axo-motion.js?v=20261201-2" defer></script>
+    <script src="./assets/axo-motion/axo-motion.js?v=20261201-3" defer></script>
     <script src="../../assets/traces-tracker.js?v=20261129-v3" defer></script>
 </body>
 </html>

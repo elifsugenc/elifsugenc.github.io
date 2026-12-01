@@ -1305,7 +1305,40 @@ body.project-detail-body {
 }
 .axo-motion .axo-base { position: absolute; inset: 0; width: 100%; height: 100%; }
 .axo-motion .axo-layer { position: absolute; left: 29.7%; width: 70.3%; will-change: transform; }
+.axo-motion .axo-layer--ground { top: 0; will-change: auto; }
 .axo-motion .axo-layer img { width: 100%; height: auto; }
+.axo-motion .axo-full { transition: filter 0.35s ease, opacity 0.35s ease; }
+.axo-motion .axo-sys {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+/* Hovering a component on the left panel: that system keeps its colour,
+   the rest of the drawing turns grey and steps back. */
+.axo-motion[data-focus] .axo-full { filter: grayscale(1); opacity: 0.22; }
+.axo-motion[data-focus] .axo-lines { opacity: 0.2; }
+.axo-motion[data-focus="ramp"] .axo-sys[data-sys="ramp"],
+.axo-motion[data-focus="metal"] .axo-sys[data-sys="metal"],
+.axo-motion[data-focus="other"] .axo-sys[data-sys="other"],
+.axo-motion[data-focus="present"] .axo-sys[data-sys="present"] { opacity: 1; }
+/* the grey systems get a little more weight so they read against the faded rest */
+.axo-motion .axo-sys[data-sys="other"],
+.axo-motion .axo-sys[data-sys="present"] { filter: drop-shadow(0 0 0.6px rgba(20, 40, 32, 0.9)) drop-shadow(0 0 0 rgba(20, 40, 32, 0.9)); }
+.axo-motion .axo-pick {
+    position: absolute;
+    left: 0;
+    width: 29.5%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: none;
+}
+.axo-motion.is-ready .axo-pick { display: block; }
+.axo-motion .axo-pick:focus-visible { outline: 2px solid var(--nr-accent, #2b7a57); outline-offset: -2px; }
 .axo-motion .axo-layer--top { top: 6.158%; }
 .axo-motion .axo-layer--mid { top: 36.674%; }
 .axo-motion .axo-lines {
@@ -1329,7 +1362,7 @@ body.project-detail-body {
     pointer-events: none;
     transition: opacity 0.45s ease;
 }
-.axo-motion.is-ready .axo-dim { opacity: 0.72; }
+.axo-motion.is-ready .axo-dim { opacity: 0.86; }
 .axo-motion.is-ready .axo-dim.is-lit { opacity: 0; }
 
 .axo-motion.is-ready .axo-track { height: 260vh; }
@@ -1349,5 +1382,6 @@ body.project-detail-body {
     .axo-motion.is-ready .axo-track { height: auto; }
     .axo-motion.is-ready .axo-sticky { position: static; height: auto; display: block; }
     .axo-motion.is-ready .axo-stage { width: 100%; height: auto; }
-    .axo-motion.is-ready .axo-dim { opacity: 0; }
+    .axo-motion.is-ready:not([data-focus]) .axo-dim { opacity: 0; }
+    .axo-motion .axo-full, .axo-motion .axo-sys, .axo-motion .axo-dim { transition: none; }
 }

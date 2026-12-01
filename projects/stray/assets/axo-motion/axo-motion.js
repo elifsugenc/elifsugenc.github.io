@@ -2,6 +2,8 @@
 // The +3.00 and +6.00 floors start stacked on the ground floor and lift
 // into the exploded position as the reader scrolls; the dashed guide lines
 // grow with them and the matching component on the left panel lights up.
+// Hovering (or tapping) a component on the left panel keeps that system in
+// colour on the main drawing and greys out the rest.
 (function () {
     var root = document.querySelector('[data-axo-motion]');
     if (!root) return;
@@ -13,6 +15,10 @@
     var mid = root.querySelector('.axo-layer--mid');
     var lines = root.querySelectorAll('.axo-lines line');
     var dims = root.querySelectorAll('.axo-dim');
+    var picks = root.querySelectorAll('.axo-pick');
+    var focus = null;
+    var lastT = 0;
+    var lastPointer = 'mouse';
 
     // Offsets (image px) that put each floor just above the one below it.
     var TOP_OFFSET = 1492;
@@ -37,13 +43,46 @@
             lines[i].setAttribute('y1', y.toFixed(1));
         }
         root.style.setProperty('--axo-lines', (0.15 + 0.85 * t).toFixed(3));
+        lastT = t;
+        paintPanel();
+    }
+
+    function paintPanel() {
         var active = 0;
-        for (var k = 0; k < PANEL_STEPS.length; k++) if (t >= PANEL_STEPS[k]) active = k;
+        for (var k = 0; k < PANEL_STEPS.length; k++) if (lastT >= PANEL_STEPS[k]) active = k;
         for (var d = 0; d < dims.length; d++) {
-            var lit = t >= 0.98 || +dims[d].getAttribute('data-step') === active;
+            var lit = focus
+                ? dims[d].getAttribute('data-sys') === focus
+                : lastT >= 0.98 || +dims[d].getAttribute('data-step') === active;
             dims[d].classList.toggle('is-lit', lit);
         }
     }
+
+    function setFocus(sys) {
+        focus = sys;
+        if (sys) root.setAttribute('data-focus', sys);
+        else root.removeAttribute('data-focus');
+        for (var i = 0; i < picks.length; i++) {
+            picks[i].setAttribute('aria-pressed', picks[i].getAttribute('data-sys') === sys ? 'true' : 'false');
+        }
+        paintPanel();
+    }
+
+    Array.prototype.forEach.call(picks, function (btn) {
+        var sys = btn.getAttribute('data-sys');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') setFocus(sys); });
+        btn.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') setFocus(null); });
+        btn.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
+        btn.addEventListener('keydown', function () { lastPointer = 'keyboard'; });
+        // keyboard focus highlights; a tap toggles
+        btn.addEventListener('focus', function () { if (lastPointer === 'keyboard') setFocus(sys); });
+        btn.addEventListener('blur', function () { setFocus(null); });
+        btn.addEventListener('click', function () {
+            if (lastPointer === 'touch') setFocus(focus === sys ? null : sys);
+        });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Tab') lastPointer = 'keyboard'; });
 
     var ticking = false;
     function update() {
