@@ -1545,3 +1545,6 @@ body,
     .about-header { flex-direction: column-reverse !important; gap: 24px !important; }
     .about-portrait { width: 160px; height: 160px; }
 }
+
+/* Keep CV date ranges on one line */
+.date-badge { white-space: nowrap !important; }
