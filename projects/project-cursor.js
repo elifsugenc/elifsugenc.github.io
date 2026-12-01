@@ -368,7 +368,7 @@
         notice.className = 'project-authorship-notice';
         notice.setAttribute('role', 'note');
         notice.setAttribute('aria-label', 'Authorship Disclosure');
-        notice.innerHTML = '<span class="authorship-dot" aria-hidden="true"></span><span class="authorship-text">NO AI HAS BEEN USED IN THIS PROJECT UNLESS STATED.</span>';
+        notice.innerHTML = '<span class="authorship-dot" aria-hidden="true"></span><span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.</span>';
         container.insertBefore(notice, container.firstChild);
     }
 
