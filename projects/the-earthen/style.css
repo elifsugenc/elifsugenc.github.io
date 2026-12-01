@@ -2019,3 +2019,27 @@ html body .te-system h3 {
         color: var(--te-muted);
     }
 }
+
+/* Text moved out of the section drawings: sits above each system, full width */
+.te-system-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    margin: 0 0 36px;
+}
+
+html body .te-system-intro p {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .te-system-intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.te-system-intro > p:only-child {
+    grid-column: 1 / -1;
+    max-width: 82ch;
+}
