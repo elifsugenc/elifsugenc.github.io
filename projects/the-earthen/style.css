@@ -2039,7 +2039,7 @@ html body .te-system-intro p {
     }
 }
 
-.te-system-intro > p:only-child {
+.te-system-intro > p:only-of-type {
     grid-column: 1 / -1;
     max-width: 82ch;
 }
@@ -2047,4 +2047,9 @@ html body .te-system-intro p {
 .te-section-render {
     max-width: 520px;
     margin-bottom: 56px !important;
+}
+
+.te-system-intro > .te-when {
+    grid-column: 1 / -1;
+    margin-bottom: -24px;
 }
