@@ -20,7 +20,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-5';
+    css.href = base + 'project-boards.css?v=20261202-6';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -109,27 +109,158 @@
         box.className = 'pb-lightbox';
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
-        box.innerHTML = '<button type="button" class="pb-close" aria-label="Close">&times;</button><div class="pb-lightbox-body"></div>';
+        box.innerHTML = '<button type="button" class="pb-close" aria-label="Close">&times;</button>' +
+            '<div class="pb-lightbox-body"></div>' +
+            '<div class="pb-zoombar" role="group" aria-label="Zoom">' +
+            '<button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>' +
+            '<button type="button" data-zoom="reset" class="pb-zoom-level" aria-label="Fit to screen">100%</button>' +
+            '<button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>' +
+            '<p class="pb-zoomhint">Scroll or pinch to zoom &middot; drag to move &middot; double-click to zoom in</p>';
         host.appendChild(box);
         var body = box.querySelector('.pb-lightbox-body');
         var lastFocus = null;
+
+        // Zoom and pan inside the lightbox
+        var zoomBar = box.querySelector('.pb-zoombar');
+        var zoomLevel = box.querySelector('.pb-zoom-level');
+        var MAX = 6;
+        var z = { img: null, s: 1, x: 0, y: 0, cx: 0, cy: 0, w: 0, h: 0 };
+        var pointers = {};
+        var drag = null;
+        var moved = false;
+
+        function applyZoom(animate) {
+            if (!z.img) return;
+            // Keep the board from being dragged fully out of view
+            var limX = Math.max(0, (z.w * z.s - window.innerWidth) / 2 + 60);
+            var limY = Math.max(0, (z.h * z.s - window.innerHeight) / 2 + 60);
+            if (z.s <= 1) { z.x = 0; z.y = 0; }
+            z.x = Math.max(-limX, Math.min(limX, z.x));
+            z.y = Math.max(-limY, Math.min(limY, z.y));
+            z.img.style.transition = animate ? 'transform 0.22s ease' : 'none';
+            z.img.style.transform = 'translate(' + z.x + 'px,' + z.y + 'px) scale(' + z.s + ')';
+            box.classList.toggle('is-zoomed', z.s > 1.01);
+            zoomLevel.textContent = Math.round(z.s * 100) + '%';
+        }
+        // Zoom to scale ns, keeping the screen point (px, py) still
+        function zoomAt(ns, px, py, animate) {
+            ns = Math.max(1, Math.min(MAX, ns));
+            var dx = px - z.cx, dy = py - z.cy;
+            z.x = dx - (dx - z.x) * (ns / z.s);
+            z.y = dy - (dy - z.y) * (ns / z.s);
+            z.s = ns;
+            applyZoom(animate);
+        }
+        // Untransformed size and centre of the board image
+        function measure() {
+            if (!z.img) return;
+            var t = z.img.style.transform;
+            z.img.style.transform = 'none';
+            var r = z.img.getBoundingClientRect();
+            z.img.style.transform = t;
+            z.cx = r.left + r.width / 2;
+            z.cy = r.top + r.height / 2;
+            z.w = r.width;
+            z.h = r.height;
+        }
+        function resetZoom(animate) { z.s = 1; z.x = 0; z.y = 0; applyZoom(animate); }
+        function zoomStep(f) {
+            measure();
+            zoomAt(z.s * f, window.innerWidth / 2, window.innerHeight / 2, true);
+        }
+
+        zoomBar.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-zoom]');
+            if (!btn || !z.img) return;
+            var k = btn.dataset.zoom;
+            if (k === 'reset') resetZoom(true);
+            else zoomStep(k === 'in' ? 1.5 : 1 / 1.5);
+        });
+        body.addEventListener('wheel', function (e) {
+            if (!z.img) return;
+            e.preventDefault();
+            measure();
+            zoomAt(z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX, e.clientY, false);
+        }, { passive: false });
+        body.addEventListener('dblclick', function (e) {
+            if (!z.img) return;
+            measure();
+            if (z.s > 1.01) resetZoom(true); else zoomAt(2.5, e.clientX, e.clientY, true);
+        });
+        body.addEventListener('pointerdown', function (e) {
+            if (!z.img) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            moved = false;
+            measure();
+            var ids = Object.keys(pointers);
+            if (ids.length === 2) {
+                var a = pointers[ids[0]], c = pointers[ids[1]];
+                drag = { pinch: Math.hypot(a.x - c.x, a.y - c.y), s: z.s };
+            } else {
+                drag = { x: e.clientX, y: e.clientY, ox: z.x, oy: z.y };
+            }
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (!pointers[e.pointerId] || !drag) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            var ids = Object.keys(pointers);
+            if (ids.length === 2 && drag.pinch) {
+                var a = pointers[ids[0]], c = pointers[ids[1]];
+                zoomAt(drag.s * Math.hypot(a.x - c.x, a.y - c.y) / drag.pinch, (a.x + c.x) / 2, (a.y + c.y) / 2, false);
+                moved = true;
+            } else if (ids.length === 1 && drag.x !== undefined && z.s > 1) {
+                var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+                z.x = drag.ox + dx;
+                z.y = drag.oy + dy;
+                applyZoom(false);
+            }
+        });
+        function endPointer(e) {
+            if (!pointers[e.pointerId]) return;
+            delete pointers[e.pointerId];
+            var ids = Object.keys(pointers);
+            // After a pinch, carry on panning with the remaining finger
+            drag = ids.length === 1 ? { x: pointers[ids[0]].x, y: pointers[ids[0]].y, ox: z.x, oy: z.y } : null;
+        }
+        window.addEventListener('pointerup', endPointer);
+        window.addEventListener('pointercancel', endPointer);
+        window.addEventListener('resize', function () { if (z.img) { resetZoom(false); measure(); } });
 
         function openBoard(i) {
             var b = boards[i] || {};
             body.innerHTML = '';
             body.appendChild(makeCard(b, i, 'pb-large'));
+            z.img = b.src ? body.querySelector('img') : null;
+            if (z.img) {
+                z.img.loading = 'eager';
+                z.img.draggable = false;
+            }
+            z.s = 1; z.x = 0; z.y = 0;
+            box.classList.toggle('can-zoom', !!z.img);
+            applyZoom(false);
             lastFocus = document.activeElement;
             box.classList.add('is-open');
             document.documentElement.classList.add('pb-locked');
             box.querySelector('.pb-close').focus();
         }
         function closeBoard() {
-            box.classList.remove('is-open');
+            box.classList.remove('is-open', 'is-zoomed');
             document.documentElement.classList.remove('pb-locked');
+            pointers = {};
+            drag = null;
             if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
         box.addEventListener('click', function (e) {
-            if (e.target === box || e.target.closest('.pb-close')) closeBoard();
+            if (e.target.closest('.pb-close')) { closeBoard(); return; }
+            // A plain click on the empty backdrop closes; one that ends a drag does not
+            if (!moved && (e.target === box || e.target === body)) closeBoard();
+        });
+        box.addEventListener('keydown', function (e) {
+            if (!z.img) return;
+            if (e.key === '+' || e.key === '=') zoomStep(1.5);
+            else if (e.key === '-' || e.key === '_') zoomStep(1 / 1.5);
+            else if (e.key === '0') resetZoom(true);
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') { if (box.classList.contains('is-open')) closeBoard(); else setOpen(false); }
