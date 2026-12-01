@@ -20,7 +20,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-2';
+    css.href = base + 'project-boards.css?v=20261202-5';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -32,7 +32,8 @@
             el.type = 'button';
             el.setAttribute('aria-label', (b.title || label(i)) + ', open large');
         }
-        el.className = cls + (b.src ? '' : ' is-empty');
+        el.className = cls + (b.src ? ' has-img' : ' is-empty') + (b.w > b.h ? ' is-landscape' : '');
+        if (b.w && b.h && cls !== 'pb-mini') el.style.aspectRatio = b.w + ' / ' + b.h;
         el.dataset.index = i;
         if (b.src) {
             var img = document.createElement('img');
@@ -56,17 +57,14 @@
         // fixed elements to the page instead of the screen; mount outside it.
         var host = document.documentElement;
 
-        // Desktop rails: first half of the boards left, the rest right
-        var half = Math.ceil(boards.length / 2);
-        var rails = ['left', 'right'].map(function (side, s) {
+        // Desktop rail: every board in the left margin
+        var rails = ['left'].map(function (side) {
             var rail = document.createElement('aside');
             rail.className = 'pb-rail pb-rail--' + side;
             rail.setAttribute('aria-label', 'Project boards');
             var inner = document.createElement('div');
             inner.className = 'pb-rail-inner';
-            boards.slice(s ? half : 0, s ? boards.length : half).forEach(function (b, k) {
-                inner.appendChild(makeCard(b, (s ? half : 0) + k, 'pb-card'));
-            });
+            boards.forEach(function (b, i) { inner.appendChild(makeCard(b, i, 'pb-card')); });
             rail.appendChild(inner);
             host.appendChild(rail);
             return { el: rail, inner: inner, y: 0 };
@@ -148,17 +146,33 @@
             var r = main.getBoundingClientRect();
             var vw = document.documentElement.clientWidth;
             var gutter = Math.min(r.left, vw - r.right);
-            var w = Math.min(230, gutter - 56);
-            var next = w >= 150 ? 'rails' : 'stack';
+            var next = Math.min(230, gutter - 56) >= 150 ? 'rails' : 'stack';
             if (next !== mode) {
                 mode = next;
                 document.documentElement.setAttribute('data-pb-mode', mode);
             }
-            if (mode === 'rails') {
-                rails[0].el.style.width = rails[1].el.style.width = w + 'px';
-                rails[0].el.style.left = Math.round((r.left - w) / 2) + 'px';
-                rails[1].el.style.left = Math.round(r.right + (vw - r.right - w) / 2) + 'px';
-            }
+            if (mode === 'rails') fitRail(rails[0], r.left);
+        }
+
+        // Pick one or two columns, whichever gives the larger boards
+        var GAP = 18;
+        function fitRail(rail, gutter) {
+            var n = boards.length;
+            var tall = boards.reduce(function (m, b) { return Math.max(m, b.w && b.h ? b.h / b.w : 1.414); }, 0);
+            var availW = Math.min(320, gutter - 40);
+            var availH = window.innerHeight - 150;
+            var best = { cols: 1, w: 0 };
+            [1, 2].forEach(function (cols) {
+                var rows = Math.ceil(n / cols);
+                var cellW = (availW - (cols - 1) * GAP) / cols;
+                var w = Math.min(cellW, ((availH - (rows - 1) * GAP) / rows) / tall);
+                if (w > best.w + 4) best = { cols: cols, w: w };
+            });
+            var w = Math.floor(best.w);
+            var total = best.cols * w + (best.cols - 1) * GAP;
+            rail.inner.style.gridTemplateColumns = 'repeat(' + best.cols + ', ' + w + 'px)';
+            rail.el.style.width = total + 'px';
+            rail.el.style.left = Math.round((gutter - total) / 2) + 'px';
         }
 
         // Follow with a slight lag behind the scroll
