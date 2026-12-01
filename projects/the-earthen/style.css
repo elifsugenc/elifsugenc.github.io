@@ -2043,3 +2043,8 @@ html body .te-system-intro p {
     grid-column: 1 / -1;
     max-width: 82ch;
 }
+
+.te-section-render {
+    max-width: 520px;
+    margin-bottom: 56px !important;
+}
