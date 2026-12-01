@@ -23,7 +23,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-10';
+    css.href = base + 'project-boards.css?v=20261202-12';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -132,22 +132,29 @@
         var zoomBar = box.querySelector('.pb-zoombar');
         var zoomLevel = box.querySelector('.pb-zoom-level');
         var MAX = 6;
-        var z = { img: null, s: 1, x: 0, y: 0, cx: 0, cy: 0, w: 0, h: 0 };
+        var z = { img: null, board: null, s: 1, x: 0, y: 0, cx: 0, cy: 0, w: 0, h: 0 };
         var pointers = {};
         var drag = null;
         var moved = false;
 
         function applyZoom(animate) {
             if (!z.img) return;
+            if (!z.w || !z.h) measure();
             // Keep the board from being dragged fully out of view
             var limX = Math.max(0, (z.w * z.s - window.innerWidth) / 2 + 60);
             var limY = Math.max(0, (z.h * z.s - window.innerHeight) / 2 + 60);
             if (z.s <= 1) { z.x = 0; z.y = 0; }
             z.x = Math.max(-limX, Math.min(limX, z.x));
             z.y = Math.max(-limY, Math.min(limY, z.y));
-            // !important: the shared project theme resets transforms on images
-            z.img.style.setProperty('transition', animate ? 'transform 0.22s ease' : 'none', 'important');
-            z.img.style.setProperty('transform', 'translate(' + z.x + 'px,' + z.y + 'px) scale(' + z.s + ')', 'important');
+            // Resize the image box directly instead of transform: scale(), so the browser
+            // re-rasterizes from the full-resolution source at every zoom level.
+            // !important: the shared project theme resets transforms/transitions on images.
+            z.img.style.setProperty('transition', animate ? 'width 0.22s ease, height 0.22s ease, transform 0.22s ease' : 'none', 'important');
+            z.img.style.setProperty('max-width', 'none', 'important');
+            z.img.style.setProperty('max-height', 'none', 'important');
+            z.img.style.setProperty('width', (z.w * z.s).toFixed(2) + 'px', 'important');
+            z.img.style.setProperty('height', (z.h * z.s).toFixed(2) + 'px', 'important');
+            z.img.style.setProperty('transform', 'translate3d(' + z.x.toFixed(2) + 'px,' + z.y.toFixed(2) + 'px,0)', 'important');
             box.classList.toggle('is-zoomed', z.s > 1.01);
             zoomLevel.textContent = Math.round(z.s * 100) + '%';
         }
@@ -160,17 +167,24 @@
             z.s = ns;
             applyZoom(animate);
         }
-        // Untransformed size and centre of the board image
+        // Fitted 1x size and viewport centre of the board image
         function measure() {
             if (!z.img) return;
-            var t = z.img.style.getPropertyValue('transform');
-            z.img.style.setProperty('transform', 'none', 'important');
-            var r = z.img.getBoundingClientRect();
-            z.img.style.setProperty('transform', t, 'important');
-            z.cx = r.left + r.width / 2;
-            z.cy = r.top + r.height / 2;
-            z.w = r.width;
-            z.h = r.height;
+            var maxW = window.innerWidth * 0.92;
+            var maxH = window.innerHeight * 0.90;
+            var nw = (z.board && z.board.w) || z.img.naturalWidth || 0;
+            var nh = (z.board && z.board.h) || z.img.naturalHeight || 0;
+            if (nw && nh) {
+                var fit = Math.min(maxW / nw, maxH / nh);
+                z.w = nw * fit;
+                z.h = nh * fit;
+            } else {
+                var r = z.img.getBoundingClientRect();
+                z.w = r.width / (z.s || 1);
+                z.h = r.height / (z.s || 1);
+            }
+            z.cx = window.innerWidth / 2;
+            z.cy = window.innerHeight / 2;
         }
         function resetZoom(animate) { z.s = 1; z.x = 0; z.y = 0; applyZoom(animate); }
         function zoomStep(f) {
@@ -234,12 +248,13 @@
         }
         window.addEventListener('pointerup', endPointer);
         window.addEventListener('pointercancel', endPointer);
-        window.addEventListener('resize', function () { if (z.img) { resetZoom(false); measure(); } });
+        window.addEventListener('resize', function () { if (z.img) { measure(); resetZoom(false); } });
 
         function openBoard(i) {
             var b = boards[i] || {};
             body.innerHTML = '';
             body.appendChild(makeCard(b, i, 'pb-large'));
+            z.board = b;
             z.img = b.src ? body.querySelector('img') : null;
             if (z.img) {
                 z.img.loading = 'eager';
@@ -248,16 +263,27 @@
                 if (b.full) {
                     var shown = z.img, hi = new Image();
                     box.classList.add('is-loading');
-                    hi.onload = function () {
-                        if (z.img === shown) shown.src = b.full;
+                    var applyHi = function () {
+                        if (z.img === shown) {
+                            shown.removeAttribute('srcset');
+                            shown.removeAttribute('sizes');
+                            shown.src = b.full;
+                            measure();
+                            applyZoom(false);
+                        }
                         box.classList.remove('is-loading');
+                    };
+                    hi.onload = function () {
+                        if (hi.decode) hi.decode().then(applyHi, applyHi);
+                        else applyHi();
                     };
                     hi.onerror = function () { box.classList.remove('is-loading'); };
                     hi.src = b.full;
                 }
             }
-            z.s = 1; z.x = 0; z.y = 0;
+            z.s = 1; z.x = 0; z.y = 0; z.w = 0; z.h = 0;
             box.classList.toggle('can-zoom', !!z.img);
+            measure();
             applyZoom(false);
             lastFocus = document.activeElement;
             box.classList.add('is-open');
