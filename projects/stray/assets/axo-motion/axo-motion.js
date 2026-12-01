@@ -11,6 +11,7 @@
     var IMG_H = 2923;
     var track = root.querySelector('.axo-track');
     var stage = root.querySelector('.axo-stage');
+    var sticky = root.querySelector('.axo-sticky');
     var top = root.querySelector('.axo-layer--top');
     var mid = root.querySelector('.axo-layer--mid');
     var lines = root.querySelectorAll('.axo-lines line');
@@ -88,8 +89,11 @@
     function update() {
         ticking = false;
         if (reduce.matches) { render(1); return; }
+        // Both rects are in on-screen pixels, so this holds when the page is zoomed.
         var rect = track.getBoundingClientRect();
-        var span = track.offsetHeight - window.innerHeight;
+        var zoom = track.offsetHeight ? rect.height / track.offsetHeight : 1;
+        var stickTop = (parseFloat(getComputedStyle(sticky).top) || 0) * zoom;
+        var span = rect.height - sticky.getBoundingClientRect().height - stickTop;
         var p = span > 0 ? clamp(-rect.top / span) : 1;
         // Hold the stacked state briefly, then explode.
         render(ease(clamp((p - 0.1) / 0.75)));
