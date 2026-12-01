@@ -37,7 +37,7 @@
             title: 'EMEK MUSEUM',
             year: '2026',
             question: 'How can we make this labour visible again?',
-            img: '../../assets/emek-museum-hero.jpg',
+            img: '../../assets/emek-museum-axo-cover.jpg',
             url: '../emek-museum/',
             isCluster: true
         },
@@ -137,7 +137,7 @@
             title: 'BIO DECAY',
             year: '2025',
             question: 'What if buildings were designed to rot gracefully?',
-            img: '../../assets/bio-decay-cover.png',
+            img: '../../assets/bio-decay-axo-cover.jpg',
             url: '../bio-decay/',
             isCluster: true
         },
