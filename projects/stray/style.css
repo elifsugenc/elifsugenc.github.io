@@ -1366,7 +1366,8 @@ body.project-detail-body {
 .axo-motion.is-ready .axo-dim.is-lit { opacity: 0; }
 
 .axo-motion.is-ready .axo-track { height: 260vh; }
-.axo-motion { --axo-top: 96px; --axo-h: calc(100vh - var(--axo-top) - 3vh); }
+/* 100vh is scaled by the page zoom, so divide it back out to fill the screen */
+.axo-motion { --axo-top: 92px; --axo-h: calc(100vh / var(--page-zoom, 1) - var(--axo-top) - 3vh); }
 .axo-motion.is-ready .axo-sticky {
     position: sticky;
     top: var(--axo-top);

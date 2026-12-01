@@ -3364,3 +3364,13 @@ body.project-detail-body {
 html body .project-page-container .project-section {
     border-top: none !important;
 }
+
+/* =========================================================
+   Project pages render at 90% scale (header and content;
+   fixed overlays and the cursor stay at full size).
+   ========================================================= */
+body.project-detail-body > .project-nav,
+body.project-detail-body > .project-page-container {
+    --page-zoom: 0.9;
+    zoom: var(--page-zoom);
+}
