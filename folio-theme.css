@@ -1563,3 +1563,21 @@ body,
 #tab-design-approach { min-height: calc(100vh - 74px) !important; }
 /* On shorter screens the cluster shrinks so the tab still fits */
 #tab-design-approach .um-cluster-svg { width: min(380px, calc(100vh - 470px)) !important; height: auto !important; min-width: 260px; }
+
+/* Handwritten note across the bottom edge of the portrait */
+.about-portrait-wrap {
+    position: relative;
+    flex: 0 0 auto;
+    margin-bottom: 26px;
+}
+.about-portrait-note {
+    position: absolute;
+    left: -2px;
+    bottom: -30px;
+    width: 112%;
+    max-width: none !important;
+    height: auto;
+    pointer-events: none;
+    transform: rotate(-3deg);
+    transform-origin: left bottom;
+}
