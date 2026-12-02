@@ -9,6 +9,8 @@
 //       title: 'Board 01', w: 2000, h: 1125 }, ...];</script>
 // src is the small preview beside the text; srcset (optional) gives sharp 1x/2x
 // previews; full (optional) is the sharp file opened in the zoomable viewer.
+// A booklet is a board with pages: [url, ...]; its src is the cover, and it
+// opens as a book (two-page spreads on wide screens, single pages on phones).
 // Without it, four empty placeholders are shown.
 (function () {
     'use strict';
@@ -23,7 +25,7 @@
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-12';
+    css.href = base + 'project-boards.css?v=20261202-book';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
@@ -35,7 +37,7 @@
             el.type = 'button';
             el.setAttribute('aria-label', (b.title || label(i)) + ', open large');
         }
-        el.className = cls + (b.src ? ' has-img' : ' is-empty') + (b.w > b.h ? ' is-landscape' : '');
+        el.className = cls + (b.src ? ' has-img' : ' is-empty') + (b.w > b.h ? ' is-landscape' : '') + (b.pages ? ' is-book' : '');
         if (b.w && b.h && cls !== 'pb-mini') el.style.aspectRatio = b.w + ' / ' + b.h;
         el.dataset.index = i;
         if (b.src) {
@@ -248,11 +250,115 @@
         }
         window.addEventListener('pointerup', endPointer);
         window.addEventListener('pointercancel', endPointer);
-        window.addEventListener('resize', function () { if (z.img) { measure(); resetZoom(false); } });
+        window.addEventListener('resize', function () {
+            if (z.img) { measure(); resetZoom(false); }
+            if (book) renderBook('');
+        });
+
+        // ---------- Booklet: a board with pages turns like a book ----------
+        var book = null;
+        function spreadMode() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.15; }
+        // Pages shown together: the cover alone, then pairs, like a bound booklet
+        function spreadAt(n, total, wide) {
+            if (!wide) return [n];
+            if (n === 0) return [0];
+            var left = n % 2 === 1 ? n : n - 1;
+            return left + 1 < total ? [left, left + 1] : [left];
+        }
+        function renderBook(dir) {
+            var pages = book.b.pages, total = pages.length;
+            var wide = spreadMode();
+            var shown = spreadAt(book.n, total, wide);
+            book.shown = shown;
+            var spread = document.createElement('div');
+            spread.className = 'pb-spread' + (shown.length === 1 && wide ? (shown[0] === 0 ? ' is-cover' : ' is-last') : '') + (dir ? ' turn-' + dir : '');
+            shown.forEach(function (p) {
+                var page = document.createElement('div');
+                page.className = 'pb-page';
+                page.style.aspectRatio = book.b.w + ' / ' + book.b.h;
+                var img = document.createElement('img');
+                img.src = pages[p];
+                img.alt = (book.b.title || 'Booklet') + ', page ' + (p + 1);
+                img.draggable = false;
+                page.appendChild(img);
+                page.dataset.page = p;
+                spread.appendChild(page);
+            });
+            book.stage.innerHTML = '';
+            book.stage.appendChild(spread);
+            var first = shown[0] + 1, last = shown[shown.length - 1] + 1;
+            book.count.textContent = (first === last ? first : first + '–' + last) + ' / ' + total;
+            book.prev.disabled = shown[0] === 0;
+            book.next.disabled = shown[shown.length - 1] >= total - 1;
+            // Warm up the next and previous spreads
+            [shown[shown.length - 1] + 1, shown[shown.length - 1] + 2, shown[0] - 1, shown[0] - 2].forEach(function (p) {
+                if (p >= 0 && p < total) { var im = new Image(); im.src = pages[p]; }
+            });
+        }
+        function turn(step) {
+            if (!book) return;
+            var total = book.b.pages.length, shown = book.shown;
+            var n = step > 0 ? shown[shown.length - 1] + 1 : shown[0] - 1;
+            if (n < 0 || n >= total) return;
+            book.n = n;
+            renderBook(step > 0 ? 'next' : 'prev');
+        }
+        function openBook(b) {
+            var wrap = document.createElement('div');
+            wrap.className = 'pb-book';
+            wrap.innerHTML = '<button type="button" class="pb-turn pb-turn--prev" aria-label="Previous page">&#8249;</button>' +
+                '<div class="pb-book-stage"></div>' +
+                '<button type="button" class="pb-turn pb-turn--next" aria-label="Next page">&#8250;</button>' +
+                '<p class="pb-book-count" aria-live="polite"></p>';
+            body.appendChild(wrap);
+            book = {
+                b: b, n: 0, shown: [0],
+                stage: wrap.querySelector('.pb-book-stage'),
+                prev: wrap.querySelector('.pb-turn--prev'),
+                next: wrap.querySelector('.pb-turn--next'),
+                count: wrap.querySelector('.pb-book-count')
+            };
+            book.prev.addEventListener('click', function (e) { e.stopPropagation(); turn(-1); });
+            book.next.addEventListener('click', function (e) { e.stopPropagation(); turn(1); });
+            // Click the right-hand page to go on, the left-hand one to go back
+            book.stage.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (book.swiped) { book.swiped = false; return; }
+                var page = e.target.closest('.pb-page');
+                if (!page) return;
+                var r = page.getBoundingClientRect();
+                var onLeft = book.shown.length === 2 ? +page.dataset.page === book.shown[0] : e.clientX < r.left + r.width / 2;
+                turn(onLeft ? -1 : 1);
+            });
+            // Swipe sideways to turn
+            var sx = null, sy = 0;
+            book.stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+            book.stage.addEventListener('pointerup', function (e) {
+                if (sx === null) return;
+                var dx = e.clientX - sx, dy = e.clientY - sy;
+                sx = null;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { book.swiped = true; turn(dx < 0 ? 1 : -1); }
+            });
+            book.stage.addEventListener('pointercancel', function () { sx = null; });
+            renderBook('');
+        }
 
         function openBoard(i) {
             var b = boards[i] || {};
             body.innerHTML = '';
+            book = null;
+            if (b.pages) {
+                z.img = null; z.board = b;
+                box.classList.remove('can-zoom', 'is-zoomed');
+                box.classList.add('is-book');
+                openBook(b);
+                lastFocus = document.activeElement;
+                box.classList.add('is-open');
+                document.documentElement.classList.add('pb-locked');
+                box.querySelector('.pb-close').focus();
+                return;
+            }
+            box.classList.remove('is-book');
             body.appendChild(makeCard(b, i, 'pb-large'));
             z.board = b;
             z.img = b.src ? body.querySelector('img') : null;
@@ -291,7 +397,8 @@
             box.querySelector('.pb-close').focus();
         }
         function closeBoard() {
-            box.classList.remove('is-open', 'is-zoomed');
+            box.classList.remove('is-open', 'is-zoomed', 'is-book');
+            book = null;
             document.documentElement.classList.remove('pb-locked');
             pointers = {};
             drag = null;
@@ -303,6 +410,11 @@
             if (!moved && (e.target === box || e.target === body)) closeBoard();
         });
         box.addEventListener('keydown', function (e) {
+            if (book) {
+                if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); turn(1); }
+                else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
+                return;
+            }
             if (!z.img) return;
             if (e.key === '+' || e.key === '=') zoomStep(1.5);
             else if (e.key === '-' || e.key === '_') zoomStep(1 / 1.5);
