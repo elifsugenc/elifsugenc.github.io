@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
     const PLEIADES_CONFIG = {
         clusterMeta: {
-            name: 'MESSIER 45 // PLEIADES CLUSTER',
+            name: 'MESSIER 45 // ÜLKER CLUSTER',
             catalog: 'M45 / NGC 1432',
             constellation: 'TAURUS (THE BULL)',
             coordinates: 'RA 03h 47m 24s · DEC +24° 07′ 00″',
@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 triangleX: 500,
                 triangleY: 460,
                 subtle: true,
-                description: 'While only six or seven stars of the Pleiades are typically visible to the naked eye, the cluster actually contains over a thousand stars.'
+                description: 'While only six or seven stars of Ülker are typically visible to the naked eye, the cluster actually contains over a thousand stars.'
             }
         ],
         vertexAssociations: {
@@ -761,7 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (statusLabel) {
             statusLabel.textContent = isTargetConstellation
                 ? 'CONSTELLATION STATE • ALL PROJECTS'
-                : 'CLUSTER STATE • PLEIADES / M45 (7 STARS)';
+                : 'CLUSTER STATE • ÜLKER / M45 (7 STARS)';
         }
 
         // 1. Smoothly glide the 5 selected project stars
