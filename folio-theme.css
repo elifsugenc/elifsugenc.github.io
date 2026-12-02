@@ -1553,3 +1553,13 @@ body,
 .approach-header { border-bottom: 0 !important; padding-bottom: 8px !important; }
 .approach-block { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
 .ulker-method-field { border-top: 0 !important; }
+
+/* Methodology tab fits one screen: tighter spacing, links in the top bar */
+#tab-design-approach .approach-wrapper { gap: 22px !important; }
+#tab-design-approach .approach-centered-content { padding-bottom: 32px !important; }
+#tab-design-approach .ulker-method-field { padding: 14px 0 !important; }
+#tab-design-approach .um-cluster-svg { max-width: 380px !important; max-height: 380px !important; margin: 0 auto !important; }
+.approach-topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+#tab-design-approach { min-height: calc(100vh - 74px) !important; }
+/* On shorter screens the cluster shrinks so the tab still fits */
+#tab-design-approach .um-cluster-svg { width: min(380px, calc(100vh - 470px)) !important; height: auto !important; min-width: 260px; }
