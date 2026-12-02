@@ -320,21 +320,20 @@ html.pb-locked { overflow: hidden; }
     user-select: none;
 }
 .pb-spread {
+    position: relative;
     height: 100%;
     display: flex;
-    box-shadow: 0 18px 50px rgba(25, 29, 35, 0.22);
-    transform-origin: center;
+    transform-style: preserve-3d;
 }
-/* Cover alone sits where a right-hand page would; a lone last page on the left */
-.pb-spread.is-cover { margin-left: calc(86vh / 1.418); }
-.pb-spread.is-last { margin-right: calc(86vh / 1.418); }
 .pb-page {
     position: relative;
     height: 100%;
     background: #fff;
     overflow: hidden;
     cursor: pointer;
+    box-shadow: 0 18px 46px rgba(25, 29, 35, 0.2);
 }
+.pb-page.is-blank { background: transparent; box-shadow: none; cursor: default; }
 .pb-page img {
     display: block;
     width: 100% !important;
@@ -344,7 +343,7 @@ html.pb-locked { overflow: hidden; }
     pointer-events: none;
 }
 /* The fold between two pages */
-.pb-spread .pb-page + .pb-page::before {
+.pb-spread > .pb-page:not(.is-blank) + .pb-page:not(.is-blank)::before {
     content: '';
     position: absolute;
     top: 0; bottom: 0; left: 0;
@@ -353,7 +352,7 @@ html.pb-locked { overflow: hidden; }
     z-index: 1;
     pointer-events: none;
 }
-.pb-spread .pb-page:first-child:not(:last-child)::after {
+.pb-spread > .pb-page:first-child:not(.is-blank):not(:last-child)::after {
     content: '';
     position: absolute;
     top: 0; bottom: 0; right: 0;
@@ -361,19 +360,6 @@ html.pb-locked { overflow: hidden; }
     background: linear-gradient(270deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0));
     z-index: 1;
     pointer-events: none;
-}
-.pb-spread.turn-next { animation: pbTurnNext 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.pb-spread.turn-prev { animation: pbTurnPrev 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
-@keyframes pbTurnNext {
-    from { opacity: 0.25; transform: rotateY(-14deg) translateX(40px); }
-    to { opacity: 1; transform: none; }
-}
-@keyframes pbTurnPrev {
-    from { opacity: 0.25; transform: rotateY(14deg) translateX(-40px); }
-    to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .pb-spread.turn-next, .pb-spread.turn-prev { animation: none; }
 }
 .pb-turn {
     flex: 0 0 auto;
@@ -411,3 +397,42 @@ html.pb-locked { overflow: hidden; }
     .pb-turn--next { right: 8px; }
     .pb-book-count { bottom: 4px; }
 }
+
+/* The turning leaf: two faces back to back, hinged on the spine */
+.pb-leaf {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transform-style: preserve-3d;
+    z-index: 3;
+    pointer-events: none;
+}
+.pb-leaf--right { left: 50%; transform-origin: left center; }
+.pb-leaf--left { left: 0; transform-origin: right center; }
+.pb-leaf--single { left: 0; width: 100%; transform-origin: left center; }
+.pb-leaf.is-turning { transition: transform 0.72s cubic-bezier(0.45, 0.05, 0.25, 1); }
+.pb-face {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.pb-face--back { transform: rotateY(180deg); }
+.pb-face.is-blank { visibility: hidden; }
+/* Light falls across the leaf as it lifts */
+.pb-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.36s ease;
+}
+.pb-leaf--right .pb-face--front::after, .pb-leaf--single .pb-face--front::after { background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
+.pb-leaf--right .pb-face--back::after { background: linear-gradient(270deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
+.pb-leaf--left .pb-face--front::after { background: linear-gradient(270deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
+.pb-leaf--left .pb-face--back::after { background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
+.pb-leaf.is-turning .pb-face::after { opacity: 1; }
