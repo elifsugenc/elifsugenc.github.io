@@ -109,8 +109,8 @@ window.ARCHIVE_QUESTIONS = [
         id: "q-2026-emek",
         date: "2026",
         time: "",
-        question: "How can we make this labour visible again?",
-        reflection: "",
+        question: "What light costs?",
+        reflection: "The gasholders once made the gas that lit the city. Here the logic is turned around: every life lost at work takes a little more light out of the space.",
         tags: ["memory", "space", "body"],
         relatedProject: {
             id: "emek-museum",
