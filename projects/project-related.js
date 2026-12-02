@@ -36,7 +36,7 @@
             num: '01',
             title: 'EMEK MUSEUM',
             year: '2026',
-            question: 'How can we make this labour visible again?',
+            question: 'What light costs?',
             img: '../../assets/emek-museum-cover.jpg',
             url: '../emek-museum/',
             isCluster: true

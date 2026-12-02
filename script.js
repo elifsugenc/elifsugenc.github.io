@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'emek-museum',
             num: '01',
             title: 'EMEK MUSEUM',
-            question: 'How can we make this labour visible again?',
+            question: 'What light costs?',
             keywords: ['Collective Memory', 'Narratives', 'Spatial Justice'],
             year: '2026',
             medium: 'Design',
@@ -2472,12 +2472,14 @@ document.addEventListener('DOMContentLoaded', () => {
             'emek-museum': {
                 en: `
                     <p>Work-related accidents remain a persistent reality, particularly in Türkiye. Yet when workers lose their lives, the public narrative often ends with the accident itself; their labour, the time they gave, and the lives shaped through their work gradually disappear from view.</p>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 10px 0; border-left: 3px solid var(--proj-color, #2563eb); padding-left: 14px;">Emek Museum asks: how can we make this labour visible again?</p>
+                    <p style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 10px 0; border-left: 3px solid var(--proj-color, #2563eb); padding-left: 14px;">Emek Museum asks: what light costs?</p>
+                    <p>The gasholders once made the gas that lit the city. Here the logic is turned around: every life lost at work takes a little more light out of the space.</p>
                     <p style="font-family: monospace; font-size: 0.82rem; font-weight: 600; color: var(--proj-color, #2563eb); letter-spacing: 0.05em;">Spatial research &amp; counter-monument initiative in progress.</p>
                 `,
                 tr: `
                     <p>İş cinayetleri ve iş kazaları, özellikle Türkiye'de süregelen yakıcı bir gerçeklik olmaya devam ediyor. Ancak emekçiler yaşamlarını yitirdiğinde, kamusal anlatı çoğunlukla kazanın kendisiyle son buluyor; onların emeği, verdikleri zaman ve emekleriyle biçimlenen yaşamlar ise zamanla görünmezleşiyor.</p>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 10px 0; border-left: 3px solid var(--proj-color, #2563eb); padding-left: 14px;">Emek Museum soruyor: bu emeği yeniden nasıl görünür kılabiliriz?</p>
+                    <p style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 10px 0; border-left: 3px solid var(--proj-color, #2563eb); padding-left: 14px;">Emek Museum soruyor: ışığın bedeli ne?</p>
+                    <p>Gazometreler bir zamanlar şehri aydınlatan gazı üretiyordu. Burada mantık tersine dönüyor: işte hayatını kaybeden her can, mekândaki ışığı biraz daha söndürüyor.</p>
                     <p style="font-family: monospace; font-size: 0.82rem; font-weight: 600; color: var(--proj-color, #2563eb); letter-spacing: 0.05em;">Mekânsal araştırma ve karşı-anıt inisiyatifi geliştirilme aşamasındadır.</p>
                 `
             },
@@ -3139,7 +3141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             num: '01',
             title: 'EMEK MUSEUM',
             year: '2026',
-            question: 'How can we make this labour visible again?',
+            question: 'What light costs?',
             img: './assets/emek-museum-cover.jpg',
             url: './projects/emek-museum/',
             isCluster: true,
