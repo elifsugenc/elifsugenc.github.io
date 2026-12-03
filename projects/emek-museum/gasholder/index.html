@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=20261203-gh2">
+    <link rel="stylesheet" href="./style.css?v=20261203-gh3">
     <script type="importmap">
     {
         "imports": {
@@ -30,8 +30,8 @@
     <section class="gh-intro" aria-labelledby="gh-title">
         <p class="gh-kicker">EMEK MUSEUM · THE GASHOLDER</p>
         <h1 id="gh-title">What light costs</h1>
-        <p class="gh-lede">The gasworks once made the light of this city. On the facade of this gasholder hangs a steel plate for every life lost in Türkiye's major mine disasters, 1983 at the bottom, 2026 at the top, each name perforated in Morse. A light burns inside; it reaches the yard only between the plates and through the names.</p>
-        <p class="gh-how">Drag to turn, scroll to come closer, click a plate to read the record. Then stand in the yard.</p>
+        <p class="gh-lede">The gasworks once made the light of this city. On the facade of this gasholder hangs a steel plate for every life lost in Türkiye's major mine disasters, 1983 at the bottom, 2026 at the top, each name perforated in Morse. The plates hold back the light: from outside, the light within reaches you only between them and through the names; from inside, the daylight does.</p>
+        <p class="gh-how">Drag to turn, scroll to come closer, click a plate to read the record. Then step inside.</p>
         <button type="button" class="gh-enter">Enter</button>
     </section>
 
@@ -44,9 +44,9 @@
     </section>
 
     <!-- Light readout -->
-    <p class="gh-readout" aria-live="polite"><span class="gh-r-year">1983–2026</span> · <span class="gh-r-lost">955</span> lives lost · light left <span class="gh-r-pct">6</span>%</p>
+    <p class="gh-readout" aria-live="polite"><span class="gh-r-year">1983–2026</span> · <span class="gh-r-lost">955</span> lives lost · light left <span class="gh-r-pct">6</span>%<span class="gh-r-hint"> · scroll to move through the years</span></p>
 
-    <button type="button" class="gh-view" aria-pressed="false">Stand in the yard</button>
+    <button type="button" class="gh-view" aria-pressed="false">Step inside</button>
 
     <!-- Legend -->
     <aside class="gh-legend" aria-label="Disasters">
@@ -73,6 +73,6 @@
         document.querySelector('.gh-intro .gh-enter').addEventListener('click', function () { document.body.classList.remove('is-intro'); });
     </script>
     <script src="../what-light-costs/records.js?v=20261203-1"></script>
-    <script type="module" src="./app.js?v=20261203-gh4"></script>
+    <script type="module" src="./app.js?v=20261203-gh5"></script>
 </body>
 </html>

@@ -2,9 +2,10 @@
 // A gasholder's steel guide frame, seen as a cylinder of time: 1983 at the
 // bottom, 2026 at the top. On its facade hangs one dark steel plate for every
 // life lost in Türkiye's major mine disasters, the person's name perforated in
-// Morse code, as in the museum's memorial pavilion. A light burns inside; the
-// plates cast real shadows, so its light reaches the yard only between them and
-// through the perforated names. Plates without holes are the people whose
+// Morse code, as in the museum's memorial pavilion. The plates cast real
+// shadows: seen from outside, the light burning within reaches the yard only
+// between them and through the perforated names; stepping inside, the daylight
+// outside reaches you the same way. Plates without holes are the people whose
 // names are not yet in the archive.
 // Named people come from the Emek Museum archive (records.js); for disasters
 // whose names are not yet in the archive, the catalogue's count is used.
@@ -318,6 +319,7 @@ function build() {
     const plateMesh = new THREE.InstancedMesh(plateGeo, plateMat, total);
     plateMesh.customDistanceMaterial = plateShadow;
     plateMesh.castShadow = true;
+    plateMesh.receiveShadow = true; // the far plates sit in the shadow of the near ones
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const col = new THREE.Color();
     const rodPts = [];
@@ -342,10 +344,10 @@ function build() {
     scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(rodPts, 3)), frameMat));
 
     // Disaster colour as a faint glow of the steel; stronger when chosen
-    let hover = -1, picked = -1, focus = null;
+    let hover = -1, picked = -1, focus = null, againstDay = false;
     function paint(i) {
         const l = losses[i];
-        col.copy(l.ev.color).multiplyScalar(l.name ? 0.05 : 0.025);
+        col.copy(l.ev.color).multiplyScalar(againstDay ? 0.006 : l.name ? 0.05 : 0.025);
         if (focus) col.copy(l.ev.color).multiplyScalar(l.ev === focus ? 0.22 : 0);
         if (i === picked || i === hover) col.copy(l.ev.color).multiplyScalar(0.75);
         col.toArray(aEmit, i * 3);
@@ -367,7 +369,9 @@ function build() {
         g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
         return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
     })();
-    scene.add(core);
+    const within = new THREE.Group();
+    within.add(core);
+    scene.add(within);
     const glowTex = (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 128;
@@ -387,7 +391,7 @@ function build() {
         s.position.y = y;
         s.scale.set(3.6, 2.6, 1);
         s.material.opacity = 0.03 + 0.3 * Math.pow(lightAtY(y), 1.6);
-        scene.add(s);
+        within.add(s);
     }
     // Two lamps in the column cast the shadows; the lower one is brighter, as the light was before the losses
     [-3.6, 2.4].forEach((y) => {
@@ -398,8 +402,44 @@ function build() {
         lamp.shadow.bias = -0.0015;
         lamp.shadow.camera.near = 0.25;
         lamp.shadow.camera.far = 80;
-        scene.add(lamp);
+        within.add(lamp);
     });
+
+    // ---------- Seen from inside: daylight beyond the facade, held back by the plates ----------
+    const daylight = new THREE.Group();
+    daylight.visible = false;
+    const sky = (() => {
+        const g = new THREE.CylinderGeometry(R + 3, R + 3, H + 6, 64, 40, true);
+        const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
+        for (let i = 0; i < pos.count; i++) {
+            const y = Math.max(-H / 2, Math.min(H / 2, pos.getY(i)));
+            c.set(0xf6e7c8).multiplyScalar(0.02 + 0.3 * Math.pow(lightAtY(y), 1.2));
+            c.toArray(cols, i * 3);
+        }
+        g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
+    })();
+    daylight.add(sky);
+    // a dark roof, so only the facade lets light in
+    const roof = new THREE.Mesh(new THREE.CircleGeometry(R + 3, 64), new THREE.MeshBasicMaterial({ color: 0x0d0c0b, side: THREE.DoubleSide }));
+    roof.rotation.x = -Math.PI / 2;
+    roof.position.y = H / 2 + 0.6;
+    daylight.add(roof);
+    // Daylight falls in from above all around; each beam is cut by the plates and the names on them
+    const SUNS = 6;
+    for (let i = 0; i < SUNS; i++) {
+        const a = (i + 0.5) / SUNS * Math.PI * 2;
+        const sun = new THREE.SpotLight(0xf6e7c8, 40, 0, 0.55, 0.6, 1.2);
+        sun.position.set(Math.cos(a) * (R + 2.6), H / 2 + 0.4, Math.sin(a) * (R + 2.6));
+        sun.target.position.set(-Math.cos(a) * 2, GROUND, -Math.sin(a) * 2);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        sun.shadow.bias = -0.0008;
+        sun.shadow.camera.near = 0.5;
+        sun.shadow.camera.far = 30;
+        daylight.add(sun, sun.target);
+    }
+    scene.add(daylight);
     scene.add(new THREE.HemisphereLight(0x8a8070, 0x0d0c0b, 0.25)); // a faint night, so the steel reads from outside
     // The yard: it receives whatever light gets through
     const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ color: 0x5a5048, roughness: 0.95, metalness: 0 }));
@@ -428,6 +468,7 @@ function build() {
     scene.add(marker);
 
     // ---------- Readout ----------
+    let inside = false;
     function readoutAt(when, label) {
         const n = countAt(when);
         $('.gh-r-year').textContent = label;
@@ -443,9 +484,14 @@ function build() {
             return;
         }
         marker.material.opacity = 0;
-        $('.gh-r-year').textContent = '1983–2026';
-        $('.gh-r-lost').textContent = total;
-        $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
+        if (inside) {
+            const w = Math.min(2026.99, Math.max(T0, whenOf(controls.target.y)));
+            readoutAt(w, 'at ' + Math.floor(w));
+        } else {
+            $('.gh-r-year').textContent = '1983–2026';
+            $('.gh-r-lost').textContent = total;
+            $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
+        }
     }
     readout(-1);
 
@@ -578,9 +624,9 @@ function build() {
         if (e.key === 'Escape') { closeRecord(); setFocus(null); }
     });
 
-    // ---------- Stand in the yard / step back ----------
+    // ---------- Step inside / outside ----------
     const viewBtn = $('.gh-view');
-    let yard = false;
+    const EYE_MIN = -H / 2 + 0.4, EYE_MAX = H / 2 - 0.4;
     function fly(toTarget, toCamera, toFov, done) {
         flying = {
             t0: performance.now(), dur: 1600,
@@ -590,23 +636,47 @@ function build() {
         };
         controls.enabled = false;
     }
-    function setYard(on) {
-        yard = on;
-        viewBtn.textContent = on ? 'Step back' : 'Stand in the yard';
+    function setInside(on) {
+        inside = on;
+        body.classList.toggle('is-inside', on);
+        viewBtn.textContent = on ? 'Step outside' : 'Step inside';
         viewBtn.setAttribute('aria-pressed', String(on));
         setHover(-1);
-        const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
         if (on) {
-            controls.minDistance = 4;
-            controls.maxDistance = 18;
-            fly(new THREE.Vector3(0, GROUND + 2.2, 0), dir.multiplyScalar(R + 7.5).setY(GROUND + 1.5), 55);
+            const eye = yOf(2014.4); // the year of Soma, where the facade is fullest
+            const dir = camera.position.clone().setY(0).normalize();
+            const target = new THREE.Vector3(0, eye, 0);
+            controls.minDistance = 0.01;
+            controls.maxDistance = 0.2;
+            controls.maxPolarAngle = Math.PI;
+            fly(target, target.clone().addScaledVector(dir, 0.05), 62, () => {
+                controls.enableZoom = false;
+                controls.rotateSpeed = -0.35;
+                controls.autoRotateSpeed = -0.25;
+            });
         } else {
-            controls.minDistance = 8;
-            controls.maxDistance = 45;
-            fly(new THREE.Vector3(0, 0, 0), dir.multiplyScalar(31).setY(3.5), 40);
+            controls.enableZoom = true;
+            controls.rotateSpeed = 1;
+            controls.autoRotateSpeed = 0.45;
+            const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
+            fly(new THREE.Vector3(0, 0, 0), dir.multiplyScalar(31).setY(3.5), 40, () => {
+                controls.minDistance = 8;
+                controls.maxDistance = 45;
+                controls.maxPolarAngle = Math.PI / 2 + 0.3;
+            });
         }
     }
-    viewBtn.addEventListener('click', () => { if (!flying) setYard(!yard); });
+    viewBtn.addEventListener('click', () => { if (!flying) setInside(!inside); });
+    // Inside, the wheel moves you up and down through the years
+    canvas.addEventListener('wheel', (e) => {
+        if (!inside || flying) return;
+        e.preventDefault();
+        const dy = -e.deltaY * 0.004;
+        const y = Math.max(EYE_MIN, Math.min(EYE_MAX, controls.target.y + dy));
+        camera.position.y += y - controls.target.y;
+        controls.target.y = y;
+        if (hover < 0) readout(picked);
+    }, { passive: false });
 
     // ---------- Loop ----------
     window.addEventListener('resize', () => {
@@ -623,12 +693,23 @@ function build() {
             camera.fov = flying.fromF + (flying.toF - flying.fromF) * k;
             camera.updateProjectionMatrix();
             camera.lookAt(controls.target);
-            if (t >= 1) { const f = flying; flying = null; controls.enabled = true; if (f.done) f.done(); }
+            if (t >= 1) { const f = flying; flying = null; controls.enabled = true; if (f.done) f.done(); readout(picked); }
         } else {
             controls.update();
         }
         // never below the yard
         if (camera.position.y < GROUND + 0.3) camera.position.y = GROUND + 0.3;
+        // what lights the plates depends on where you stand
+        const isIn = Math.hypot(camera.position.x, camera.position.z) < R - 0.2 && Math.abs(camera.position.y) < H / 2;
+        if (isIn !== daylight.visible) {
+            daylight.visible = isIn;
+            within.visible = !isIn;
+            plateMat.color.setHex(isIn ? 0x14110f : 0x403a34); // against the day, the steel is a silhouette
+            againstDay = isIn;
+            for (let i = 0; i < total; i++) paint(i);
+            emitAttr.needsUpdate = true;
+            renderer.shadowMap.needsUpdate = true;
+        }
         if (pointerDirty && px >= 0 && !flying) { pointerDirty = false; setHover(pick(px, py)); }
         renderer.render(scene, camera);
         requestAnimationFrame(frameLoop);
