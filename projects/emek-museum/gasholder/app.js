@@ -2,9 +2,10 @@
 // A gasholder's steel guide frame, seen as a cylinder of time: 1983 at the
 // bottom, 2026 at the top. On its facade hangs one dark steel plate for every
 // life lost in Türkiye's major mine disasters, the person's name perforated in
-// Morse code, as in the museum's memorial pavilion. The plates hold back the
-// light; it only passes between them and through the names. Plates without
-// holes are the people whose names are not yet in the archive.
+// Morse code, as in the museum's memorial pavilion. A light burns inside; the
+// plates cast real shadows, so its light reaches the yard only between them and
+// through the perforated names. Plates without holes are the people whose
+// names are not yet in the archive.
 // Named people come from the Emek Museum archive (records.js); for disasters
 // whose names are not yet in the archive, the catalogue's count is used.
 import * as THREE from 'three';
@@ -92,17 +93,23 @@ function build() {
     const whenOf = (y) => T0 + (y + H / 2) / H * (T1 - T0);
     const lightAtY = (y) => lightLeft(countAt(whenOf(y)));
     const WARM = new THREE.Color(0xffd29a);
+    const LAMP = 60;
 
     const stage = $('.gh-stage');
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x0d0c0b, 1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false; // nothing moves: draw the shadows once
+    renderer.shadowMap.needsUpdate = true;
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x0d0c0b, 26, 70);
-    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.01, 200);
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 200);
+    const GROUND = -H / 2 - 0.6;
     const OUTSIDE = new THREE.Vector3(18, 3.5, 26);
     camera.position.copy(OUTSIDE);
 
@@ -112,6 +119,7 @@ function build() {
     controls.enablePan = false;
     controls.minDistance = 8;
     controls.maxDistance = 45;
+    controls.maxPolarAngle = Math.PI / 2 + 0.3;
     controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     controls.autoRotateSpeed = 0.45;
     const canAutoRotate = controls.autoRotate;
@@ -157,7 +165,7 @@ function build() {
     }
     frame.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(postPts, 3)), frameMat));
     const base = new THREE.Line(ringGeo(R + 0.6), railMat);
-    base.position.y = -H / 2 - 0.6;
+    base.position.y = GROUND + 0.01;
     frame.add(base);
     scene.add(frame);
 
@@ -215,7 +223,7 @@ function build() {
         });
     });
 
-    // ---------- Morse plates drawn into one atlas: white = perforation ----------
+    // ---------- Morse plates drawn into one atlas: white = steel, black = perforation ----------
     const CELL_W = 32, CELL_H = 256, ATLAS_COLS = 128;
     const named = losses.map((l, i) => i).filter((i) => losses[i].name);
     const ATLAS_ROWS = Math.ceil((named.length + 1) / ATLAS_COLS);
@@ -223,9 +231,9 @@ function build() {
     atlas.width = CELL_W * ATLAS_COLS;
     atlas.height = CELL_H * ATLAS_ROWS;
     const ag = atlas.getContext('2d');
-    ag.fillStyle = '#000';
-    ag.fillRect(0, 0, atlas.width, atlas.height);
     ag.fillStyle = '#fff';
+    ag.fillRect(0, 0, atlas.width, atlas.height);
+    ag.fillStyle = '#000';
     // Plate units: a dot is a round hole, a dash a slot along the column
     const DOT = 0.03, DASH = 0.08, GAP = 0.016, LETTER = 0.045, WORD = 0.1, MARGIN = 0.07, MAX_COL = PLATE_MAX - 2 * MARGIN;
     const symLen = (s) => (s === '.' ? DOT : DASH);
@@ -288,94 +296,78 @@ function build() {
     const atlasTex = new THREE.CanvasTexture(atlas);
     atlasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-    // ---------- The plates: one instanced mesh, a small shader for steel and light ----------
+    // ---------- The plates: steel with real perforations ----------
     const plateGeo = new THREE.PlaneGeometry(1, 1);
     plateGeo.translate(0, -0.5, 0); // hang from the top edge
-    const aCell = new Float32Array(total * 2), aColor = new Float32Array(total * 3), aLight = new Float32Array(total), aTone = new Float32Array(total);
-    const plateMat = new THREE.ShaderMaterial({
-        uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-            uCells: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
-            uWarm: { value: WARM.clone() },
-            uInside: { value: 0 }
-        }]),
-        vertexShader: `
-            #include <common>
-            #include <fog_pars_vertex>
-            attribute vec2 aCell; attribute vec3 aColor; attribute float aLight; attribute float aTone;
-            uniform vec2 uCells;
-            varying vec2 vUv; varying vec3 vColor; varying float vLight; varying float vTone;
-            void main() {
-                vUv = vec2((aCell.x + uv.x) / uCells.x, 1.0 - (aCell.y + 1.0 - uv.y) / uCells.y);
-                vColor = aColor; vLight = aLight; vTone = aTone;
-                vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-                gl_Position = projectionMatrix * mvPosition;
-                #include <fog_vertex>
-            }`,
-        fragmentShader: `
-            #include <common>
-            #include <fog_pars_fragment>
-            uniform sampler2D uAtlas; uniform vec3 uWarm; uniform float uInside;
-            varying vec2 vUv; varying vec3 vColor; varying float vLight; varying float vTone;
-            void main() {
-                float hole = smoothstep(0.15, 0.6, texture2D(uAtlas, vUv).r);
-                vec3 plate = vColor;
-                // seen from outside, the inner faces of the far plates catch the light within
-                if (!gl_FrontFacing && uInside < 0.5) plate += uWarm * vLight * 0.1;
-                vec3 glow = uWarm * (uInside > 0.5 ? 0.95 + 0.5 * vLight : 0.5 + 0.7 * vLight) * vTone;
-                gl_FragColor = vec4(mix(plate, glow, hole), 1.0);
-                #include <fog_fragment>
-            }`,
-        side: THREE.DoubleSide,
-        fog: true
-    });
-    plateMat.uniforms.uAtlas = { value: atlasTex };
+    const aCell = new Float32Array(total * 2), aEmit = new Float32Array(total * 3);
+    // every plate reads its own cell of the atlas
+    const atlasUv = (sh) => {
+        sh.uniforms.uCells = { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) };
+        sh.vertexShader = 'attribute vec2 aCell;\nuniform vec2 uCells;\n' + sh.vertexShader.replace('#include <uv_vertex>',
+            '#include <uv_vertex>\n    vAlphaMapUv = vec2((aCell.x + uv.x) / uCells.x, 1.0 - (aCell.y + 1.0 - uv.y) / uCells.y);');
+    };
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x403a34, roughness: 0.55, metalness: 0.4, alphaMap: atlasTex, alphaTest: 0.5, side: THREE.DoubleSide });
+    plateMat.onBeforeCompile = (sh) => {
+        atlasUv(sh);
+        sh.vertexShader = 'attribute vec3 aEmit;\nvarying vec3 vEmit;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n    vEmit = aEmit;');
+        sh.fragmentShader = 'varying vec3 vEmit;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n    totalEmissiveRadiance += vEmit;');
+    };
+    // the shadow sees the same holes, so the light really passes through the names
+    const plateShadow = new THREE.MeshDistanceMaterial({ alphaMap: atlasTex, alphaTest: 0.5, side: THREE.DoubleSide });
+    plateShadow.onBeforeCompile = atlasUv;
     const plateMesh = new THREE.InstancedMesh(plateGeo, plateMat, total);
+    plateMesh.customDistanceMaterial = plateShadow;
+    plateMesh.castShadow = true;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    const STEEL = new THREE.Color(0x151311), col = new THREE.Color();
+    const col = new THREE.Color();
     const rodPts = [];
     plates.forEach((p, i) => {
         const a = (p.col + 0.5) / COLS * Math.PI * 2;
         const top = railY(p.row) - 0.07;
         p.top = new THREE.Vector3(Math.cos(a) * R, top, Math.sin(a) * R);
         p.center = new THREE.Vector3(Math.cos(a) * R, top - p.h / 2, Math.sin(a) * R);
-        p.angle = a;
         q.setFromAxisAngle(up, Math.PI / 2 - a);
         sc.set(PLATE_W, p.h, 1);
         m4.compose(p.top, q, sc);
         plateMesh.setMatrixAt(i, m4);
         aCell[i * 2] = p.cell % ATLAS_COLS;
         aCell[i * 2 + 1] = Math.floor(p.cell / ATLAS_COLS);
-        aLight[i] = lightAtY(p.center.y);
         rodPts.push(p.top.x * RF / R, railY(p.row), p.top.z * RF / R, p.top.x, top, p.top.z);
     });
     plateGeo.setAttribute('aCell', new THREE.InstancedBufferAttribute(aCell, 2));
-    const colorAttr = new THREE.InstancedBufferAttribute(aColor, 3);
-    const toneAttr = new THREE.InstancedBufferAttribute(aTone, 1);
-    plateGeo.setAttribute('aColor', colorAttr);
-    plateGeo.setAttribute('aLight', new THREE.InstancedBufferAttribute(aLight, 1));
-    plateGeo.setAttribute('aTone', toneAttr);
+    const emitAttr = new THREE.InstancedBufferAttribute(aEmit, 3);
+    plateGeo.setAttribute('aEmit', emitAttr);
     plateMesh.instanceMatrix.needsUpdate = true;
     scene.add(plateMesh);
     scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(rodPts, 3)), frameMat));
 
+    // Disaster colour as a faint glow of the steel; stronger when chosen
     let hover = -1, picked = -1, focus = null;
     function paint(i) {
         const l = losses[i];
-        col.copy(STEEL).lerp(l.ev.color, l.name ? 0.16 : 0.07);
-        let tone = 1.25;
-        if (focus && l.ev !== focus) { col.multiplyScalar(0.35); tone = 0.12; }
-        if (i === picked || i === hover) { col.lerp(l.ev.color, 0.55); tone = 1.9; }
-        col.toArray(aColor, i * 3);
-        aTone[i] = tone;
+        col.copy(l.ev.color).multiplyScalar(l.name ? 0.05 : 0.025);
+        if (focus) col.copy(l.ev.color).multiplyScalar(l.ev === focus ? 0.22 : 0);
+        if (i === picked || i === hover) col.copy(l.ev.color).multiplyScalar(0.75);
+        col.toArray(aEmit, i * 3);
     }
     function repaint(list) {
         list.forEach((i) => { if (i >= 0) paint(i); });
-        colorAttr.needsUpdate = true;
-        toneAttr.needsUpdate = true;
+        emitAttr.needsUpdate = true;
     }
     for (let i = 0; i < total; i++) paint(i);
 
-    // ---------- Light: within the gasholder seen from outside; daylight beyond it seen from inside ----------
+    // ---------- The light: a column inside, brightest where the story begins ----------
+    const core = (() => {
+        const g = new THREE.CylinderGeometry(0.2, 0.2, H, 24, 60, true);
+        const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
+        for (let i = 0; i < pos.count; i++) {
+            c.copy(WARM).multiplyScalar(0.1 + 1.3 * lightAtY(pos.getY(i)));
+            c.toArray(cols, i * 3);
+        }
+        g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+    })();
+    scene.add(core);
     const glowTex = (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 128;
@@ -388,43 +380,33 @@ function build() {
         g.fillRect(0, 0, 128, 128);
         return new THREE.CanvasTexture(c);
     })();
-    const glow = new THREE.Group();
-    const GLOWS = 30;
+    const GLOWS = 24;
     for (let i = 0; i < GLOWS; i++) {
         const y = -H / 2 + (i + 0.5) / GLOWS * H;
         const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, color: 0xf6c890 }));
         s.position.y = y;
-        s.scale.set(7.5, 4.2, 1);
-        s.material.opacity = 0.05 + 0.42 * Math.pow(lightAtY(y), 1.6);
-        glow.add(s);
+        s.scale.set(3.6, 2.6, 1);
+        s.material.opacity = 0.03 + 0.3 * Math.pow(lightAtY(y), 1.6);
+        scene.add(s);
     }
-    scene.add(glow);
-
-    // Daylight around the gasholder, brighter where the story begins
-    const sky = (() => {
-        const g = new THREE.CylinderGeometry(R + 3, R + 3, H + 6, 64, 40, true);
-        const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
-        for (let i = 0; i < pos.count; i++) {
-            const y = Math.max(-H / 2, Math.min(H / 2, pos.getY(i)));
-            c.set(0xf6e7c8).multiplyScalar(0.012 + 0.12 * lightAtY(y));
-            c.toArray(cols, i * 3);
-        }
-        g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-        const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
-        m.visible = false;
-        return m;
-    })();
-    scene.add(sky);
-    // Floor and roof of the room, so the inside is dark
-    const caps = new THREE.Group();
-    [-H / 2 - 0.6, H / 2 + 0.6].forEach((y) => {
-        const d = new THREE.Mesh(new THREE.CircleGeometry(R + 0.2, 64), new THREE.MeshBasicMaterial({ color: 0x0d0c0b, side: THREE.DoubleSide }));
-        d.rotation.x = -Math.PI / 2;
-        d.position.y = y;
-        caps.add(d);
+    // Two lamps in the column cast the shadows; the lower one is brighter, as the light was before the losses
+    [-3.6, 2.4].forEach((y) => {
+        const lamp = new THREE.PointLight(0xffd29a, LAMP * (0.12 + 0.88 * lightAtY(y)), 0, 1.4);
+        lamp.position.set(0, y, 0);
+        lamp.castShadow = true;
+        lamp.shadow.mapSize.set(2048, 2048);
+        lamp.shadow.bias = -0.0015;
+        lamp.shadow.camera.near = 0.25;
+        lamp.shadow.camera.far = 80;
+        scene.add(lamp);
     });
-    caps.visible = false;
-    scene.add(caps);
+    scene.add(new THREE.HemisphereLight(0x8a8070, 0x0d0c0b, 0.25)); // a faint night, so the steel reads from outside
+    // The yard: it receives whatever light gets through
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ color: 0x5a5048, roughness: 0.95, metalness: 0 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = GROUND;
+    ground.receiveShadow = true;
+    scene.add(ground);
 
     // ---------- Dust and stars ----------
     {
@@ -446,7 +428,6 @@ function build() {
     scene.add(marker);
 
     // ---------- Readout ----------
-    let inside = false;
     function readoutAt(when, label) {
         const n = countAt(when);
         $('.gh-r-year').textContent = label;
@@ -462,14 +443,9 @@ function build() {
             return;
         }
         marker.material.opacity = 0;
-        if (inside) {
-            const w = Math.min(2026.99, Math.max(T0, whenOf(controls.target.y)));
-            readoutAt(w, 'at ' + Math.floor(w));
-        } else {
-            $('.gh-r-year').textContent = '1983–2026';
-            $('.gh-r-lost').textContent = total;
-            $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
-        }
+        $('.gh-r-year').textContent = '1983–2026';
+        $('.gh-r-lost').textContent = total;
+        $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
     }
     readout(-1);
 
@@ -602,9 +578,9 @@ function build() {
         if (e.key === 'Escape') { closeRecord(); setFocus(null); }
     });
 
-    // ---------- Step inside / outside ----------
+    // ---------- Stand in the yard / step back ----------
     const viewBtn = $('.gh-view');
-    const EYE_MIN = -H / 2 + 0.4, EYE_MAX = H / 2 - 0.4;
+    let yard = false;
     function fly(toTarget, toCamera, toFov, done) {
         flying = {
             t0: performance.now(), dur: 1600,
@@ -614,45 +590,23 @@ function build() {
         };
         controls.enabled = false;
     }
-    function setInside(on) {
-        inside = on;
-        body.classList.toggle('is-inside', on);
-        viewBtn.textContent = on ? 'Step outside' : 'Step inside';
+    function setYard(on) {
+        yard = on;
+        viewBtn.textContent = on ? 'Step back' : 'Stand in the yard';
         viewBtn.setAttribute('aria-pressed', String(on));
         setHover(-1);
+        const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
         if (on) {
-            const eye = yOf(2014.4); // the year of Soma, where the facade is fullest
-            const dir = camera.position.clone().setY(0).normalize();
-            const target = new THREE.Vector3(0, eye, 0);
-            controls.minDistance = 0.01;
-            controls.maxDistance = 0.2;
-            fly(target, target.clone().addScaledVector(dir, 0.05), 62, () => {
-                controls.enableZoom = false;
-                controls.rotateSpeed = -0.35;
-                controls.autoRotateSpeed = -0.25;
-            });
+            controls.minDistance = 4;
+            controls.maxDistance = 18;
+            fly(new THREE.Vector3(0, GROUND + 2.2, 0), dir.multiplyScalar(R + 7.5).setY(GROUND + 1.5), 55);
         } else {
-            controls.enableZoom = true;
-            controls.rotateSpeed = 1;
-            controls.autoRotateSpeed = 0.45;
-            const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
-            fly(new THREE.Vector3(0, 0, 0), dir.multiplyScalar(31).setY(3.5), 40, () => {
-                controls.minDistance = 8;
-                controls.maxDistance = 45;
-            });
+            controls.minDistance = 8;
+            controls.maxDistance = 45;
+            fly(new THREE.Vector3(0, 0, 0), dir.multiplyScalar(31).setY(3.5), 40);
         }
     }
-    viewBtn.addEventListener('click', () => { if (!flying) setInside(!inside); });
-    // Inside, the wheel moves you up and down through the years
-    canvas.addEventListener('wheel', (e) => {
-        if (!inside || flying) return;
-        e.preventDefault();
-        const dy = -e.deltaY * 0.004;
-        const y = Math.max(EYE_MIN, Math.min(EYE_MAX, controls.target.y + dy));
-        camera.position.y += y - controls.target.y;
-        controls.target.y = y;
-        if (hover < 0) readout(picked);
-    }, { passive: false });
+    viewBtn.addEventListener('click', () => { if (!flying) setYard(!yard); });
 
     // ---------- Loop ----------
     window.addEventListener('resize', () => {
@@ -669,17 +623,12 @@ function build() {
             camera.fov = flying.fromF + (flying.toF - flying.fromF) * k;
             camera.updateProjectionMatrix();
             camera.lookAt(controls.target);
-            if (t >= 1) { const f = flying; flying = null; controls.enabled = true; if (f.done) f.done(); readout(picked); }
+            if (t >= 1) { const f = flying; flying = null; controls.enabled = true; if (f.done) f.done(); }
         } else {
             controls.update();
         }
-        // what you see depends on where you stand
-        const r = Math.hypot(camera.position.x, camera.position.z);
-        const isIn = r < R - 0.2 && Math.abs(camera.position.y) < H / 2;
-        sky.visible = isIn;
-        caps.visible = isIn;
-        glow.visible = !isIn;
-        plateMat.uniforms.uInside.value = isIn ? 1 : 0;
+        // never below the yard
+        if (camera.position.y < GROUND + 0.3) camera.position.y = GROUND + 0.3;
         if (pointerDirty && px >= 0 && !flying) { pointerDirty = false; setHover(pick(px, py)); }
         renderer.render(scene, camera);
         requestAnimationFrame(frameLoop);
