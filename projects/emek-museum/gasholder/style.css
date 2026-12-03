@@ -144,8 +144,6 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
 }
 .gh-view:hover, .gh-view:focus-visible { color: #fff; border-color: var(--day); background: rgba(194, 80, 47, 0.25); outline: none; }
 body.is-intro .gh-view { opacity: 0; pointer-events: none; }
-.gh-readout .gh-r-hint { display: none; }
-body.is-inside .gh-readout .gh-r-hint { display: inline; color: var(--soft); }
 
 /* ---------- Legend ---------- */
 .gh-legend {
