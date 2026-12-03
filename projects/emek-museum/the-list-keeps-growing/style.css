@@ -214,7 +214,7 @@ main {
     color: rgba(245, 245, 242, 0.34);
 }
 
-/* Individual reserved space for each worker whose name is not yet recorded */
+/* adı henüz kayda geçmemiş her işçi için ayrılmış yer */
 #name-mosaic li.is-unrecorded {
     vertical-align: baseline;
     padding: 0.32em 0;
@@ -249,7 +249,7 @@ main {
     outline: none;
 }
 
-/* Memorial record detail popover */
+/* anma kaydı detay kutusu */
 .memorial-detail {
     width: 100%;
     min-width: 0;
