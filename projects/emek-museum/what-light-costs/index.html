@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0c0b">
+    <title>What Light Costs — The Lamp Room | Emek Museum</title>
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=blue">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css?v=20261203-2">
+</head>
+<body class="is-intro">
+    <a class="lr-back" href="../" aria-label="Return to Emek Museum">&larr; EMEK MUSEUM</a>
+    <button type="button" class="lr-sound" aria-pressed="false" aria-label="Sound off">SOUND · OFF</button>
+
+    <!-- The gas lamp: its light is the room's light -->
+    <div class="lr-lamp" aria-hidden="true">
+        <div class="lr-glow"></div>
+        <div class="lr-flame"></div>
+    </div>
+
+    <!-- Opening -->
+    <section class="lr-intro" aria-labelledby="lr-title">
+        <p class="lr-kicker">EMEK MUSEUM · THE LAMP ROOM</p>
+        <h1 id="lr-title">What light costs</h1>
+        <p class="lr-lede">The gasworks once made the light of this city. In this room the logic is turned around: every name you learn takes a little of the light away.</p>
+        <p class="lr-how">Hold a point of light to read the person it stands for.</p>
+        <button type="button" class="lr-enter">Enter the room</button>
+    </section>
+
+    <!-- The room -->
+    <main class="lr-room" aria-label="The lamp room">
+        <div class="lr-reading" aria-live="polite" aria-atomic="true">
+            <p class="lr-reading-hint">Hold a point of light.</p>
+            <div class="lr-person" hidden>
+                <h2 class="lr-name"></h2>
+                <p class="lr-life"></p>
+                <p class="lr-event"></p>
+                <a class="lr-source" target="_blank" rel="noopener noreferrer">name source ↗</a>
+            </div>
+        </div>
+
+        <div class="lr-field-wrap">
+            <canvas class="lr-field" aria-hidden="true"></canvas>
+            <div class="lr-tip" aria-hidden="true"></div>
+        </div>
+
+        <div class="lr-bar">
+            <p class="lr-count"><span class="lr-n">0</span> of <span class="lr-total">0</span> remembered · light left <span class="lr-pct">100</span>%</p>
+            <div class="lr-actions">
+                <button type="button" class="lr-next">Remember the next name</button>
+                <button type="button" class="lr-leave">Leave the room</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- The end -->
+    <section class="lr-end" aria-live="polite" hidden>
+        <p class="lr-end-count"></p>
+        <p class="lr-end-line">The light did not go out by accident.</p>
+        <div class="lr-end-links">
+            <a href="../the-list-keeps-growing/">Read every name in the archive &rarr;</a>
+            <a href="../">Back to Emek Museum &rarr;</a>
+            <button type="button" class="lr-again">Light the lamp again</button>
+        </div>
+    </section>
+
+    <p class="lr-credit">Names and sources from the Emek Museum archive · Kozlu 1992, Soma 2014, Ermenek 2014, Amasra 2022, Gelik 2026. This interactive experience was designed and coded with AI (Claude), from the project's concept.</p>
+
+    <script src="./records.js?v=20261203-1"></script>
+    <script src="./app.js?v=20261203-2"></script>
+</body>
+</html>
