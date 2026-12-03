@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" href="./style.css?v=20261114-nav-blue-v1">
 
-    <link rel="stylesheet" href="./folio-theme.css?v=20261203-cue">
+    <link rel="stylesheet" href="./folio-theme.css?v=20261203-poster">
 
 </head>
 
@@ -562,6 +562,8 @@
 
                             <div class="section-label">METHODOLOGY &middot; SPATIAL INQUIRY &amp; DESIGN FRAMEWORK</div>
 
+                            <button type="button" class="mp-chip" data-mp-open>Manifesto poster</button>
+
                         </div>
 
                         <div class="topbar-right approach-topbar-actions">
@@ -583,6 +585,22 @@
                 </div>
 
 
+
+                <!-- Manifesto poster: a small card in the left margin; opens large -->
+                <figure class="mp-card">
+                    <figcaption class="mp-label">Architectural History Class &middot; Manifesto Poster Homework</figcaption>
+                    <button type="button" class="mp-thumb" data-mp-open aria-label="Open the manifesto poster large">
+                        <img src="./assets/manifesto-poster-thumb.jpg?v=1" alt="Hand-drawn manifesto poster: MANIFESTOing a better future, the M45 Ülker star cluster with Merope, and Beyond What You See" width="360" height="186" loading="lazy">
+                    </button>
+                </figure>
+
+                <div class="mp-overlay" role="dialog" aria-modal="true" aria-label="Manifesto poster" hidden>
+                    <button type="button" class="mp-close" aria-label="Close">&times;</button>
+                    <figure class="mp-large">
+                        <img src="./assets/manifesto-poster.jpg?v=1" alt="Hand-drawn manifesto poster: MANIFESTOing a better future, the M45 Ülker star cluster with Merope, and Beyond What You See" width="1600" height="826" decoding="async">
+                        <figcaption>If I had presented my manifesto as propaganda, I think this is how I would have presented it. <span>(3 December 2026)</span></figcaption>
+                    </figure>
+                </div>
 
                 <div class="page-centered-content approach-centered-content">
 
@@ -2437,6 +2455,18 @@
 
 
 
+    <script>
+    (function () {
+        var ov = document.querySelector('.mp-overlay');
+        if (!ov) return;
+        var last = null;
+        function open() { last = document.activeElement; ov.hidden = false; ov.querySelector('.mp-close').focus(); }
+        function close() { ov.hidden = true; if (last && last.focus) last.focus(); }
+        document.querySelectorAll('[data-mp-open]').forEach(function (b) { b.addEventListener('click', open); });
+        ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.mp-close')) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+    })();
+    </script>
 </body>
 
 </html>
