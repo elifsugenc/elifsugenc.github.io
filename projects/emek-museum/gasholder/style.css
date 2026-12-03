@@ -1,0 +1,253 @@
+/* What Light Costs — The Gasholder */
+:root {
+    --ink: #ece4d6;
+    --soft: #a99d8c;
+    --ember: #c2502f;
+    --day: #f6e7c8;
+    --bg: #0d0c0b;
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+
+.gh-stage { position: fixed; inset: 0; z-index: 0; }
+.gh-stage canvas { display: block; cursor: grab; }
+.gh-stage canvas:active { cursor: grabbing; }
+.gh-stage.is-pointing canvas { cursor: pointer; }
+
+/* ---------- Chrome ---------- */
+.gh-back {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    z-index: 6;
+    font: 500 0.68rem/1 var(--mono);
+    letter-spacing: 0.14em;
+    color: var(--soft);
+    text-decoration: none;
+    background: rgba(13, 12, 11, 0.55);
+    border: 1px solid rgba(169, 157, 140, 0.35);
+    padding: 9px 12px;
+}
+.gh-back:hover, .gh-back:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+.gh-credit {
+    position: fixed;
+    left: 0; right: 0; bottom: 6px;
+    margin: 0;
+    padding: 0 20px;
+    text-align: center;
+    font: 400 0.58rem/1.5 var(--mono);
+    letter-spacing: 0.04em;
+    color: rgba(169, 157, 140, 0.5);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ---------- Intro / narrow ---------- */
+.gh-intro, .gh-narrow {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, rgba(13, 12, 11, 0.45), rgba(13, 12, 11, 0.94) 60%);
+    transition: opacity 0.9s ease;
+}
+body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
+.gh-narrow { display: none; background: var(--bg); }
+.gh-kicker {
+    margin: 0 0 18px;
+    font: 500 0.7rem/1 var(--mono);
+    letter-spacing: 0.22em;
+    color: var(--ember);
+}
+.gh-intro h1, .gh-narrow h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(2.8rem, 7vw, 5.4rem);
+    line-height: 1;
+}
+.gh-lede {
+    max-width: 38rem;
+    margin: 26px 0 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.55;
+}
+.gh-how { margin: 14px 0 34px; font-style: italic; color: var(--soft); }
+.gh-narrow .gh-lede { margin-bottom: 34px; }
+.gh-enter {
+    display: inline-block;
+    border: 1px solid rgba(236, 228, 214, 0.5);
+    background: rgba(13, 12, 11, 0.5);
+    padding: 15px 22px;
+    min-height: 44px;
+    font: 500 0.72rem/1 var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.gh-enter:hover, .gh-enter:focus-visible {
+    border-color: var(--day);
+    color: #fff;
+    background: rgba(194, 80, 47, 0.2);
+    outline: none;
+}
+
+/* ---------- Readout ---------- */
+.gh-readout {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    margin: 0;
+    font: 500 0.7rem/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--day);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ---------- Legend ---------- */
+.gh-legend {
+    position: fixed;
+    left: 20px;
+    bottom: 34px;
+    z-index: 3;
+    width: 290px;
+    padding: 14px 14px 10px;
+    background: rgba(13, 12, 11, 0.7);
+    border: 1px solid rgba(169, 157, 140, 0.22);
+}
+.gh-legend-title, .gh-legend-key {
+    margin: 0 0 8px;
+    font: 500 0.6rem/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+.gh-legend-key { margin: 8px 0 0; letter-spacing: 0.06em; text-transform: none; }
+.gh-legend-list { list-style: none; margin: 0; padding: 0; }
+.gh-legend-list button {
+    display: grid;
+    grid-template-columns: 10px 1fr auto auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 3px 4px;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: 400 0.92rem/1.25 var(--serif);
+    color: var(--ink);
+    cursor: pointer;
+    transition: opacity 0.25s ease, background 0.25s ease;
+}
+.gh-legend-list button:hover, .gh-legend-list button:focus-visible { background: rgba(236, 228, 214, 0.07); outline: none; }
+.gh-legend-list .is-dim { opacity: 0.35; }
+.gh-legend-list .is-on { background: rgba(236, 228, 214, 0.1); }
+.gh-legend-list small { font: 400 0.64rem/1 var(--mono); color: var(--soft); }
+.gh-legend-list b { font: 500 0.66rem/1 var(--mono); min-width: 2.4em; text-align: right; }
+.gh-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--soft);
+    vertical-align: middle;
+}
+.gh-dot-on { background: var(--day); border-color: var(--day); }
+.gh-legend-list .gh-dot { border: 0; }
+
+/* ---------- Tooltip ---------- */
+.gh-tip {
+    position: fixed;
+    z-index: 4;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    white-space: nowrap;
+    font: italic 400 0.95rem/1 var(--serif);
+    color: var(--ink);
+    background: rgba(13, 12, 11, 0.85);
+    padding: 6px 9px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.gh-tip.is-on { opacity: 1; }
+
+/* ---------- Record ---------- */
+.gh-record {
+    position: fixed;
+    right: 20px;
+    bottom: 34px;
+    z-index: 3;
+    width: min(340px, 32vw);
+    padding: 18px 20px 16px;
+    background: rgba(13, 12, 11, 0.82);
+    border: 1px solid rgba(169, 157, 140, 0.3);
+    border-left: 2px solid var(--rec, var(--ember));
+    animation: ghRise 0.5s ease both;
+}
+@keyframes ghRise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+.gh-close {
+    position: absolute;
+    top: 6px; right: 8px;
+    border: 0;
+    background: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 6px;
+    color: var(--soft);
+    cursor: pointer;
+}
+.gh-close:hover, .gh-close:focus-visible { color: var(--ink); outline: none; }
+.gh-rec-event, .gh-rec-when {
+    margin: 0;
+    font: 400 0.66rem/1.5 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+.gh-rec-name {
+    margin: 8px 0 0;
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1.08;
+}
+.gh-rec-name.is-unnamed { font-style: italic; font-size: 1.35rem; color: var(--soft); }
+.gh-rec-life { margin: 8px 0 6px; font-size: 1.05rem; }
+.gh-rec-life:empty { display: none; }
+.gh-rec-src { margin: 10px 0 0; font: 400 0.64rem/1.4 var(--mono); letter-spacing: 0.08em; color: rgba(169, 157, 140, 0.8); }
+.gh-rec-src a { color: inherit; text-decoration: none; }
+.gh-rec-src a:hover, .gh-rec-src a:focus-visible { color: var(--ink); }
+
+body.is-intro .gh-legend, body.is-intro .gh-readout, body.is-intro .gh-record { opacity: 0; pointer-events: none; }
+
+/* ---------- Narrow screens: 2D fallback ---------- */
+@media (max-width: 759px) {
+    .gh-narrow { display: flex; }
+    .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gh-intro, .gh-record { transition: none; animation: none; }
+}
