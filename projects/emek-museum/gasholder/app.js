@@ -477,7 +477,7 @@ function build() {
             uProjInv: { value: camera.projectionMatrixInverse }, uCamWorld: { value: camera.matrixWorld }, uCam: { value: camera.position },
             uCells: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
             uInside: { value: 0 }, uL: { value: sunPos }, uLc: { value: sunCol }, uN: { value: 2 },
-            uDensity: { value: 1.0 }, uInner: { value: 0.02 }, uShell: { value: 6.0 }, uIso: { value: 0.1 }, uFwd: { value: 4.0 }, uFall: { value: 0.08 }
+            uDensity: { value: 0.6 }, uInner: { value: 0.02 }, uShell: { value: 6.0 }, uIso: { value: 0.1 }, uFwd: { value: 4.0 }, uFall: { value: 0.08 }
         },
         vertexShader: fsVert,
         fragmentShader: `
@@ -591,7 +591,7 @@ function build() {
         volMat.uniforms.uL.value = inside ? sunPos : lampPos.concat([0, 0, 0, 0].map(() => new THREE.Vector3()));
         volMat.uniforms.uLc.value = inside ? sunCol : lampCol.concat([0, 0, 0, 0].map(() => new THREE.Color(0)));
         volMat.uniforms.uN.value = inside ? 6 : 2;
-        volMat.uniforms.uDensity.value = inside ? 0.08 : 1.0;
+        volMat.uniforms.uDensity.value = inside ? 0.06 : 0.6;
     }
     setAir(false);
 
