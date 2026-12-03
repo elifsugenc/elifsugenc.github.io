@@ -346,16 +346,22 @@ function build() {
 
     // Disaster colour as a faint glow of the steel; stronger when chosen
     let hover = -1, picked = -1, focus = null, againstDay = false;
+    const tint = new THREE.Color();
     function paint(i) {
         const l = losses[i];
         col.copy(l.ev.color).multiplyScalar(againstDay ? 0.006 : l.name ? 0.05 : 0.025);
-        if (focus) col.copy(l.ev.color).multiplyScalar(l.ev === focus ? 0.22 : 0);
-        if (i === picked || i === hover) col.copy(l.ev.color).multiplyScalar(0.75);
+        // a chosen disaster burns in its colour; the rest of the facade sinks into the dark
+        const chosen = focus && l.ev === focus;
+        if (focus) col.copy(l.ev.color).multiplyScalar(chosen ? 0.9 : 0);
+        if (i === picked || i === hover) col.copy(l.ev.color).multiplyScalar(chosen ? 1.6 : 0.75);
         col.toArray(aEmit, i * 3);
+        tint.setScalar(focus && !chosen ? 0.12 : 1);
+        plateMesh.setColorAt(i, tint);
     }
     function repaint(list) {
         list.forEach((i) => { if (i >= 0) paint(i); });
         emitAttr.needsUpdate = true;
+        plateMesh.instanceColor.needsUpdate = true;
     }
     for (let i = 0; i < total; i++) paint(i);
 
@@ -674,8 +680,7 @@ function build() {
             it.b.setAttribute('aria-pressed', String(it.e === e));
         });
         for (let i = 0; i < total; i++) paint(i);
-        colorAttr.needsUpdate = true;
-        toneAttr.needsUpdate = true;
+        repaint([]);
     }
 
     // ---------- Hover and click: the first plate under the pointer ----------
@@ -855,7 +860,7 @@ function build() {
             plateMat.color.setHex(isIn ? 0x14110f : 0x403a34); // against the day, the steel is a silhouette
             againstDay = isIn;
             for (let i = 0; i < total; i++) paint(i);
-            emitAttr.needsUpdate = true;
+            repaint([]);
             renderer.shadowMap.needsUpdate = true;
             setAir(isIn);
         }
