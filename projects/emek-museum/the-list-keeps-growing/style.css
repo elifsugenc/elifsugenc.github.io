@@ -18,23 +18,29 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-main {
-    width: 100%;
-    margin: 0;
-    padding: 90px 0 0;
+.archive-topbar {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px clamp(16px, 2vw, 28px);
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.96) 68%, rgba(5, 5, 5, 0));
+    pointer-events: none;
 }
 
 .archive-back {
-    position: fixed;
-    z-index: 2;
-    top: 24px;
-    left: 24px;
+    pointer-events: auto;
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    min-height: 54px;
-    padding: 6px 20px 6px 7px;
-    border: 1px solid rgba(245, 245, 242, 0.58);
+    min-height: 48px;
+    padding: 5px 18px 5px 6px;
+    border: 1px solid rgba(245, 245, 242, 0.54);
     border-radius: 999px;
     background: rgba(5, 5, 5, 0.9);
     color: #f5f5f2;
@@ -58,8 +64,8 @@ main {
 
 .archive-back-arrow {
     display: grid;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     place-items: center;
     border: 1px solid currentColor;
     border-radius: 50%;
@@ -68,8 +74,8 @@ main {
 
 .archive-back-arrow svg {
     display: block;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
 .archive-back-arrow path {
@@ -87,8 +93,8 @@ main {
 
 .archive-back-copy {
     display: grid;
-    gap: 3px;
-    font-size: 0.58rem;
+    gap: 2px;
+    font-size: 0.54rem;
     letter-spacing: 0.17em;
 }
 
@@ -97,105 +103,72 @@ main {
 }
 
 .archive-back-copy strong {
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.12em;
 }
 
-.archive-reading {
-    position: relative;
-    display: grid;
-    width: 100%;
-    min-height: 100svh;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 25vw);
-    align-items: start;
-    gap: clamp(18px, 3vw, 48px);
-    padding: 0 clamp(20px, 4vw, 64px);
-    touch-action: none;
+.archive-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 16px;
+    text-align: right;
+    color: rgba(245, 245, 242, 0.66);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
 }
 
-#name-list {
-    grid-column: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+.summary-title {
+    color: #f5f5f2;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+}
+
+.summary-meta {
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+    color: rgba(245, 245, 242, 0.56);
+}
+
+.summary-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: rgba(245, 245, 242, 0.5);
+}
+
+.legend-mark {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: rgba(245, 245, 242, 0.48);
+}
+
+main {
+    width: 100%;
     margin: 0;
     padding: 0;
-    list-style: none;
-}
-
-#name-list li {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(10px, 2vh, 18px);
-    min-height: 100svh;
-    color: #f5f5f2;
-    text-align: center;
-    overflow-wrap: anywhere;
-    scroll-snap-align: center;
-}
-
-.stream-name {
-    display: block;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.65rem, 4.5vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-    color: #f5f5f2;
-}
-
-.stream-age {
-    display: none !important;
-}
-
-.archive-opening {
-    display: grid;
-    min-height: calc(100svh - 90px);
-    grid-column: 1;
-    place-items: center;
-    color: #f5f5f2;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.65rem, 4.5vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-#reading-detail {
-    position: sticky;
-    top: 38vh;
-    grid-column: 2;
-    align-self: start;
-    margin-top: 38vh;
-}
-
-.archive-reading.has-selection #reading-detail {
-    visibility: visible;
-    opacity: 1;
-    transform: translateX(0);
 }
 
 .archive-mosaic {
     position: relative;
     display: block;
-    width: 100vw;
-    height: 140svh;
-    margin-left: calc(50% - 50vw);
+    width: 100%;
+    min-height: 100svh;
 }
 
 .archive-mosaic-stage {
-    position: sticky;
-    top: 0;
+    position: relative;
     display: block;
     width: 100%;
-    height: 100svh;
-    padding: clamp(32px, 5vh, 56px) clamp(12px, 1.3vw, 24px);
-    overflow: hidden;
+    min-height: 100svh;
+    padding: 78px clamp(14px, 1.6vw, 28px) 22px;
 }
 
 #name-mosaic {
@@ -205,30 +178,29 @@ main {
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: clamp(0.36rem, 0.95vw, 0.9rem);
-    line-height: 1.45;
+    font-size: clamp(0.42rem, 0.78vw, 0.78rem);
+    line-height: 1.48;
     text-align: justify;
     text-align-last: center;
-    opacity: var(--wall-opacity, 0);
-    transform: translateY(var(--wall-shift, 48px)) scale(var(--wall-scale, 0.9));
-    filter: blur(var(--wall-blur, 7px));
-    pointer-events: none;
-    will-change: opacity, transform, filter;
-}
-
-.archive-mosaic-stage.is-interactive #name-mosaic {
-    pointer-events: auto;
 }
 
 #name-mosaic li {
-    visibility: hidden;
+    display: inline-block;
+    position: relative;
+    color: rgba(245, 245, 242, 0.72);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    transform-origin: center;
     opacity: 0;
+    cursor: pointer;
+    transition: color 150ms ease, transform 150ms ease;
 }
 
 .archive-mosaic-stage.has-streamed #name-mosaic li {
-    visibility: visible;
-    animation: archive-name-stream 260ms ease-out both;
-    animation-delay: calc(var(--name-index, 0) * 8ms);
+    animation: archive-name-stream 280ms ease-out both;
+    animation-delay: var(--name-delay, 0ms);
 }
 
 @keyframes archive-name-stream {
@@ -236,36 +208,77 @@ main {
     to { opacity: 1; }
 }
 
+#name-mosaic li:not(:last-child)::after {
+    content: '.';
+    margin-right: 0.28em;
+    color: rgba(245, 245, 242, 0.34);
+}
+
+/* Individual reserved space for each worker whose name is not yet recorded */
+#name-mosaic li.is-unrecorded {
+    vertical-align: baseline;
+    padding: 0.32em 0;
+    margin: -0.32em 0;
+}
+
+#name-mosaic li.is-unrecorded .held-space {
+    display: inline-block;
+    width: var(--held-w, 5.4em);
+    height: 1px;
+    vertical-align: middle;
+    transform: translateY(-0.18em);
+    background: rgba(245, 245, 242, 0.32);
+    transition: background-color 150ms ease, height 150ms ease, box-shadow 150ms ease;
+}
+
+#name-mosaic li.is-unrecorded:hover .held-space,
+#name-mosaic li.is-unrecorded:focus-visible .held-space {
+    background: #4da3ff;
+    height: 2px;
+    box-shadow: 0 0 8px rgba(77, 163, 255, 0.55);
+}
+
+.archive-mosaic-stage.is-interactive #name-mosaic li:hover {
+    z-index: 1;
+    color: #4da3ff;
+    transform: scale(1.08);
+}
+
+#name-mosaic li:focus-visible {
+    color: #4da3ff;
+    outline: none;
+}
+
+/* Memorial record detail popover */
 .memorial-detail {
     width: 100%;
     min-width: 0;
-    padding: 10px 0 10px clamp(16px, 2vw, 30px);
-    border-left: 1px solid rgba(245, 245, 242, 0.28);
     color: #f5f5f2;
     visibility: hidden;
     opacity: 0;
-    transform: translateX(12px);
-    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
 }
 
 .archive-mosaic-stage.has-selection .memorial-detail {
     visibility: visible;
     opacity: 1;
-    transform: translateX(0);
+    pointer-events: auto;
 }
 
 #wall-detail {
-    position: absolute;
+    position: fixed;
+    z-index: 30;
     top: var(--wall-detail-top, 50%);
     left: var(--wall-detail-left, 50%);
-    width: min(320px, 27vw);
-    padding: 24px 24px 22px;
-    border: 1px solid rgba(245, 245, 242, 0.2);
+    width: min(330px, calc(100vw - 28px));
+    padding: 22px 24px 20px;
+    border: 1px solid rgba(245, 245, 242, 0.22);
     border-radius: 14px;
-    background: rgba(15, 15, 15, 0.97);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    background: rgba(12, 12, 12, 0.97);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(14px);
-    transform: translate(-50%, 12px);
+    transform: translate(-50%, 10px);
 }
 
 .archive-mosaic-stage.has-selection #wall-detail {
@@ -296,22 +309,27 @@ main {
 .detail-kicker,
 .memorial-detail dt {
     color: rgba(245, 245, 242, 0.48);
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 700;
     letter-spacing: 0.16em;
 }
 
 .detail-kicker {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
 }
 
 .memorial-detail h2 {
-    margin: 0 0 22px;
+    margin: 0 0 18px;
     color: #f5f5f2;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.25rem, 2vw, 2rem);
+    font-size: clamp(1.2rem, 1.8vw, 1.75rem);
     font-weight: 400;
-    line-height: 1.12;
+    line-height: 1.14;
+}
+
+.memorial-detail h2.is-unrecorded-title {
+    font-style: italic;
+    color: rgba(245, 245, 242, 0.86);
 }
 
 .memorial-detail dl,
@@ -321,221 +339,58 @@ main {
 
 .memorial-detail dl {
     display: grid;
-    gap: 14px;
+    gap: 12px;
 }
 
 .memorial-detail dl > div {
     display: grid;
-    gap: 4px;
+    gap: 3px;
 }
 
 .memorial-detail dd {
-    color: rgba(245, 245, 242, 0.9);
-    font-size: clamp(0.72rem, 1vw, 0.9rem);
+    color: rgba(245, 245, 242, 0.92);
+    font-size: 0.84rem;
     line-height: 1.4;
 }
 
-.detail-sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.detail-sources a {
-    color: #4da3ff;
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    text-decoration: none;
-}
-
-.detail-sources a:hover,
-.detail-sources a:focus-visible {
-    text-decoration: underline;
-}
-
-#wall-detail .detail-sources {
-    display: none !important;
-}
-
-#wall-detail .detail-sources a {
-    display: inline-flex;
-    min-height: 36px;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 10px;
-    border: 1px solid rgba(77, 163, 255, 0.42);
-    border-radius: 999px;
-    background: rgba(77, 163, 255, 0.08);
-    color: #78b8ff;
-    font-size: 0.6rem;
-    letter-spacing: 0.07em;
-    line-height: 1.3;
-    text-align: center;
-    text-decoration: none;
-    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-#wall-detail .detail-sources a:hover,
-#wall-detail .detail-sources a:focus-visible {
-    border-color: #78b8ff;
-    background: rgba(77, 163, 255, 0.17);
-    color: #fff;
-    text-decoration: none;
-}
-
-#name-mosaic li {
-    display: inline-block;
-    position: relative;
+.detail-note {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(245, 245, 242, 0.14);
     color: rgba(245, 245, 242, 0.68);
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.015em;
-    white-space: nowrap;
-    transform-origin: center;
-    transition: color 150ms ease, transform 150ms ease;
-}
-
-#name-mosaic li:not(:last-child)::after {
-    content: '.';
-    margin-right: 0.3em;
-    color: rgba(245, 245, 242, 0.38);
-}
-
-.archive-mosaic-stage.is-interactive #name-mosaic li:hover {
-    z-index: 1;
-    color: #4da3ff;
-    transform: scale(1.08);
-}
-
-#name-mosaic li:focus-visible {
-    color: #4da3ff;
-    outline: none;
-}
-
-.archive-end {
-    margin-top: clamp(48px, 10vh, 100px);
-    padding: 30px 0 7vh;
-    color: rgba(245, 245, 242, 0.74);
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.15rem, 2.4vw, 1.65rem);
     font-style: italic;
+    font-size: 0.78rem;
     line-height: 1.5;
-    text-align: center;
 }
 
-@media (max-width: 600px) {
-    main {
-        padding: 90px 0 0;
+@media (max-width: 760px) {
+    .archive-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px 16px;
     }
 
-    .archive-reading {
-        display: block;
-        padding: 0 16px;
-    }
-
-    .archive-back {
-        top: 14px;
-        left: 14px;
-        min-height: 48px;
-    }
-
-    .archive-back-arrow {
-        width: 34px;
-        height: 34px;
-    }
-
-    #reading-detail {
-        position: fixed;
-        z-index: 1;
-        top: auto;
-        right: 14px;
-        bottom: max(14px, env(safe-area-inset-bottom));
-        left: 14px;
-        width: auto;
-        max-height: 36svh;
-        overflow-y: auto;
-        margin: 0;
-        padding: 16px 18px 14px;
-        border: 1px solid rgba(245, 245, 242, 0.2);
-        border-radius: 14px;
-        background: rgba(15, 15, 15, 0.97);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(14px);
-    }
-
-    #reading-detail .detail-kicker {
-        margin-bottom: 7px;
-    }
-
-    #reading-detail h2 {
-        margin-bottom: 14px;
-        font-size: 1.35rem;
-    }
-
-    #reading-detail dl {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 18px;
-        row-gap: 11px;
-    }
-
-    #reading-detail .detail-sources {
-        margin-top: 14px;
+    .archive-summary {
+        justify-content: flex-start;
+        text-align: left;
+        gap: 4px 12px;
     }
 
     .archive-mosaic-stage {
-        display: block;
-        padding: 28px 12px;
+        padding: 112px 12px 28px;
     }
 
-    .memorial-detail {
-        position: absolute;
-        right: 14px;
-        bottom: max(14px, env(safe-area-inset-bottom));
-        left: 14px;
-        width: auto;
-        max-height: 36svh;
-        overflow-y: auto;
-        padding: 16px 18px 14px;
-        border: 1px solid rgba(245, 245, 242, 0.2);
-        border-radius: 14px;
-        background: rgba(15, 15, 15, 0.97);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(14px);
-    }
-
-    #wall-detail {
-        bottom: auto;
-        width: min(320px, calc(100vw - 28px));
-        transform: translate(-50%, 12px);
-    }
-
-    .archive-mosaic-stage.has-selection #wall-detail {
-        transform: translate(-50%, 0);
+    #name-mosaic {
+        font-size: 10px;
+        line-height: 1.65;
     }
 
     .memorial-detail dl {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 18px;
-        row-gap: 11px;
-    }
-
-    .memorial-detail h2 {
-        margin-bottom: 14px;
-        font-size: 1.35rem;
-    }
-
-    .memorial-detail .detail-kicker {
-        margin-bottom: 7px;
-    }
-
-    .detail-sources {
-        gap: 8px;
-        margin-top: 14px;
-    }
-
-    #name-mosaic {
-        font-size: clamp(0.32rem, 1.65vw, 0.62rem);
+        column-gap: 14px;
+        row-gap: 10px;
     }
 }
 
