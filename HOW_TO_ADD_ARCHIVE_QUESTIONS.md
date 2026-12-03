@@ -1,19 +1,14 @@
-# Soru Arşivine (Internal Monologue Archive) Yeni Soru Ekleme Rehberi
+# Internal Monologue Archivve
 
-Bu rehber, sitedeki **04 ARCHIVE** sayfasına günlük hayatında veya araştırmalarında aklına gelen yeni soruları, düşünceleri ve notları tek bir dosyadan saniyeler içinde nasıl ekleyebileceğini anlatır.
 
----
-
-## 1. Hangi Dosyayı Düzenleyeceksin?
+## 1.
 Dosya: **`archive-data.js`**  
 *(Projenin ana klasöründe yer alır).*
 
 ---
 
-## 2. Yeni Bir Soru Nasıl Eklenir?
-`archive-data.js` dosyasını açtığında `window.ARCHIVE_QUESTIONS = [ ... ]` listesini göreceksin.
-
-En üste (veya istediğin tarihe) aşağıdaki şablonu kopyalayıp yapıştırman ve kendi sorunu yazman yeterlidir:
+## 2.
+`archive-data.js` --- `window.ARCHIVE_QUESTIONS = [ ... ]` 
 
 ```javascript
     {
@@ -43,22 +38,20 @@ En üste (veya istediğin tarihe) aşağıdaki şablonu kopyalayıp yapıştırm
 
 ---
 
-## 4. Bir Projeye Bağlamak İstersem?
-Soruların çoğu **günlük hayat gözlemleridir** ve projeye gitmelerine hiç gerek yoktur (`relatedProject: null`). 
+## 4. proje bağlama
+`relatedProject: null`
 
-Ancak bir gün, o sorunun bir projene ilham verdiğini belirtmek istersen:
+
 ```javascript
 relatedProject: { title: "STRAY", url: "./projects/stray/" }
 ```
-yazabilirsin. Kartın altında ufak, zarif bir dipnot olarak `✦ related thought: STRAY ↗` şeklinde görünür; asla rahatsız edici büyük bir buton olarak çıkmaz.
+
 
 ---
 
-## 5. Değişiklikleri Yayınlama
-`archive-data.js` dosyasını kaydedip terminalden:
+
 ```bash
 git add archive-data.js
 git commit -m "content: add new question to archive"
 git push
 ```
-dediğinde yeni sorun anında sitende canlıya alınır!
