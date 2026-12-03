@@ -1,4 +1,4 @@
-/* Presentation boards beside project pages (see project-boards.js) */
+/* proje sayfalarının yanındaki sunum paftaları (bkz. project-boards.js) */
 .pb-rail, .pb-stack { display: none; }
 
 .pb-card, .pb-fan-card, .pb-mini, .pb-large {
@@ -38,7 +38,7 @@
     color: rgba(25, 29, 35, 0.5);
 }
 
-/* ---------- Desktop rails ---------- */
+/* ---------- masaüstü rayları ---------- */
 html[data-pb-mode="rails"] .pb-rail {
     display: block;
     position: fixed;
@@ -72,7 +72,7 @@ html[data-pb-mode="rails"] .pb-rail {
     outline: none;
 }
 
-/* ---------- Mobile stack ---------- */
+/* ---------- mobil deste ---------- */
 html[data-pb-mode="stack"] .pb-stack {
     display: block;
     position: fixed;
@@ -150,7 +150,7 @@ html[data-pb-mode="stack"] .pb-stack {
     box-shadow: 0 6px 18px rgba(25, 29, 35, 0.14);
 }
 
-/* ---------- Lightbox ---------- */
+/* ---------- lightbox ---------- */
 .pb-lightbox {
     position: fixed;
     inset: 0;
@@ -161,7 +161,7 @@ html[data-pb-mode="stack"] .pb-stack {
     padding: 4vh 4vw;
     background: rgba(251, 250, 247, 0.96);
 }
-/* Fully removed while closed, so it can never sit over the page */
+/* kapalıyken tamamen kaldırılıyor, asla sayfanın üstünde kalmasın */
 .pb-lightbox.is-open {
     display: flex;
 }
@@ -196,7 +196,7 @@ html.pb-locked { overflow: hidden; }
 
 @media print { .pb-rail, .pb-stack, .pb-lightbox { display: none !important; } }
 
-/* Boards with their own image keep the image's proportions */
+/* kendi görseli olan paftalar görselin oranını koruyor */
 .pb-fan-card.is-landscape { flex-basis: 64vw; max-width: 280px; align-self: flex-end; }
 .pb-fan { align-items: flex-end; }
 .pb-large.has-img {
@@ -220,7 +220,7 @@ html.pb-locked { overflow: hidden; }
     max-height: 90vh;
 }
 
-/* ---------- Zoom ---------- */
+/* ---------- zoom ---------- */
 .pb-lightbox { overflow: hidden; }
 .pb-lightbox-body { width: 100%; }
 .pb-lightbox.can-zoom .pb-lightbox-body { touch-action: none; cursor: zoom-in; }
@@ -281,11 +281,11 @@ html.pb-locked { overflow: hidden; }
 .pb-close { z-index: 3; }
 @media (max-width: 760px) { .pb-zoomhint { display: none !important; } }
 
-/* While the sharp file loads */
+/* net dosya yüklenirken */
 .pb-lightbox.is-loading .pb-zoom-level::after { content: ' …'; }
 
-/* ---------- Booklet ---------- */
-/* The cover card reads as a bound book: a spine shadow on the left */
+/* ---------- kitapçık ---------- */
+/* kapak kartı ciltli kitap gibi duruyor: solda sırt gölgesi */
 .pb-card.is-book, .pb-fan-card.is-book {
     border-color: rgba(25, 29, 35, 0.35);
     box-shadow: 2px 3px 0 rgba(25, 29, 35, 0.12), 0 10px 22px rgba(25, 29, 35, 0.12);
@@ -342,7 +342,7 @@ html.pb-locked { overflow: hidden; }
     object-fit: contain;
     pointer-events: none;
 }
-/* The fold between two pages */
+/* iki sayfa arasındaki kıvrım */
 .pb-spread > .pb-page:not(.is-blank) + .pb-page:not(.is-blank)::before {
     content: '';
     position: absolute;
@@ -398,7 +398,7 @@ html.pb-locked { overflow: hidden; }
     .pb-book-count { bottom: 4px; }
 }
 
-/* The turning leaf: two faces back to back, hinged on the spine */
+/* dönen yaprak: sırt sırta iki yüz, sırttan menteşeli */
 .pb-leaf {
     position: absolute;
     top: 0;
@@ -422,7 +422,7 @@ html.pb-locked { overflow: hidden; }
 }
 .pb-face--back { transform: rotateY(180deg); }
 .pb-face.is-blank { visibility: hidden; }
-/* Light falls across the leaf as it lifts */
+/* yaprak kalkarken üstüne ışık düşüyor */
 .pb-face::after {
     content: '';
     position: absolute;

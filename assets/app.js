@@ -1,4 +1,4 @@
-// Restore eye mode color from localStorage if available
+// localStorage'da varsa göz modu rengini geri al
 try {
     const savedColor = localStorage.getItem('eyeModeColor');
     if (savedColor) {
@@ -27,7 +27,7 @@ try {
       sessionStorage.setItem('elifsu-next-page', url.pathname.replace(/\/+$/, '') || '/');
   }, true);
 
-  // ── Language switching (runs first, before Firebase) ──
+  // ── dil değiştirme (firebase'den önce çalışıyor) ──
   function colorizeDots(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     const nodes = [];
@@ -70,7 +70,7 @@ try {
       setLanguage(button.dataset.lang);
     });
   });
-  // ── End language switching ──
+  // ── dil değiştirme bitti ──
 
   const choice = sessionStorage.getItem('elifsu-choice');
   const modal = document.getElementById('consent');
@@ -79,7 +79,7 @@ try {
   try { trace = JSON.parse(sessionStorage.getItem('elifsu-current-trace') || 'null'); } catch {}
   if (!trace || !trace.id) trace = {id: crypto.randomUUID(), started: Date.now(), points: [], dwells: [], clicks: []};
   
-  // Firebase Setup
+  // firebase kurulumu
   let db = null, doc_fn = null, setDoc_fn = null;
   try {
     const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
@@ -167,7 +167,7 @@ try {
       trace.clicks.push(p);
     });
     setInterval(() => { if (!anchor || Date.now() - anchorAt < 420) return; const d = { ...anchor, duration: Date.now() - anchorAt }; const prev = trace.dwells.at(-1); if (prev?.t === d.t) prev.duration = d.duration; else trace.dwells.push(d); }, 160);
-    setInterval(save, 5000); // reduced from 12s to 5s for better live feel
+    setInterval(save, 5000); // 12 saniyeden 5'e indirdim, daha canlı dursun diye
   }
   window.addEventListener('pagehide', save);
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -334,18 +334,18 @@ try {
 
   const network=document.getElementById('eye-network');
   if (network && !window.projectsJsLoaded) {
-    // Moved to projects.js for dynamic category modes
+    // dinamik kategori modları için projects.js'e taşındı
   }
   document.querySelectorAll('.top nav a').forEach(a=>{if ((new URL(a.href).pathname.replace(/\/+$/,'')||'/')===path) a.setAttribute('aria-current','page')});
 
-  // Interactive peeling skin grid effect following cursor with safe text sampling
+  // imleci takip eden soyulan deri ızgarası, yazıyı güvenli şekilde örnekliyor
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
     const canvas = document.createElement('canvas');
     canvas.id = 'skin-grid-canvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
 
-    // Offscreen canvas for sampling underlying text/content
+    // alttaki yazıyı/içeriği örneklemek için ekran dışı canvas
     const textCanvas = document.createElement('canvas');
     const tCtx = textCanvas.getContext('2d');
 
@@ -416,7 +416,7 @@ try {
             if (align === 'center') drawX = r.left + r.width / 2;
             else if (align === 'right') drawX = r.right;
 
-            // Draw line by line if multi-line
+            // birden fazla satırsa satır satır çiz
             const lines = text.split('\n');
             const lineHeight = parseFloat(comp.lineHeight) || (parseFloat(comp.fontSize) * 1.3) || 20;
             for (let i = 0; i < lines.length; i++) {
@@ -486,17 +486,17 @@ try {
               const factor = p * p * (3 - 2 * p);
               const tileAlpha = factor * globalOpacity;
 
-              // 1. UNDERNEATH: Exposed electric blue layer where skin lifts
+              // 1. ALTTA: deri kalkınca görünen elektrik mavisi katman
               ctx.fillStyle = '#3157d7';
               ctx.globalAlpha = tileAlpha * 0.92;
               ctx.fillRect(bx + 0.5, by + 0.5, CELL - 1, CELL - 1);
 
-              // 2. SURROUNDING MESH: subtle grid lines around field
+              // 2. ÇEVRE AĞ: alanın etrafında hafif ızgara çizgileri
               ctx.strokeStyle = `rgba(49, 87, 215, ${tileAlpha * 0.28})`;
               ctx.lineWidth = 0.8;
               ctx.strokeRect(bx, by, CELL, CELL);
 
-              // 3. LIFTED GRID TILE: pulls toward mouse, rotates slightly & rises
+              // 3. KALKAN KARO: fareye doğru çekiliyor, biraz dönüp yükseliyor
               const angleToMouse = Math.atan2(curY - cy, curX - cx);
               const pull = factor * 8;
               const dx = Math.cos(angleToMouse) * pull;
@@ -509,13 +509,13 @@ try {
               ctx.rotate(rot);
               ctx.scale(s, s);
 
-              // Shadow
+              // gölge
               ctx.shadowColor = `rgba(0, 0, 0, ${tileAlpha * 0.25})`;
               ctx.shadowBlur = 3 * factor;
               ctx.shadowOffsetX = dx * 0.25;
               ctx.shadowOffsetY = dy * 0.25 + 1.2 * factor;
 
-              // Tile surface
+              // karo yüzeyi
               ctx.fillStyle = '#ffffff';
               ctx.globalAlpha = Math.min(1, tileAlpha * 1.3);
               ctx.fillRect(-CELL / 2 + 0.5, -CELL / 2 + 0.5, CELL - 1, CELL - 1);
@@ -523,7 +523,7 @@ try {
               ctx.shadowColor = 'transparent';
               ctx.shadowBlur = 0;
 
-              // 4. CONTENT ON TILE: Draw underlying sampled text / image chunk
+              // 4. KARONUN ÜSTÜ: alttan örneklenen yazı / görsel parçası çiziliyor
               if (hasSampleContent) {
                 const sx = Math.floor(bx * dpr);
                 const sy = Math.floor(by * dpr);
@@ -544,7 +544,7 @@ try {
                 }
               }
 
-              // Tile border
+              // karo kenarı
               ctx.strokeStyle = `rgba(23, 23, 23, ${Math.min(0.85, 0.25 + factor * 0.65)})`;
               ctx.lineWidth = 1;
               ctx.strokeRect(-CELL / 2 + 0.5, -CELL / 2 + 0.5, CELL - 1, CELL - 1);
@@ -559,16 +559,16 @@ try {
           rafId = null;
         }
       } catch (err) {
-        // Even if anything fails, continue rendering
+        // bir şey patlasa bile çizmeye devam
         rafId = requestAnimationFrame(render);
       }
     }
   }
 })();
 
-// Wrap project tags for hover effects
+// hover efekti için proje etiketlerini sar
 document.querySelectorAll('.project-tags img').forEach(img => {
-    // Check if it's already wrapped
+    // zaten sarılmış mı bak
     if (img.parentElement.classList.contains('tag-wrapper')) return;
 
     const wrapper = document.createElement('div');
@@ -580,7 +580,7 @@ document.querySelectorAll('.project-tags img').forEach(img => {
     wrapper.appendChild(img);
 });
 
-// Custom Cursor
+// özel imleç
 (function() {
   const style = document.createElement('style');
   style.textContent = `

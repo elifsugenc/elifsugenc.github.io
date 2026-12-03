@@ -1,18 +1,18 @@
 /**
- * YOU WERE HERE. — Website-Wide Mouse Trace Recording & Archive System
+ * YOU WERE HERE. — bütün sitede fare izi kayıt & arşiv sistemi
  * Elifsu Genç Portfolio
  *
- * - Per-session consent prompt (nothing is recorded or sent without "agree")
- * - Live indicator while recording, with "Finish & Save"
- * - Normalized (0–1000) pointer, dwell and click sampling that continues across pages
- * - Cloud Firestore archive (traces-together), compatible with all historical records
- * - HTML5 Canvas renderers for single traces and the collective palimpsest
+ * - oturum başına izin sorusu ("agree" demeden hiçbir şey kaydedilmiyor, gönderilmiyor)
+ * - kayıt sırasında canlı gösterge, "Finish & Save" ile
+ * - sayfalar arası devam eden, normalize (0–1000) imleç, bekleme ve tık örnekleme
+ * - cloud firestore arşivi (traces-together), eski bütün kayıtlarla uyumlu
+ * - tek izler ve ortak palimpsest için html5 canvas çizicileri
  *
- * Events dispatched on window:
- *   traces:status      recording started / stopped / saving / saved / failed
- *   traces:live_point  the active trace changed (throttled)
- *   traces:updated     the archive was (re)loaded
- *   traces:saved       the active trace was permanently saved
+ * window'a gönderilen olaylar:
+ *   traces:status      kayıt başladı / durdu / kaydediliyor / kaydedildi / hata
+ *   traces:live_point  aktif iz değişti (kısıtlı)
+ *   traces:updated     arşiv (yeniden) yüklendi
+ *   traces:saved       aktif iz kalıcı olarak kaydedildi
  */
 (function () {
     'use strict';
@@ -20,7 +20,7 @@
     if (window.YouWereHereTracker) return;
 
     // ---------------------------------------------------------
-    // Configuration
+    // ayarlar
     // ---------------------------------------------------------
     const CONSENT_KEY = 'wwh_consent';
     const SESSION_KEY = 'wwh_current_trace';
@@ -39,25 +39,25 @@
     const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
     const REST_BASE = 'https://firestore.googleapis.com/v1/projects/traces-together/databases/(default)/documents/traces/';
 
-    const SAMPLE_MS = 30;              // minimum time between two recorded points
-    const DWELL_MS = 420;              // stillness that counts as a pause
-    const MAX_DWELL_MS = 60000;        // a longer "pause" means the visitor walked away
-    const LINE_BREAK_MS = 6000;        // longer gaps are not joined by a line
+    const SAMPLE_MS = 30;              // kaydedilen iki nokta arasındaki en kısa süre
+    const DWELL_MS = 420;              // bu kadar hareketsizlik duraklama sayılıyor
+    const MAX_DWELL_MS = 60000;        // daha uzun "duraklama" = ziyaretçi gitmiş demek
+    const LINE_BREAK_MS = 6000;        // daha uzun boşluklar çizgiyle birleştirilmiyor
     const LIVE_EVENT_MS = 250;
-    const MAX_POINTS = 25000;          // per session, in memory
-    const MAX_UPLOAD_POINTS = 6000;    // keeps a document within Firestore limits
-    const KEEPALIVE_LIMIT = 60000;     // browsers reject larger keepalive bodies
+    const MAX_POINTS = 25000;          // oturum başına, bellekte
+    const MAX_UPLOAD_POINTS = 6000;    // belgeyi firestore sınırları içinde tutuyor
+    const KEEPALIVE_LIMIT = 60000;     // tarayıcılar daha büyük keepalive gövdelerini reddediyor
     const ARCHIVE_LIMIT = 2000;
 
-    // Resolve the project page from this script's own address, so links work from any depth
+    // proje sayfasını bu script'in kendi adresinden buluyor, linkler her derinlikte çalışsın diye
     const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || window.location.href;
     const PROJECT_URL = new URL('../projects/you-were-here/', SCRIPT_SRC).href;
-    // Leaving for one of these counts as leaving the site, so the trace is uploaded first
+    // bunlardan birine gitmek siteden çıkmak sayılıyor, o yüzden önce iz yükleniyor
     const PAGES_WITHOUT_TRACKER = ['the-list-keeps-growing'];
-    // A page restored this long after the tab was left comes from a closed and reopened tab
+    // sekmeden bu kadar sonra geri gelen sayfa kapatılıp yeniden açılmış bir sekmedir
     const REOPEN_GAP_MS = 3000;
 
-    // Trial and test documents from development, excluded so the new site starts from TRACE_0001
+    // geliştirme sırasındaki deneme belgeleri, yeni site TRACE_0001'den başlasın diye dışarıda
     const EXCLUDED_TRIAL_DOC_IDS = new Set([
         '242420ef-a7b2-4567-aa1c-b29303d7d794', // TRACE_0059
         '2f5d6bf7-1a56-45c5-bcd2-02206721b82a', // TRACE_2422
@@ -71,7 +71,7 @@
     ]);
 
     // ---------------------------------------------------------
-    // State
+    // durum
     // ---------------------------------------------------------
     let activeTrace = null;
     let isTracking = false;
@@ -105,13 +105,13 @@
         } catch (e) {}
     }
 
-    // Format point count as recording.xxx (at least 3 digits)
+    // nokta sayısını recording.xxx diye yaz (en az 3 hane)
     function formatCount(count) {
         return 'recording.' + String(count).padStart(3, '0');
     }
 
     // ---------------------------------------------------------
-    // Consent (strictly per session)
+    // izin (kesinlikle oturum başına)
     // ---------------------------------------------------------
     function getConsent() {
         try {
@@ -130,7 +130,7 @@
     }
 
     // ---------------------------------------------------------
-    // Session persistence
+    // oturumu saklama
     // ---------------------------------------------------------
     function readStoredTrace() {
         try {
@@ -154,7 +154,7 @@
         } catch (e) {}
     }
 
-    // Never blocks the main thread during active gestures
+    // aktif hareket sırasında ana thread'i asla bloklamıyor
     function debouncedSaveTraceToSession() {
         if (Date.now() - lastSessionSaveTime > 3500) {
             saveTraceToSession();
@@ -173,7 +173,7 @@
     }
 
     // ---------------------------------------------------------
-    // Trace lifecycle
+    // izin yaşam döngüsü
     // ---------------------------------------------------------
     function createTrace() {
         const now = new Date();
@@ -197,7 +197,7 @@
         return 'TRACE_' + String(count + 1).padStart(4, '0');
     }
 
-    // Runs in the background: recording never waits for the network
+    // arka planda çalışıyor: kayıt asla ağı beklemiyor
     function assignTraceNumber(trace) {
         numberPromise = fetchAllTraces()
             .then(() => {
@@ -211,7 +211,7 @@
     }
 
     // ---------------------------------------------------------
-    // Pointer, click and dwell sampling
+    // imleç, tık ve bekleme örnekleme
     // ---------------------------------------------------------
     function isPrivateTarget(target) {
         if (!target) return false;
@@ -270,7 +270,7 @@
 
     function handleClick(e) {
         if (!isTracking || !activeTrace || isPrivateTarget(e.target)) return;
-        // Keyboard "clicks" have no pointer position; the recorder's own buttons are not part of the drawing
+        // klavye "tık"larının imleç konumu yok; kaydedicinin kendi butonları çizime dahil değil
         if (e.detail === 0) return;
         if (e.target.closest && e.target.closest('#wwh-live-indicator, #wwh-consent-popup')) return;
         const pos = normalizedPosition(e);
@@ -297,7 +297,7 @@
         notifyLive(false);
     }
 
-    // Time spent outside the page is not attention paid to it
+    // sayfanın dışında geçen süre sayfaya verilen dikkat değil
     function resetDwellAnchor() {
         anchorPoint = null;
     }
@@ -336,7 +336,7 @@
         anchorPoint = null;
     }
 
-    // Explicit visitor choice: start (or resume) co-authoring
+    // ziyaretçinin açık seçimi: birlikte yazmaya başla (ya da devam et)
     function agree() {
         setConsent('yes');
         removePopup();
@@ -344,7 +344,7 @@
         startRecording();
     }
 
-    // Explicit visitor choice: stop and forget the local trace
+    // ziyaretçinin açık seçimi: dur ve yereldeki izi unut
     function withdraw() {
         setConsent('no');
         stopRecording();
@@ -355,7 +355,7 @@
     }
 
     // ---------------------------------------------------------
-    // Cloud upload
+    // buluta yükleme
     // ---------------------------------------------------------
     function toFirestoreValue(v) {
         if (typeof v === 'string') return { stringValue: v };
@@ -377,7 +377,7 @@
         return fields;
     }
 
-    // Evenly thin a list while always keeping its first and last element
+    // listeyi eşit seyrelt, ilk ve son elemanı hep tut
     function thin(list, max) {
         if (list.length <= max) return list;
         if (max < 2) return list.slice(-max);
@@ -409,9 +409,9 @@
     }
 
     /**
-     * Writes one snapshot of the trace. Every upload creates a new document
-     * (id, id_r1, id_r2 …) so it also works when the database rules allow only
-     * "create". Reading merges the snapshots back into a single session.
+     * izin tek bir anlık görüntüsünü yazıyor. her yükleme yeni bir belge açıyor
+     * (id, id_r1, id_r2 …), böylece veritabanı kuralları sadece "create"e izin
+     * verse de çalışıyor. okurken anlık görüntüler tek oturumda birleşiyor.
      */
     async function uploadTrace(trace, { exit = false } = {}) {
         if (!trace || trace.points.length < 2) return false;
@@ -441,7 +441,7 @@
                     } catch (e) {}
                     return true;
                 }
-                // 403 can mean "this document already exists": try the next revision once
+                // 403 "bu belge zaten var" demek olabilir: bir kere sonraki sürümü dene
                 if (res.status !== 403) break;
             } catch (e) {
                 console.warn('[YOU WERE HERE] Cloud write failed:', e);
@@ -459,7 +459,7 @@
         return uploadTrace(activeTrace);
     }
 
-    // Finish and permanently save the current trace
+    // şu anki izi bitir ve kalıcı kaydet
     async function finishAndSaveCurrentTrace() {
         if (isFinishing) return false;
         const trace = activeTrace;
@@ -475,7 +475,7 @@
         showSavingBadge();
         emit('traces:status', { state: 'saving' });
 
-        // Give the trace number a moment to arrive, but never hang on it
+        // iz numarasının gelmesine biraz zaman tanı ama asla takılıp kalma
         if (!trace.traceNumber && numberPromise) {
             await Promise.race([numberPromise, new Promise(r => setTimeout(r, 2500))]);
         }
@@ -501,9 +501,9 @@
     }
 
     // ---------------------------------------------------------
-    // Interface: live indicator, reopen circle, consent prompt
+    // arayüz: canlı gösterge, tekrar açma dairesi, izin sorusu
     // ---------------------------------------------------------
-    // documentElement avoids body scroll/transform containment
+    // documentElement, body'nin scroll/transform sınırlamasından kaçmak için
     function getMountRoot() {
         return document.documentElement || document.body;
     }
@@ -704,7 +704,7 @@
             withdraw();
             removePopup(true);
         });
-        // Minimizing never changes an ongoing recording
+        // küçültmek devam eden kaydı asla değiştirmiyor
         popup.querySelector('#wwh-btn-close').addEventListener('click', (e) => {
             e.stopPropagation();
             if (!isTracking && !getConsent()) setConsent('no');
@@ -713,9 +713,9 @@
     }
 
     // ---------------------------------------------------------
-    // Canvas renderers
+    // canvas çizicileri
     // ---------------------------------------------------------
-    // Draws a trace's movement, lifting the pen over long pauses
+    // izin hareketini çiziyor, uzun duraklamalarda kalemi kaldırıyor
     function strokePath(ctx, points, toX, toY) {
         ctx.beginPath();
         let prevT = null;
@@ -728,7 +728,7 @@
         ctx.stroke();
     }
 
-    // Single trace as a 1:1 drawing
+    // tek iz 1:1 çizim olarak
     function renderTraceToCanvas(traceData, width = 800, height = 800) {
         const canvas = document.createElement('canvas');
         canvas.width = width;
@@ -750,7 +750,7 @@
         const scaleX = width / 1000;
         const scaleY = height / 1000;
 
-        // 1. Dwell pauses
+        // 1. bekleme duraklamaları
         (traceData.dwells || []).forEach(d => {
             const dx = Number(d.x);
             const dy = Number(d.y);
@@ -766,7 +766,7 @@
             ctx.fill();
         });
 
-        // 2. Movement: the faster the sweep, the finer the line
+        // 2. hareket: süpürme ne kadar hızlıysa çizgi o kadar ince
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = 'rgba(37, 99, 235, 0.78)';
@@ -787,7 +787,7 @@
             ctx.stroke();
         }
 
-        // 3. Click glyphs
+        // 3. tık işaretleri
         ctx.strokeStyle = '#2563eb';
         ctx.lineWidth = Math.max(1, 1.8 * scaleX);
         (traceData.clicks || []).forEach(c => {
@@ -802,7 +802,7 @@
             ctx.stroke();
         });
 
-        // 4. Title block (omitted on small thumbnails)
+        // 4. antet (küçük önizlemelerde yok)
         if (width >= 600) {
             ctx.fillStyle = '#0f172a';
             ctx.font = 'bold 14px monospace';
@@ -814,7 +814,7 @@
         return canvas;
     }
 
-    // Placement of the 16:10 drawing sheet inside a canvas of a given size
+    // 16:10 çizim kağıdının verilen boyuttaki canvas içindeki yeri
     function getSheetTransform(width, height, padX = 28, padY = 24) {
         const availW = Math.max(100, width - padX * 2);
         const availH = Math.max(60, height - padY * 2);
@@ -833,15 +833,15 @@
     }
 
     /**
-     * The living collective palimpsest.
-     * Newest drawing at 100% opacity, each older one 2% fainter.
+     * yaşayan ortak palimpsest.
+     * en yeni çizim %100 opak, her eskisi %2 daha soluk.
      * options: width, height, dpr, paddingX, paddingY, excludeActive,
      *          highlightId, title, rightText, titleBlock, background, grid
      */
     function renderCollectivePalimpsest(targetCanvas, tracesList, options = {}) {
         const source = Array.isArray(tracesList) ? tracesList : cachedTracesList;
         const live = (!options.excludeActive && activeTrace && activeTrace.points.length > 1) ? activeTrace : null;
-        // Copy before sorting; the live session is drawn once, as its own layer
+        // sıralamadan önce kopyala; canlı oturum bir kere, kendi katmanı olarak çiziliyor
         const traces = source
             .filter(t => !live || t.id !== live.id)
             .sort((a, b) => (a.started || 0) - (b.started || 0));
@@ -908,7 +908,7 @@
             ctx.fill();
         };
 
-        // Layer 1: pauses
+        // katman 1: duraklamalar
         traces.forEach((tr, idx) => {
             const { opacity, isHighlight } = styleFor(tr, idx);
             const alpha = isHighlight ? 0.2 : Math.max(highlight ? 0.004 : 0.015, 0.16 * opacity);
@@ -916,7 +916,7 @@
         });
         if (live) live.dwells.forEach(d => halo(d, highlight ? 0.02 : 0.16, highlight ? 0.03 : 0.24));
 
-        // Layer 2: trajectories, older in cerulean, newer in deep navy
+        // katman 2: rotalar, eskiler gök mavisi, yeniler koyu lacivert
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         let highlighted = null;
@@ -938,7 +938,7 @@
             strokePath(ctx, highlighted.points, toX, toY);
         }
 
-        // Layer 3: the current visitor
+        // katman 3: şu anki ziyaretçi
         if (live) {
             ctx.strokeStyle = highlight ? 'rgba(20, 45, 120, 0.15)' : 'rgb(20, 45, 120)';
             ctx.lineWidth = 2.4 * Math.max(0.8, scale * 1.1);
@@ -954,7 +954,7 @@
             ctx.fill();
         }
 
-        // Layer 4: clicks
+        // katman 4: tıklar
         const cross = (c, radius) => {
             ctx.beginPath();
             ctx.moveTo(toX(c.x) - radius, toY(c.y));
@@ -976,7 +976,7 @@
             live.clicks.forEach(c => cross(c, 5.5 * scale));
         }
 
-        // Layer 5: title block
+        // katman 5: antet
         if (options.titleBlock !== false) {
             const count = traces.length + liveOffset;
             const points = traces.reduce((acc, t) => acc + (t.points ? t.points.length : 0), 0) + (live ? live.points.length : 0);
@@ -1013,9 +1013,9 @@
     }
 
     // ---------------------------------------------------------
-    // Archive
+    // arşiv
     // ---------------------------------------------------------
-    // Previous version of the website: 08.10.2026 and earlier
+    // sitenin önceki sürümü: 08.10.2026 ve öncesi
     function isLegacyTrace(trace) {
         if (!trace) return false;
         const parts = typeof trace.date === 'string' ? trace.date.split('.') : [];
@@ -1049,14 +1049,14 @@
                 return true;
             } catch (err) {
                 console.warn('[YOU WERE HERE] Archive unavailable:', err);
-                firebasePromise = null; // allow a later retry
+                firebasePromise = null; // sonra tekrar denenebilsin
                 return false;
             }
         })();
         return firebasePromise;
     }
 
-    // The database is publicly writable, so nothing in it is trusted as-is
+    // veritabanına herkes yazabiliyor, o yüzden içindeki hiçbir şeye olduğu gibi güvenilmiyor
     function cleanMarks(list, withDuration) {
         if (!Array.isArray(list)) return [];
         const out = [];
@@ -1092,7 +1092,7 @@
             if (!isNaN(parsed)) started = parsed;
         }
 
-        // Upload snapshots share a session id: "<id>_<suffix>" belongs to "<id>"
+        // yüklenen anlık görüntüler aynı oturum id'sini paylaşıyor: "<id>_<suffix>", "<id>"e ait
         const rawId = String(data.id || docId);
         const match = rawId.match(/^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|trace_\d+)/i);
 
@@ -1111,7 +1111,7 @@
         };
     }
 
-    // Keep the most recent snapshot of each session
+    // her oturumun en son anlık görüntüsünü tut
     function mergeSnapshot(map, item) {
         const prev = map.get(item.id);
         if (!prev || item.duration > prev.duration ||
@@ -1133,7 +1133,7 @@
             mergeSnapshot(sessions, normalizeTrace(docSnap.data() || {}, docSnap.id));
         });
 
-        // Include what this browser knows but the cloud may not have returned yet
+        // bu tarayıcının bildiği ama bulutun henüz döndürmemiş olabileceği şeyleri de kat
         try {
             const completed = JSON.parse(sessionStorage.getItem(COMPLETED_KEY));
             if (completed && completed.id) mergeSnapshot(sessions, normalizeTrace(completed, completed.id));
@@ -1155,7 +1155,7 @@
             else item.traceNumber = num(currentCounter++);
         });
 
-        // A drawing needs at least two points
+        // bir çizim için en az iki nokta lazım
         cachedTracesList = list.filter(t => t.points.length > 1);
         archiveLoaded = true;
         updateLivingPalimpsests();
@@ -1163,7 +1163,7 @@
         return cachedTracesList;
     }
 
-    // Shared in-flight request; pass { force: true } to reload
+    // ortak bekleyen istek; yeniden yüklemek için { force: true } ver
     function fetchAllTraces({ force = false } = {}) {
         if (archivePromise) return archivePromise;
         if (archiveLoaded && !force) return Promise.resolve(cachedTracesList);
@@ -1172,7 +1172,7 @@
     }
 
     // ---------------------------------------------------------
-    // Living palimpsest thumbnails elsewhere on the website
+    // sitenin başka yerlerindeki yaşayan palimpsest önizlemeleri
     // ---------------------------------------------------------
     function getLivingPalimpsestDataURL(width = 800, height = 500) {
         const offscreen = document.createElement('canvas');
@@ -1206,7 +1206,7 @@
     }
 
     // ---------------------------------------------------------
-    // Public API
+    // dışa açık api
     // ---------------------------------------------------------
     window.YouWereHereTracker = {
         getTrace: () => activeTrace,
@@ -1231,12 +1231,12 @@
         fetchAllTraces,
         formatCount
     };
-    window.WeWereHereTracker = window.YouWereHereTracker; // Backward compatibility alias
+    window.WeWereHereTracker = window.YouWereHereTracker; // eski isimle de çalışsın diye takma ad
 
     // ---------------------------------------------------------
-    // Page lifecycle
+    // sayfa yaşam döngüsü
     // ---------------------------------------------------------
-    // Remember clicks that lead to another page of this site, where recording continues
+    // sitenin başka bir sayfasına giden tıkları hatırla, kayıt orada devam ediyor
     document.addEventListener('click', (e) => {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         const link = e.target.closest && e.target.closest('a[href]');
@@ -1245,14 +1245,14 @@
         if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
         if (!/(\/|\.html)$/.test(url.pathname)) return;
         if (PAGES_WITHOUT_TRACKER.some(p => url.pathname.includes(p))) {
-            // Coming back from there is still the same visit
+            // oradan geri dönmek hâlâ aynı ziyaret
             try { sessionStorage.setItem(DETOUR_KEY, '1'); } catch (err) {}
             return;
         }
         internalNavigationAt = Date.now();
     }, true);
 
-    // Leaving the page: keep the session, and upload it if the visitor may be leaving the site
+    // sayfadan çıkarken: oturumu tut, ziyaretçi siteden çıkıyor olabilirse yükle
     window.addEventListener('pagehide', () => {
         try { sessionStorage.setItem(LEFT_AT_KEY, String(Date.now())); } catch (e) {}
         if (!activeTrace || getConsent() !== 'yes') return;
@@ -1262,7 +1262,7 @@
         if (activeTrace.dirty) uploadTrace(activeTrace, { exit: true });
     });
 
-    // Returning through the back button restores a frozen page: resync with the session
+    // geri tuşuyla dönünce donmuş sayfa geri geliyor: oturumla yeniden eşitle
     window.addEventListener('pageshow', (e) => {
         if (!e.persisted) return;
         internalNavigationAt = 0;
@@ -1288,7 +1288,7 @@
     });
     document.documentElement.addEventListener('mouseleave', resetDwellAnchor);
 
-    // A refresh, or a closed tab brought back by the browser, starts a new visit
+    // yenileme ya da tarayıcının geri getirdiği kapalı sekme yeni bir ziyaret başlatıyor
     function isNewVisit() {
         try {
             const nav = performance.getEntriesByType('navigation')[0];
@@ -1302,8 +1302,8 @@
         }
     }
 
-    // New visit: the prompt starts open.
-    // Moving between pages: the visitor's choice is respected and recording continues.
+    // yeni ziyaret: soru açık başlıyor.
+    // sayfalar arası geçiş: ziyaretçinin seçimine uyuluyor ve kayıt devam ediyor.
     function init() {
         try {
             if (isNewVisit()) {
@@ -1321,7 +1321,7 @@
         else if (consent === 'yes') startRecording();
         else showReopenCircle();
 
-        // Only pages that actually show the archive download it
+        // arşivi sadece gerçekten gösteren sayfalar indiriyor
         const targets = findThumbnailTargets();
         if (targets.card || targets.node || document.getElementById('collective-canvas-overlay')) {
             fetchAllTraces().catch(e => console.warn('[YOU WERE HERE] Archive fetch:', e));

@@ -1,7 +1,7 @@
 // =========================================================
-// ELIFSU GENÇ PORTFOLIO — RELATED PROJECTS & MORE PROJECTS PROGRESSIVE SCROLL
-// Distinct Related Projects Block with relation phrases on top,
-// separate MORE PROJECTS section with visible spatial square grid (All Projects style).
+// ELIFSU GENÇ PORTFOLIO — İLGİLİ PROJELER & SCROLL'LA GELEN DAHA FAZLA PROJE
+// üstte bağ cümleli ayrı ilgili projeler bloğu,
+// görünür mekansal kare gridli ayrı MORE PROJECTS bölümü (all projects stili).
 // =========================================================
 
 (function() {
@@ -10,8 +10,8 @@
     if (window.__portfolioRelatedProjectsInitialized) return;
     window.__portfolioRelatedProjectsInitialized = true;
 
-    // Temporarily archived projects — all files & data remain intact.
-    // Remove an ID from this Set to restore it immediately across Related & More Projects.
+    // geçici olarak arşive alınan projeler — bütün dosyalar & veriler duruyor.
+    // bir id'yi bu set'ten silersen related & more projects'te hemen geri gelir.
     const ARCHIVED_PROJECT_IDS = new Set(['sprouting-garden', 'wood-weave']);
 
     const ARCHIVED_RELATION_FALLBACKS = {
@@ -153,7 +153,7 @@
         }
     };
 
-    // Curated 3 related projects per project with authentic thematic relation phrases
+    // her proje için seçilmiş 3 ilgili proje, gerçek tematik bağ cümleleriyle
     const PROJECT_RELATIONS_MAP = {
         'emek-museum': [
             { id: 'chronoclines', phrase: 'CIVIC ARCHIVE · URBAN MEMORY' },
@@ -229,7 +229,7 @@
         return segments[segments.length - 1] || 'ara-sira';
     }
 
-    // Render Related Project tile (with thematic relation phrase above)
+    // ilgili proje kutusunu çiz (üstünde tematik bağ cümlesiyle)
     function renderRelatedProjectTile(p, phrase) {
         const starMeta = p.isCluster
             ? `<span class="sq-star-tag">&#x2726; ${p.year}</span>`
@@ -256,7 +256,7 @@
         `;
     }
 
-    // Render More Projects tile (All Projects spatial square grid style)
+    // more projects kutusunu çiz (all projects kare grid stilinde)
     function renderMoreProjectTile(p, isAnimated = false) {
         const starMeta = p.isCluster
             ? `<span class="sq-star-tag">&#x2726; ${p.year}</span>`
@@ -290,7 +290,7 @@
         const mainContainer = document.querySelector('.project-page-container') || document.querySelector('main');
         if (!mainContainer) return;
 
-        // 1. Curated Related Projects (excluding temporarily archived projects, backfilling to 3 cleanly)
+        // 1. seçilmiş ilgili projeler (arşivdekiler hariç, 3'e temizce tamamlanıyor)
         const baseRelations = (PROJECT_RELATIONS_MAP[currentSlug] || [])
             .filter(r => !ARCHIVED_PROJECT_IDS.has(r.id));
         const relatedSet = new Set(baseRelations.map(r => r.id));
@@ -304,13 +304,13 @@
             });
         }
 
-        // 2. Remaining active projects for MORE PROJECTS (canonical sequence)
+        // 2. MORE PROJECTS için kalan aktif projeler (sabit sırayla)
         const moreProjects = CANONICAL_SLUG_ORDER
             .filter(s => s !== currentSlug && !ARCHIVED_PROJECT_IDS.has(s) && !relatedSet.has(s))
             .map(s => ALL_PROJECTS_DATA[s])
             .filter(Boolean);
 
-        // Initial visible count in More Projects: 3 projects already visible!
+        // more projects'te ilk görünen sayı: 3 proje zaten görünüyor!
         const initialMoreCount = Math.min(3, moreProjects.length);
         const initialMoreBatch = moreProjects.slice(0, initialMoreCount);
 
@@ -412,7 +412,7 @@
             }
 
             isRevealing = true;
-            // Batches: next 3, then remainder
+            // gruplar: sonraki 3, sonra geri kalanı
             const batchSize = Math.min(3, totalMoreCount - revealedMoreCount);
             const nextProjects = moreProjects.slice(revealedMoreCount, revealedMoreCount + batchSize);
 
@@ -470,7 +470,7 @@
             const docHeight = document.documentElement.scrollHeight;
             const distFromBottom = docHeight - (scrollY + windowHeight);
 
-            // Within 400px of page bottom
+            // sayfanın dibine 400px kala
             if (distFromBottom > 400) return;
 
             accumulatedEffort += Math.min(deltaY, 140);

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css?v=20261129-stage">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -35,13 +35,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #1e3a5f; --proj-rgb: 30, 58, 95; --proj-accent2: #2563eb; --proj-accent2-rgb: 37, 99, 235;">
-    <!-- Blueprint Grid Background -->
+    <!-- çizim gridi arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Hardware-Accelerated Custom Cursor -->
+    <!-- donanım hızlandırmalı özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -61,19 +61,19 @@
         </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- ana içerik kutusu -->
     <main class="project-page-container">
         <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
             <span class="authorship-dot" aria-hidden="true"></span>
             <span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.<br>STATED: AI WAS USED TO ASSIST WITH CODE DEBUGGING AND IMPLEMENTATION REFINEMENT.</span>
         </div>
 
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">YOU WERE HERE.</h1>
                         <div class="editorial-narrative-grid">
@@ -95,10 +95,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -133,7 +133,7 @@
             </div>
         </section>
 
-        <!-- YOUR PRESENCE: the visitor's own trace, live -->
+        <!-- SENİN VARLIĞIN: ziyaretçinin kendi izi, canlı -->
         <section class="ywh-presence" id="presence" aria-label="Your presence">
             <div class="ywh-presence-text">
                 <span class="ywh-label"><span class="ywh-dot" aria-hidden="true"></span>Your presence</span>
@@ -151,7 +151,7 @@
             </div>
         </section>
 
-        <!-- THE SHARED DRAWING -->
+        <!-- ORTAK ÇİZİM -->
         <section id="collective-archive" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">01</span>
@@ -181,7 +181,7 @@
             </div>
         </section>
 
-        <!-- METHOD -->
+        <!-- YÖNTEM -->
         <section id="pillars" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">02</span>
@@ -223,7 +223,7 @@
             </ul>
         </section>
 
-        <!-- TRACE DIRECTORY -->
+        <!-- İZ DİZİNİ -->
         <section id="all-traces" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">03</span>
@@ -254,7 +254,7 @@
         </section>
     </main>
 
-    <!-- TRACE VIEWER -->
+    <!-- İZ GÖRÜNTÜLEYİCİ -->
     <div class="ywh-modal" id="trace-modal" hidden>
         <div class="ywh-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-trace-num">
             <div class="ywh-modal-head">
@@ -277,7 +277,7 @@
         </div>
     </div>
 
-    <!-- Main Navigation Scripts & Website-Wide Tracker Engine -->
+    <!-- ana menü scriptleri & bütün sitedeki iz takip motoru -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>

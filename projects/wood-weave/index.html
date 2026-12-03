@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -35,13 +35,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #d97706; --proj-rgb: 217, 119, 6; --proj-accent2: #b45309; --proj-accent2-rgb: 180, 83, 9;">
-    <!-- Architectural Grid & Registration Marks Background -->
+    <!-- mimari grid & hizalama işaretli arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -65,12 +65,12 @@
 
     <main class="project-page-container">
         
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">WOOD WEAVE</h1>
                         <div class="editorial-narrative-grid">
@@ -92,10 +92,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -129,7 +129,7 @@
                 </div>
             </div>
 
-            <!-- Hero Dual Visuals: Logo & Axonometric View -->
+            <!-- girişteki ikili görseller: logo & aksonometri -->
             <div class="hero-dual-visual-grid">
                 <div class="hero-visual-card">
                     <img src="./assets/wood-weave-logo.png" alt="Wood Weave Isometric Title" class="hero-visual-img" style="padding: 24px; max-height: 380px;" loading="eager" decoding="async">
@@ -141,14 +141,14 @@
             </div>
         </section>
 
-        <!-- CONCEPT & MANIFESTO SECTION (BILINGUAL) -->
+        <!-- KONSEPT & MANİFESTO BÖLÜMÜ (İKİ DİLLİ) -->
         <section id="concept" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
                 <span class="sec-title">CONCEPT &amp; MANIFESTO</span>
             </div>
 
-            <!-- Manifesto Cards -->
+            <!-- manifesto kartları -->
             <div class="manifesto-grid">
                 <div class="manifesto-card">
                     <span class="manifesto-num">&ldquo;</span>
@@ -167,7 +167,7 @@
                 </div>
             </div>
 
-            <!-- Research Statement -->
+            <!-- araştırma metni -->
             <div class="bilingual-container">
                 <div id="statement-en" class="statement-pane active">
                     <p class="lead-text">
@@ -183,7 +183,7 @@
             </div>
         </section>
 
-        <!-- THE WEEKLY BAZAAR CYCLE & UPCYCLING RITUAL -->
+        <!-- HAFTALIK PAZAR DÖNGÜSÜ & İLERİ DÖNÜŞÜM RİTÜELİ -->
         <section id="cycle" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -242,7 +242,7 @@
                 </div>
             </div>
 
-            <!-- Secondary Diagrams: Demographics & Bubble Spatial Layout -->
+            <!-- ikincil diyagramlar: demografi & balon mekan şeması -->
             <div class="secondary-diagrams-grid">
                 <div class="diag-card zoomable-image-container" onclick="openLightbox('./assets/sheet_detail_6.jpg', 'Age and Gender Chart of the Students: Demographic analysis showing strong participation of local women (peaking ages 40-50) and intergenerational craft sharing.')">
                     <div class="diag-meta">
@@ -266,7 +266,7 @@
             </div>
         </section>
 
-        <!-- TECTONICS & STRUCTURAL SYSTEM -->
+        <!-- TEKTONİK & STRÜKTÜR SİSTEMİ -->
         <section id="tectonics" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -315,7 +315,7 @@
             </div>
         </section>
 
-        <!-- ARCHITECTURAL DRAWINGS & SECTIONS -->
+        <!-- MİMARİ ÇİZİMLER & KESİTLER -->
         <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
@@ -323,34 +323,34 @@
             </div>
 
             <div class="drawings-gallery">
-                <!-- 1/500 Site Plan -->
+                <!-- 1/500 vaziyet planı -->
                 <div class="drawing-item">
                     <img src="./assets/sheet_detail_2.jpg" alt="1/500 Site Plan" loading="lazy" decoding="async">
                 </div>
 
-                <!-- 1/200 Elevations 1 & 2 -->
+                <!-- 1/200 görünüş 1 & 2 -->
                 <div class="drawing-item">
                     <img src="./assets/sheet_detail_3.jpg" alt="1/200 Elevations 1 and 2" loading="lazy" decoding="async">
                 </div>
 
-                <!-- 1/100 Section CC' -->
+                <!-- 1/100 CC' kesiti -->
                 <div class="drawing-item">
                     <img src="./assets/sheet_detail_4.jpg" alt="1/100 Section CC'" loading="lazy" decoding="async">
                 </div>
 
-                <!-- 1/100 Section DD' -->
+                <!-- 1/100 DD' kesiti -->
                 <div class="drawing-item">
                     <img src="./assets/section-dd.jpg" alt="1/100 Section DD'" loading="lazy" decoding="async">
                 </div>
 
-                <!-- 1/500 Sections AA' & BB' -->
+                <!-- 1/500 AA' & BB' kesitleri -->
                 <div class="drawing-item span-full">
                     <img src="./assets/sections-aa-bb.jpg" alt="1/500 Sections AA' & BB'" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
 
-        <!-- FULL JURY PRESENTATION BOARDS -->
+        <!-- TAM JÜRİ SUNUM PAFTALARI -->
         <section id="boards" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
@@ -390,7 +390,7 @@
 
     </main>
 
-    <!-- Fullscreen Lightbox Modal -->
+    <!-- tam ekran lightbox modal -->
     <div id="lightbox-modal" class="lightbox-modal hidden" onclick="closeLightbox(event)">
         <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close image">&times;</button>
         <div class="lightbox-content-box" onclick="event.stopPropagation()">
@@ -399,7 +399,7 @@
         </div>
     </div>
 
-    <!-- Interactive Script -->
+    <!-- etkileşim scripti -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>

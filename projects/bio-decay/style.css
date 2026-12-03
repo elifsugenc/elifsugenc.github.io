@@ -1,6 +1,6 @@
 /* =========================================================
-   BIO-DECAY — ARCHITECTURAL PROJECT DETAIL STYLES
-   Elifsu Genç Portfolio · September 2026
+   BIO-DECAY — MİMARİ PROJE DETAY STİLLERİ
+   Elifsu Genç Portfolio · Eylül 2026
    ========================================================= */
 
 :root {
@@ -40,7 +40,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Subtle Architectural Blueprint Grid Background */
+/* hafif mimari çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -52,7 +52,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Custom Cursor - Hardware 1:1 GPU Accelerated Transform */
+/* özel imleç - donanım hızlandırmalı 1:1 gpu transform */
 * {
     cursor: none !important;
 }
@@ -97,7 +97,7 @@ body.project-detail-body {
     box-shadow: 0 0 16px rgba(217, 119, 6, 0.55);
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -202,7 +202,7 @@ body.project-detail-body {
     color: var(--accent-bio);
 }
 
-/* Main Container */
+/* ana kutu */
 .project-page-container {
     max-width: 880px;
     margin: 0 auto;
@@ -211,7 +211,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 72px;
 }
@@ -270,7 +270,7 @@ body.project-detail-body {
     margin-bottom: 32px;
 }
 
-/* Award Banner */
+/* ödül şeridi */
 .award-hero-banner {
     display: flex;
     gap: 16px;
@@ -301,7 +301,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Specs Grid */
+/* bilgi gridi */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -333,7 +333,7 @@ body.project-detail-body {
     line-height: 1.4;
 }
 
-/* Dual Visual Hero Grid */
+/* ikili görsel giriş gridi */
 .hero-dual-visual-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -399,7 +399,7 @@ body.project-detail-body {
     align-self: flex-start;
 }
 
-/* General Section Structure */
+/* genel bölüm yapısı */
 .project-section {
     margin-bottom: 96px;
     padding-top: 32px;
@@ -427,7 +427,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Manifesto Cards */
+/* manifesto kartları */
 .manifesto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -470,7 +470,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Bilingual Statement Tabs */
+/* iki dilli metin sekmeleri */
 .bilingual-container {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -530,7 +530,7 @@ body.project-detail-body {
     line-height: 1.6;
 }
 
-/* Recipes & Chemistry Section (Section 02) — Unboxed Direct Editorial Display */
+/* tarifler & kimya bölümü (bölüm 02) — kutusuz, direkt editoryal */
 .recipes-showcase-grid {
     display: flex;
     flex-direction: column;
@@ -579,7 +579,7 @@ body.project-detail-body {
     transform: none;
 }
 
-/* 4 Recipes Matrix Flow */
+/* 4 tarif akış matrisi */
 .recipe-matrix-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -646,7 +646,7 @@ body.project-detail-body {
     font-weight: 700;
 }
 
-/* Waste Harvesting Restaurant Table */
+/* atık toplanan restoran tablosu */
 .harvest-table-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -691,7 +691,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Opacity & Decay Timeline (Section 03) */
+/* opaklık & çürüme zaman çizelgesi (bölüm 03) */
 .opacity-timeline-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -774,7 +774,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Physical Specimen Degradation Banner — Direct Unboxed */
+/* fiziksel numune bozulma şeridi — direkt kutusuz */
 .physical-specimen-card {
     background: transparent;
     border: none;
@@ -817,7 +817,7 @@ body.project-detail-body {
     margin: 0;
 }
 
-/* Axonometric & Tectonics Section (Section 04) — Direct Unboxed */
+/* aksonometri & tektonik bölümü (bölüm 04) — direkt kutusuz */
 .tectonics-hero-card {
     background: transparent;
     border: none;
@@ -884,7 +884,7 @@ body.project-detail-body {
     padding: 0;
 }
 
-/* Drawings & Perspectives (Section 05) — Direct Full-Width Unboxed */
+/* çizimler & perspektifler (bölüm 05) — tam genişlik kutusuz */
 .drawings-grid {
     display: flex;
     flex-direction: column;
@@ -961,7 +961,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Renders Showcase Grid — Direct Unboxed */
+/* render vitrini gridi — direkt kutusuz */
 .renders-gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
@@ -1020,7 +1020,7 @@ body.project-detail-body {
     line-height: 1.6;
 }
 
-/* Full Presentation Boards (Section 06) — Direct Full-Width Unboxed Plates */
+/* tam sunum paftaları (bölüm 06) — tam genişlik kutusuz plakalar */
 .boards-intro {
     font-size: 0.95rem;
     color: var(--text-secondary);
@@ -1100,7 +1100,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Booklet / Download Action Box */
+/* kitapçık / indirme kutusu */
 .booklet-action-box {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -1151,7 +1151,7 @@ body.project-detail-body {
     font-size: 1rem;
 }
 
-/* Bottom Navigation */
+/* alt menü */
 .project-bottom-nav {
     border-top: 1px solid var(--border-light);
     margin-top: 80px;
@@ -1214,7 +1214,7 @@ body.project-detail-body {
     color: var(--accent-bio);
 }
 
-/* Fullscreen Lightbox Modal */
+/* tam ekran lightbox modal */
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -1282,7 +1282,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Responsive Breakpoints */
+/* ekran kırılımları */
 @media (max-width: 960px) {
     .hero-dual-visual-grid,
     .recipes-showcase-grid,
@@ -1303,7 +1303,7 @@ body.project-detail-body {
     }
 }
 
-/* Recipes flowchart stands alone, centred */
+/* tarif akış şeması tek başına, ortada */
 html body .nr-figure.bd-recipes {
     max-width: 620px;
     margin-left: auto;

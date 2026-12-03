@@ -1,4 +1,4 @@
-// YOU WERE HERE. — project page: your presence, the shared drawing, the trace directory
+// YOU WERE HERE. — proje sayfası: senin varlığın, ortak çizim, iz dizini
 (function () {
     'use strict';
 
@@ -37,7 +37,7 @@
         ctx.drawImage(tracker.renderToCanvas(trace, canvas.width, canvas.height), 0, 0);
     }
 
-    // The live session, shaped like an archive entry
+    // canlı oturum, arşiv kaydı şeklinde
     function liveEntry() {
         const t = tracker.getTrace();
         if (!t || t.points.length < 2) return null;
@@ -63,7 +63,7 @@
     }
 
     // ---------------------------------------------------------
-    // 1. Your presence
+    // 1. senin varlığın
     // ---------------------------------------------------------
     const presence = $('presence');
     const primary = $('ywh-primary');
@@ -122,7 +122,7 @@
         if (state === 'saved') savedNumber = e.detail.traceNumber;
         if (state === 'recording') savedNumber = null;
         if (state === 'idle') {
-            // A declined or stopped session leaves nothing behind on this page
+            // reddedilen ya da durdurulan oturum bu sayfada hiçbir şey bırakmıyor
             traces = traces.filter(t => !t.isActiveSession);
             renderAll();
         }
@@ -133,7 +133,7 @@
     }, 500);
 
     // ---------------------------------------------------------
-    // 2. The shared drawing
+    // 2. ortak çizim
     // ---------------------------------------------------------
     function stageList() {
         if (stageEra === 'CURRENT') return tracker.getCurrentTraces(traces);
@@ -181,7 +181,7 @@
         }
     }
 
-    // Closest drawing to the pointer, within a few pixels
+    // imlece en yakın çizim, birkaç piksel içinde
     function traceAt(clientX, clientY) {
         const rect = stageCanvas.getBoundingClientRect();
         const { toX, toY } = tracker.getSheetTransform(rect.width, rect.height, 14, 14);
@@ -190,7 +190,7 @@
         let best = null;
         let bestDist = 14 * 14;
 
-        // Distance to each segment, so long fast strokes can be picked too
+        // her parçaya olan mesafe, uzun hızlı çizgiler de seçilebilsin
         stageList().forEach(trace => {
             const pts = trace.points;
             for (let i = 1; i < pts.length; i++) {
@@ -201,15 +201,15 @@
                 const u = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
                 const ex = ax + u * dx - px, ey = ay + u * dy - py;
                 const dist = ex * ex + ey * ey;
-                // On ties the newer drawing wins, since it is painted on top
+                // eşitlikte yeni çizim kazanıyor, çünkü üstte boyanıyor
                 if (dist <= bestDist) { bestDist = dist; best = trace; }
             }
         });
         return best;
     }
 
-    // Hover highlighting was removed: tracking every line under a moving
-    // pointer made the drawing stutter. A click still opens the drawing.
+    // hover vurgusu kaldırıldı: hareket eden imlecin altındaki her çizgiyi takip
+    // etmek çizimi takılttı. tık hâlâ çizimi açıyor.
     stageCanvas.addEventListener('click', e => {
         const hit = traceAt(e.clientX, e.clientY);
         if (hit) openViewer(hit, stageList());
@@ -261,7 +261,7 @@
     }
 
     // ---------------------------------------------------------
-    // 3. Directory
+    // 3. dizin
     // ---------------------------------------------------------
     const grid = $('ywh-grid');
     const monthSelect = $('ywh-month');
@@ -286,7 +286,7 @@
             b.started - a.started);
     }
 
-    // Offer only months that actually contain drawings
+    // sadece gerçekten çizim olan ayları göster
     function renderMonths() {
         const selected = monthSelect.value;
         const keys = Array.from(new Set(eraList().map(monthKey).filter(Boolean))).sort().reverse();
@@ -366,10 +366,10 @@
     });
 
     // ---------------------------------------------------------
-    // Trace viewer with replay
+    // tekrar oynatmalı iz görüntüleyici
     // ---------------------------------------------------------
     const modal = $('trace-modal');
-    // The page's fade-in animation would otherwise anchor this fixed layer to <body>
+    // yoksa sayfanın fade-in animasyonu bu fixed katmanı <body>'ye bağlıyor
     document.documentElement.appendChild(modal);
     const modalCanvas = $('modal-trace-canvas');
     const replayBtn = $('ywh-replay');
@@ -428,7 +428,7 @@
         if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
     }
 
-    // Replays the visit in order; long pauses are shortened so it stays watchable
+    // ziyareti sırayla tekrar oynatıyor; uzun duraklamalar kısaltılıyor, izlenebilir kalsın
     function replay() {
         if (replayFrame) {
             stopReplay();
@@ -486,7 +486,7 @@
         else if (e.key === 'ArrowLeft') stepTrace(-1);
         else if (e.key === 'ArrowRight') stepTrace(1);
         else if (e.key === 'Tab') {
-            // Keep keyboard focus inside the viewer
+            // klavye odağı görüntüleyicinin içinde kalsın
             const items = Array.from(modal.querySelectorAll('button:not(:disabled)'));
             const first = items[0];
             const last = items[items.length - 1];
@@ -496,7 +496,7 @@
     });
 
     // ---------------------------------------------------------
-    // Data flow
+    // veri akışı
     // ---------------------------------------------------------
     function renderAll() {
         renderStage();
@@ -519,7 +519,7 @@
             renderStageState();
             renderDirectory();
         }
-        // The visitor's own line grows on the stage while they move
+        // ziyaretçinin kendi çizgisi o hareket ettikçe sahnede uzuyor
         if (stageEra !== 'LEGACY') renderStage();
         const card = grid.querySelector(`[data-trace-id="${CSS.escape(keyOf(live))}"]`);
         if (card) {
@@ -536,7 +536,7 @@
     }
 
     function load(force) {
-        // A refresh keeps the drawing that is already on screen
+        // yenileme ekranda zaten olan çizimi koruyor
         const refreshing = loadState === 'ready';
         if (!refreshing) {
             loadState = 'loading';
@@ -555,7 +555,7 @@
 
     window.addEventListener('traces:updated', e => receive(e.detail));
     window.addEventListener('traces:saved', () => {
-        // Show the finished trace straight away, then confirm with the archive
+        // biten izi hemen göster, sonra arşivle doğrula
         traces.forEach(t => { delete t.isActiveSession; });
         renderAll();
         load(true);

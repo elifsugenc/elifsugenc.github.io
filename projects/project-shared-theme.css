@@ -3,14 +3,14 @@ html {
 }
 
 /* =========================================================
-   ELIFSU GENÇ PORTFOLIO — EDITORIAL ARCHITECTURAL THEME
-   Inspired by Sergio Mutis' clean, minimal, and informative presentation:
-   - Pure, calm paper canvas (#ffffff) with zero blueprint grid noise
-   - Clear visual hierarchy with generous whitespace
-   - Large, prominent, unconstrained architectural images
-   - Readable typography with generous line-height
-   - Restrained metadata grids with crisp hairlines
-   - Refined, subtle custom cursor (no question marks or heavy shadows)
+   ELIFSU GENÇ PORTFOLIO — EDİTORYAL MİMARİ TEMA
+   sergio mutis'in temiz, sade ve bilgilendirici sunumundan ilham:
+   - düz, sakin kağıt zemin (#ffffff), hiç çizim gridi kalabalığı yok
+   - bol boşluklu net görsel hiyerarşi
+   - büyük, belirgin, serbest mimari görseller
+   - geniş satır aralıklı okunaklı tipografi
+   - net ince çizgili ölçülü bilgi gridleri
+   - ince, hafif özel imleç (soru işareti ya da ağır gölge yok)
    ========================================================= */
 
 :root {
@@ -51,8 +51,8 @@ body.project-detail-body, body {
 }
 
 /* =========================================================
-   UNIVERSAL ARCHITECTURAL CUSTOM CURSOR
-   Quiet precision ring/dot. No '?' character, no heavy glow.
+   HER YERDE AYNI MİMARİ ÖZEL İMLEÇ
+   sakin, net halka/nokta. '?' karakteri yok, ağır parıltı yok.
    ========================================================= */
 html, body {
     cursor: none !important;
@@ -113,7 +113,7 @@ img, svg, canvas,
     display: none !important;
 }
 
-/* Subtle, elegant ring expansion on hover — absolutely NO question mark */
+/* hover'da hafif, zarif halka büyümesi — kesinlikle soru işareti YOK */
 #custom-cursor.cursor-hover,
 #custom-cursor.cursor-project,
 #custom-cursor.cursor-question {
@@ -127,7 +127,7 @@ img, svg, canvas,
     transform: translate(-50%, -50%) scale(1) !important;
 }
 
-/* Image hover state: Solid architectural blue dot slightly enlarged with gentle glow (NO question mark, NO hollow ring) */
+/* görsel hover'ı: dolu mimari mavi nokta biraz büyüyor, hafif parıltıyla (soru işareti YOK, boş halka YOK) */
 #custom-cursor.cursor-img-hover {
     width: 20px !important;
     height: 20px !important;
@@ -149,9 +149,9 @@ img, svg, canvas,
 }
 
 /* =========================================================
-   PAGE SHELL & ATMOSPHERE
-   Crisp pure white (#ffffff) architectural paper canvas.
-   Zero blueprint grid pattern noise.
+   SAYFA KABUĞU & ATMOSFER
+   tertemiz beyaz (#ffffff) mimari kağıt zemin.
+   hiç çizim gridi deseni yok.
    ========================================================= */
 html, body.project-detail-body, body {
     transform: none !important;
@@ -175,7 +175,7 @@ body.project-detail-body, body {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Blueprint Grid — HIDE completely for pure editorial serenity */
+/* çizim gridi — editoryal sakinlik için tamamen GİZLİ */
 .blueprint-bg {
     display: none !important;
     visibility: hidden !important;
@@ -183,8 +183,8 @@ body.project-detail-body, body {
 }
 
 /* =========================================================
-   TOP STICKY EDITORIAL NAVIGATION BAR
-   Ultra-clean frosted glass with hairline divider.
+   ÜSTTE YAPIŞIK EDİTORYAL MENÜ ÇUBUĞU
+   çok temiz buzlu cam, ince çizgili ayırıcı.
    ========================================================= */
 .project-nav {
     background: rgba(255, 255, 255, 0.98) !important;
@@ -247,7 +247,7 @@ body.project-detail-body, body {
     color: #ffffff !important;
 }
 
-/* Breadcrumb Styling */
+/* breadcrumb stili */
 .project-crumb {
     display: inline-flex !important;
     align-items: center !important;
@@ -261,7 +261,7 @@ body.project-detail-body, body {
 
 .project-crumb .crumb-num,
 .project-crumb .crumb-sep {
-    display: none !important; /* Hide numbered index from breadcrumb */
+    display: none !important; /* breadcrumb'daki numaralı dizini gizle */
 }
 
 .project-crumb .crumb-title {
@@ -284,7 +284,7 @@ body.project-detail-body, body {
     white-space: nowrap !important;
 }
 
-/* Section Quicklinks - strictly locked onto a single, elegant row */
+/* bölüm kısa linkleri - kesinlikle tek, zarif bir satırda */
 .section-quicklinks {
     display: flex !important;
     align-items: center !important;
@@ -329,8 +329,8 @@ body.project-detail-body, body {
 }
 
 /* =========================================================
-   CONTAINER & LAYOUT
-   Editorial page proportions with generous breathing room.
+   KUTU & DÜZEN
+   bol nefes alanıyla editoryal sayfa oranları.
    ========================================================= */
 .project-page-container {
     max-width: 880px !important;
@@ -340,12 +340,12 @@ body.project-detail-body, body {
 }
 
 /* =========================================================
-   HERO SECTION — EDITORIAL MONOGRAPH PRESENTATION
-   Inspired by Sergio Mutis' Featured Work intros:
-   - Subtle metadata row (Year, Typology, Studio, Award)
-   - Large, confident title
-   - Concise 1-2 sentence lead deck (unboxed, generous size)
-   - Restrained specs grid with clean horizontal hairlines
+   GİRİŞ BÖLÜMÜ — EDİTORYAL MONOGRAFİ SUNUMU
+   sergio mutis'in featured work girişlerinden ilham:
+   - hafif bilgi satırı (yıl, tipoloji, stüdyo, ödül)
+   - büyük, kendinden emin başlık
+   - kısa 1-2 cümlelik giriş metni (kutusuz, büyük)
+   - temiz yatay ince çizgili sade bilgi gridi
    ========================================================= */
 .project-hero {
     margin-bottom: clamp(48px, 8vw, 84px) !important;
@@ -399,7 +399,7 @@ body.project-detail-body, body {
     text-transform: none !important;
 }
 
-/* Unboxed, elegant editorial lead deck */
+/* kutusuz, zarif editoryal giriş metni */
 .hero-core-question {
     font-size: clamp(1.15rem, 1.8vw, 1.35rem) !important;
     line-height: 1.65 !important;
@@ -416,7 +416,7 @@ body.project-detail-body, body {
     box-shadow: none !important;
 }
 
-/* Award Highlights Banner (if present) */
+/* ödül şeridi (varsa) */
 .award-hero-banner {
     display: flex !important;
     gap: 20px !important;
@@ -452,7 +452,7 @@ body.project-detail-body, body {
     color: #78350f !important;
 }
 
-/* Architectural Specs Grid — Minimal Hairline Table */
+/* mimari bilgi gridi — sade ince çizgili tablo */
 .specs-grid {
     background: transparent !important;
     border: none !important;
@@ -492,16 +492,16 @@ body.project-detail-body, body {
 }
 
 /* =========================================================
-   PROJECT VISUALS & EDITORIAL FIGURES SYSTEM
+   PROJE GÖRSELLERİ & EDİTORYAL FİGÜR SİSTEMİ
    "direk görseli sayfaya koy kocaman yazı yazacaksan alta yaz"
-   
-   1. Absolutely ZERO boxed cards, zero borders, zero background boxes,
-      zero shadows around visuals. Pure clean paper canvas.
-   2. Images are large, prominent, unconstrained, sitting directly on the page.
-   3. Captions, titles, and explanations sit cleanly directly underneath.
+
+   1. görsellerin etrafında kesinlikle HİÇ kutulu kart, kenarlık, arka plan
+      kutusu, gölge yok. düz temiz kağıt zemin.
+   2. görseller büyük, belirgin, serbest, direkt sayfanın üstünde.
+   3. açıklamalar, başlıklar ve metinler temizce hemen altında.
    ========================================================= */
 
-/* All Visual Cards & Containers — Completely Unboxed */
+/* bütün görsel kartlar & kutular — tamamen kutusuz */
 .hero-visual-card,
 .drawing-card,
 .board-card,
@@ -575,7 +575,7 @@ body.project-detail-body, body {
     background: transparent !important;
 }
 
-/* Inner Image Wrappers — Zero inner borders, frames, or padding */
+/* içteki görsel sarmalayıcılar — hiç iç kenarlık, çerçeve ya da padding yok */
 .recipe-img-wrap,
 .content-card-img-wrap,
 .drawing-frame,
@@ -598,7 +598,7 @@ body.project-detail-body, body {
     overflow: visible !important;
 }
 
-/* All Architectural Images — Large, Unconstrained, Crisp Direct Rendering */
+/* bütün mimari görseller — büyük, serbest, net direkt çizim */
 .hero-visual-img,
 .drawing-card img,
 .board-card img,
@@ -645,7 +645,7 @@ body.project-detail-body, body {
     transition: opacity 0.2s ease !important;
 }
 
-/* Wide Architectural Drawings, Master Boards & Perspectives — Full Container Span */
+/* geniş mimari çizimler, ana paftalar & perspektifler — kutunun tamamına yayılıyor */
 .hero-visual-card img,
 .hero-visual-img,
 .drawing-item img,
@@ -671,7 +671,7 @@ body.project-detail-body, body {
     transform: none !important;
 }
 
-/* Captions & Explanatory Text — Cleanly Directly Underneath on the Canvas */
+/* açıklamalar & metinler — zeminde direkt altında, temiz */
 .visual-card-footer,
 .drawing-footer,
 .board-footer,
@@ -700,7 +700,7 @@ figcaption,
     max-width: 900px !important;
 }
 
-/* Caption Tags / Sub-labels */
+/* açıklama etiketleri / alt başlıklar */
 .caption-tag,
 .scale-badge,
 .drawing-tag,
@@ -725,7 +725,7 @@ figcaption,
     border-radius: 0 !important;
 }
 
-/* Caption Headings / Titles */
+/* açıklama başlıkları */
 .caption-title,
 .drawing-title,
 .board-title,
@@ -747,7 +747,7 @@ figcaption,
     line-height: 1.3 !important;
 }
 
-/* Caption Descriptions / Text */
+/* açıklama metni */
 .caption-text,
 .drawing-desc,
 .drawing-caption,
@@ -769,7 +769,7 @@ figcaption,
     margin: 0 !important;
 }
 
-/* Hide zoom hints and expand pills cleanly */
+/* zoom ipuçlarını ve büyütme haplarını temizce gizle */
 .zoom-hint,
 .board-expand-btn,
 .zoom-btn,
@@ -777,7 +777,7 @@ figcaption,
     display: none !important;
 }
 
-/* Editorial Flow Grids — Generous, Large, Unconstrained Presentation */
+/* editoryal akış gridleri — bol, büyük, serbest sunum */
 .recipes-showcase-grid,
 .hero-dual-visual-grid,
 .two-col-grid,
@@ -791,7 +791,7 @@ figcaption,
     margin: clamp(36px, 5vw, 64px) 0 !important;
 }
 
-/* Multi-perspective and quad grids (renders, atmosphere, sub-tectonics) */
+/* çok perspektifli ve dörtlü gridler (renderlar, atmosfer, alt tektonik) */
 .renders-gallery-grid,
 .renders-quad-grid,
 .tectonics-grid-sub,
@@ -803,7 +803,7 @@ figcaption,
     margin: clamp(36px, 5vw, 64px) 0 !important;
 }
 
-/* Physical Specimen Degradation Banner — Stack image above, text below */
+/* fiziksel numune bozulma şeridi — görsel üstte, yazı altta */
 .physical-specimen-card {
     display: flex !important;
     flex-direction: column !important;
@@ -812,8 +812,8 @@ figcaption,
 }
 
 /* =========================================================
-   EDITORIAL SECTIONS (01 CONCEPT, 02 PROCESS, 03 OUTCOME)
-   Spacious rhythm, calm typography, restrained dividers.
+   EDİTORYAL BÖLÜMLER (01 KONSEPT, 02 SÜREÇ, 03 SONUÇ)
+   ferah ritim, sakin tipografi, ölçülü ayırıcılar.
    ========================================================= */
 .project-section,
 .manifesto-section {
@@ -868,15 +868,15 @@ figcaption,
 }
 
 /* =========================================================
-   PURE UNBOXED EDITORIAL MONOGRAPH SYSTEM
-   Heading -> Text -> Visual -> Heading -> Visual -> Text
-   - ZERO boxed cards, zero borders, zero background boxes, zero shadows.
-   - Sitting directly on the pure white paper canvas.
-   - Restrained, calm, grounded typography.
-   - Absolute suppression of hover movement ("uçan kaçan durmasın").
+   TAMAMEN KUTUSUZ EDİTORYAL MONOGRAFİ SİSTEMİ
+   başlık -> yazı -> görsel -> başlık -> görsel -> yazı
+   - HİÇ kutulu kart, kenarlık, arka plan kutusu, gölge yok.
+   - direkt düz beyaz kağıt zeminin üstünde.
+   - ölçülü, sakin, ayağı yere basan tipografi.
+   - hover hareketi kesinlikle yok ("uçan kaçan durmasın").
    ========================================================= */
 
-/* Unbox ALL cards, panels, boxes, containers universally */
+/* BÜTÜN kartları, panelleri, kutuları her yerde kutusuz yap */
 .manifesto-card,
 .pillar-card,
 .step-card,
@@ -940,7 +940,7 @@ figcaption,
     color: #334155 !important;
 }
 
-/* Unboxed Content Grids — Natural columns sitting directly on the canvas */
+/* kutusuz içerik gridleri — doğal sütunlar direkt zeminde */
 .manifesto-grid,
 .pillars-grid,
 .step-grid,
@@ -959,7 +959,7 @@ figcaption,
     margin: 28px 0 44px 0 !important;
 }
 
-/* Kicker sub-labels (e.g. // STRAND 01, // STAGE 01, // CASE 01, // SYSTEM A) */
+/* küçük üst etiketler (ör. // STRAND 01, // STAGE 01, // CASE 01, // SYSTEM A) */
 .manifesto-num,
 .pillar-index,
 .step-badge,
@@ -993,7 +993,7 @@ figcaption,
     content: none !important;
 }
 
-/* Titles inside unboxed items */
+/* kutusuz maddelerin içindeki başlıklar */
 .manifesto-card h3,
 .manifesto-card h4,
 .pillar-title,
@@ -1017,7 +1017,7 @@ figcaption,
     line-height: 1.35 !important;
 }
 
-/* Descriptive paragraph text */
+/* açıklayıcı paragraf yazısı */
 .manifesto-card p,
 .manifesto-body,
 .pillar-desc,
@@ -1066,7 +1066,7 @@ figcaption,
     color: #94a3b8 !important;
 }
 
-/* Curatorial Lead Quote */
+/* küratöryel giriş alıntısı */
 .manifesto-lead-quote,
 .manifesto-lead {
     font-family: var(--font-heading) !important;
@@ -1085,7 +1085,7 @@ figcaption,
     font-weight: 500 !important;
 }
 
-/* Curatorial Inquiry Highlight & Quote Highlights */
+/* küratöryel soru vurgusu & alıntı vurguları */
 .manifesto-inquiry-box,
 .quote-highlight,
 .quote-dan-barber {
@@ -1132,13 +1132,13 @@ figcaption,
     font-style: italic !important;
 }
 
-/* Remove decorative quotation marks */
+/* süs tırnak işaretlerini kaldır */
 .quote-mark,
 .manifesto-num {
     display: none !important;
 }
 
-/* Clean status strip (Emek Museum "More from this project soon") */
+/* temiz durum şeridi (emek museum "More from this project soon") */
 .status-soon-strip {
     display: inline-flex !important;
     align-items: center !important;
@@ -1165,8 +1165,8 @@ figcaption,
 }
 
 /* =========================================================
-   BILINGUAL STATEMENTS & TAB CONTROLS
-   Minimal, calm inline tabs with crisp typography.
+   İKİ DİLLİ METİNLER & SEKME KONTROLLERİ
+   sade, sakin satır içi sekmeler, net tipografi.
    ========================================================= */
 .statement-wrapper,
 .bilingual-container,
@@ -1278,7 +1278,7 @@ figcaption,
     display: block !important;
 }
 
-/* Hide legacy language toggles */
+/* eski dil düğmelerini gizle */
 .lang-toggle-bar,
 .lang-switch-row,
 .lang-tab-bar,
@@ -1300,8 +1300,8 @@ figcaption,
 }
 
 /* =========================================================
-   DRAWINGS, PERSPECTIVES & BOARD SHOWCASES
-   Generous full-width flow, pure direct images, clean captions
+   ÇİZİMLER, PERSPEKTİFLER & PAFTA VİTRİNLERİ
+   bol tam genişlik akış, direkt görseller, temiz açıklamalar
    ========================================================= */
 .drawings-grid,
 .perspectives-grid,
@@ -1335,7 +1335,7 @@ figcaption,
     box-shadow: none !important;
 }
 
-/* Board Action Buttons & Download Links */
+/* pafta butonları & indirme linkleri */
 .board-btn,
 .download-pdf-btn,
 .doc-action-btn,
@@ -1390,11 +1390,11 @@ figcaption,
 }
 
 /* =========================================================
-   PROJECT SPECIFIC COMPONENTS (STRAY, BIO-DECAY, THE EARTHEN, ETC.)
-   All unboxed with clean monograph typography
+   PROJEYE ÖZEL BİLEŞENLER (STRAY, BIO-DECAY, THE EARTHEN, VS.)
+   hepsi kutusuz, temiz monografi tipografisiyle
    ========================================================= */
 
-/* STRAY: 4 Moveable Cases & Psychogeography */
+/* STRAY: 4 hareketli kutu & psikocoğrafya */
 .cases-diagram-card,
 .cases-grid {
     display: flex !important;
@@ -1422,7 +1422,7 @@ figcaption,
     padding: 0 !important;
 }
 
-/* BIO-DECAY: Recipe Matrix & Decay Horizon Timeline */
+/* BIO-DECAY: tarif matrisi & çürüme ufku zaman çizelgesi */
 .recipe-matrix-cards {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
@@ -1456,7 +1456,7 @@ figcaption,
     box-shadow: none !important;
 }
 
-/* THE EARTHEN: Soil Metabolism, Conduits & Mud Bathing */
+/* THE EARTHEN: toprak metabolizması, kanallar & çamur banyosu */
 .metabolism-box,
 .tectonic-block {
     background: transparent !important;
@@ -1467,7 +1467,7 @@ figcaption,
     box-shadow: none !important;
 }
 
-/* YOU WERE HERE: Collective Palimpsest Canvas & Controls */
+/* YOU WERE HERE: ortak palimpsest canvas'ı & kontroller */
 .collective-container {
     background: transparent !important;
     border: none !important;
@@ -1499,13 +1499,13 @@ figcaption,
 }
 
 /* =========================================================
-   LIGHTBOX MODAL & HIGH-RESOLUTION FULLSCREEN VIEWER
-   Pure focus, distortion-free, minimal architectural view:
-   - Semi-transparent dark background with low opacity (rgba(0,0,0,0.72))
-   - Maximum screen utilization with aspect ratio preserved
-   - Zero card frames, zero borders, zero background boxes
-   - Zero text, zero captions, zero buttons over the image
-   - Click ANYWHERE on the screen (image or background) to close
+   LIGHTBOX MODAL & YÜKSEK ÇÖZÜNÜRLÜKLÜ TAM EKRAN GÖRÜNTÜLEYİCİ
+   saf odak, bozulmasız, sade mimari görünüm:
+   - düşük opaklıkta yarı saydam koyu arka plan (rgba(0,0,0,0.72))
+   - oran korunarak ekranı maksimum kullanıyor
+   - hiç kart çerçevesi, kenarlık, arka plan kutusu yok
+   - görselin üstünde hiç yazı, açıklama, buton yok
+   - ekranda HERHANGİ bir yere tıkla (görsel ya da arka plan), kapansın
    ========================================================= */
 .image-lightbox,
 .lightbox-overlay,
@@ -1599,7 +1599,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     }
 }
 
-/* Minimalist Architectural Close Button */
+/* sade mimari kapatma butonu */
 .lightbox-close-btn {
     position: fixed !important;
     top: 24px !important;
@@ -1636,7 +1636,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     border-color: rgba(255, 255, 255, 0.45) !important;
 }
 
-/* Minimalist Architectural Caption Pill */
+/* sade mimari açıklama hapı */
 .lightbox-caption,
 .lightbox-caption-text,
 #lightbox-caption {
@@ -1674,7 +1674,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     opacity: 0 !important;
 }
 
-/* Suppress redundant toolbar controls */
+/* gereksiz araç çubuğu kontrollerini gizle */
 .lightbox-top-bar,
 .lightbox-top-info,
 .lightbox-controls,
@@ -1705,9 +1705,9 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   BOTTOM EDITORIAL NAVIGATION & FOOTER
-   Clean hairline divider, Previous / Next project links,
-   and Return to Constellation button.
+   ALT EDİTORYAL MENÜ & FOOTER
+   temiz ince ayırıcı, önceki / sonraki proje linkleri
+   ve takımyıldıza dön butonu.
    ========================================================= */
 .project-footer-nav,
 .project-detail-footer,
@@ -1829,8 +1829,8 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   YOU WERE HERE FLOATING CONTROLS
-   Ensure telemetry and consent controls stay operational above all layers
+   YOU WERE HERE YÜZEN KONTROLLERİ
+   kayıt ve izin kontrolleri bütün katmanların üstünde çalışır kalsın
    ========================================================= */
 .wwh-reopen-circle,
 #wwh-reopen-circle {
@@ -1887,7 +1887,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   RESPONSIVE REFINEMENTS
+   EKRANA GÖRE İNCE AYARLAR
    ========================================================= */
 @media (max-width: 1120px) {
     .project-crumb .crumb-tag {
@@ -1909,7 +1909,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     }
     
     .section-quicklinks {
-        display: none !important; /* Keep mobile nav clean and uncluttered */
+        display: none !important; /* mobil menü temiz ve sade kalsın */
     }
     
     .hero-dual-visual-grid,
@@ -1936,13 +1936,13 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   ARCHITECTURAL MONOGRAPH HEADER (BESPOKE EDITORIAL SYSTEM)
-   Custom-designed architectural monograph presentation:
-   - Confident typographic title with spatial presence
-   - Unboxed, generous editorial narrative with distinct typography
-   - Full-width horizontal Architectural Specification Ribbon
-     bounded by crisp hairlines (replaces rigid 3x3 box & vertical divider)
-   - Timeless, calm, and unmistakably architectural
+   MİMARİ MONOGRAFİ BAŞLIĞI (ÖZEL EDİTORYAL SİSTEM)
+   özel tasarlanmış mimari monografi sunumu:
+   - mekansal varlığı olan kendinden emin tipografik başlık
+   - kutusuz, bol, kendine has tipografili editoryal anlatı
+   - net ince çizgilerle sınırlanmış tam genişlik yatay mimari bilgi
+     şeridi (katı 3x3 kutu & dikey ayırıcının yerine)
+   - zamansız, sakin ve belli ki mimari
    ========================================================= */
 .project-editorial-header {
     width: 100% !important;
@@ -1958,7 +1958,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     width: 100% !important;
 }
 
-/* Narrative Block */
+/* anlatı bloğu */
 .editorial-main-col {
     width: 100% !important;
     max-width: 100% !important;
@@ -2048,9 +2048,9 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   EDITORIAL VOCABULARY & IPA TOOLTIP (MINIMALIST MONOGRAPH)
-   Raw, unstyled, completely flat box for complex terminology.
-   Zero drop-shadow, sharp 90-degree corners, pure hairlines.
+   EDİTORYAL SÖZLÜK & IPA İPUCU KUTUSU (SADE MONOGRAFİ)
+   karmaşık terimler için ham, stilsiz, tamamen düz kutu.
+   hiç gölge yok, keskin 90 derece köşeler, sadece ince çizgiler.
    ========================================================= */
 .vocab-term {
     position: relative !important;
@@ -2134,7 +2134,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     }
 }
 
-/* Individual Role & Contributions Block (Group Projects) */
+/* bireysel rol & katkılar bloğu (grup projeleri) */
 .editorial-contribution-box {
     margin-top: 18px !important;
     padding-top: 14px !important;
@@ -2159,7 +2159,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     font-weight: 600 !important;
 }
 
-/* Stacked Author List & Bold Styling */
+/* alt alta yazar listesi & kalın stil */
 .meta-value.author-list {
     line-height: 1.45 !important;
     display: block !important;
@@ -2170,12 +2170,12 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     color: #0f172a !important;
 }
 
-/* Vertical Hairline Divider — hidden because column has border-left */
+/* dikey ince ayırıcı — sütunun border-left'i olduğu için gizli */
 .editorial-divider {
     display: none !important;
 }
 
-/* Horizontal Architectural Specification Ribbon (Balanced 4x2 Data Matrix) */
+/* yatay mimari bilgi şeridi (dengeli 4x2 veri matrisi) */
 .editorial-meta-col {
     width: 100% !important;
     flex: none !important;
@@ -2217,7 +2217,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     font-weight: 500 !important;
 }
 
-/* Responsive Refinements */
+/* ekrana göre ince ayarlar */
 @media (max-width: 720px) {
     .editorial-narrative-grid {
         grid-template-columns: 1fr !important;
@@ -2246,9 +2246,9 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   UNIVERSAL SUPPRESSION OF HOVER ELEVATION & FLOATING ("UÇAN KAÇAN DURMASIN")
-   Completely calm, quiet, grounded editorial presentation across all projects.
-   Zero lifting, zero jumping, zero floating cards, zero shadow popping.
+   HOVER'DA KALKMA & YÜZMEYİ HER YERDE KAPAT ("UÇAN KAÇAN DURMASIN")
+   bütün projelerde tamamen sakin, sessiz, ayağı yere basan sunum.
+   hiç kalkma, zıplama, yüzen kart, fırlayan gölge yok.
    ========================================================= */
 .hero-visual-card,
 .hero-visual-card:hover,
@@ -2340,8 +2340,8 @@ img:hover {
 }
 
 /* =========================================================
-   ABSOLUTE NATIVE OS MOUSE POINTER SUPPRESSION
-   Guarantees that no OS pointer / hand / arrow leaks anywhere
+   İŞLETİM SİSTEMİNİN FARE İMLECİNİ TAMAMEN GİZLE
+   hiçbir yerde sistem imleci / el / ok sızmasın
    ========================================================= */
 html, body, *, *::before, *::after,
 a, button, input, select, textarea, [role="button"],
@@ -2359,7 +2359,7 @@ img, picture, figure, canvas, svg,
 }
 
 /* =========================================================
-   PROTECT ARCHITECTURAL ASSETS (VIEW ONLY — NO DIRECT DOWNLOAD)
+   MİMARİ GÖRSELLERİ KORU (SADECE GÖRÜNTÜLEME — DİREKT İNDİRME YOK)
    ========================================================= */
 img,
 .board-compact-img,
@@ -2378,17 +2378,17 @@ img,
 
 
 /* =========================================================
-   RELATED PROJECTS SECTION & SCROLL-TO-ALL TRANSITION
-   Matching All Projects Spatial Grid Aesthetics
+   İLGİLİ PROJELER BÖLÜMÜ & HEPSİNE KAYDIRMA GEÇİŞİ
+   all projects mekansal grid estetiğiyle aynı
    ========================================================= */
 /* =========================================================
-   RELATED & MORE PROJECTS SPATIAL GRIDS
-   Curated 3 related projects with relation phrases on top,
-   separate MORE PROJECTS section populated progressively on deliberate scroll.
+   İLGİLİ & DAHA FAZLA PROJE MEKANSAL GRİDLERİ
+   üstte bağ cümleleriyle seçilmiş 3 ilgili proje,
+   ayrı MORE PROJECTS bölümü bilerek scroll edilince yavaş yavaş doluyor.
    ========================================================= */
 /* =========================================================
-   PROJECT BOTTOM NAVIGATION AREA
-   Distinct Related Projects Block + Architectural Separator + More Projects Grid
+   PROJE ALT MENÜ ALANI
+   ayrı ilgili projeler bloğu + mimari ayırıcı + daha fazla proje gridi
    ========================================================= */
 .project-bottom-navigation-area {
     margin-top: 72px !important;
@@ -2411,7 +2411,7 @@ img,
     line-height: 1.4 !important;
 }
 
-/* Grids: Matching All Projects spatial-square-grid */
+/* gridler: all projects spatial-square-grid ile aynı */
 .related-projects-square-grid,
 .more-projects-square-grid {
     display: grid !important;
@@ -2437,7 +2437,7 @@ img,
     }
 }
 
-/* Separator between Related and More Projects */
+/* ilgili ve daha fazla proje arasındaki ayırıcı */
 .bottom-nav-separator {
     display: flex !important;
     align-items: center !important;
@@ -2465,7 +2465,7 @@ img,
     white-space: nowrap !important;
 }
 
-/* Phrase Badge above Related Project Card */
+/* ilgili proje kartının üstündeki bağ cümlesi rozeti */
 .sq-relation-phrase-wrap {
     display: flex !important;
     align-items: center !important;
@@ -2498,7 +2498,7 @@ img,
     transform: none !important;
 }
 
-/* Individual Tile Styling matching All Projects */
+/* all projects'teki gibi tek kutu stili */
 .sq-project-tile {
     position: relative !important;
     background: transparent !important;
@@ -2594,7 +2594,7 @@ img,
     color: #1a365d !important;
 }
 
-/* Scroll-to-All-Projects Trigger Zone */
+/* tüm projelere kaydırma tetik alanı */
 .scroll-to-all-zone {
     display: flex !important;
     flex-direction: column !important;
@@ -2697,9 +2697,9 @@ img,
 
 
 /* =========================================================
-   TEXT-FIRST EDITORIAL PAIRING
-   Whenever text and visuals work together in cards / plates:
-   Text (title, tag, description) precedes the visual.
+   ÖNCE YAZI, SONRA GÖRSEL
+   kartlarda / plakalarda yazı ve görsel birlikteyse:
+   yazı (başlık, etiket, açıklama) görselden önce geliyor.
    ========================================================= */
 .content-card-body,
 .visual-plate-caption,
@@ -2748,7 +2748,7 @@ img,
     border-top: 1px solid var(--border-light, #e2e8f0) !important;
 }
 
-/* Image click zoom & lightbox: completely removed everywhere per user preference */
+/* görsele tıklayıp zoom & lightbox: istediğim gibi her yerden tamamen kaldırıldı */
 .image-lightbox,
 .lightbox-overlay,
 .lightbox-modal,
@@ -2780,10 +2780,10 @@ img,
 }
 
 /* ==========================================================================
-   ARCHITECTURAL FOLIO MONOGRAPH THEME — PROJECT DETAIL PAGES
-   Matches homepage crisp white gallery canvas (#ffffff), Newsreader serif,
-   DM Sans body, IBM Plex Mono metadata, Prussian indigo (#1e3a5f),
-   and muted Merope copper (#b4654a).
+   MİMARİ FOLYO MONOGRAFİ TEMASI — PROJE DETAY SAYFALARI
+   ana sayfadaki temiz beyaz galeri zeminiyle (#ffffff) aynı: newsreader serif,
+   dm sans gövde, ibm plex mono bilgiler, prusya çivit mavisi (#1e3a5f)
+   ve soluk merope bakırı (#b4654a).
    ========================================================================== */
 :root {
     --folio-paper: #ffffff;
@@ -2819,13 +2819,13 @@ body.project-detail-body {
     font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Preserve original cursor font */
+/* orijinal imleç fontunu koru */
 #custom-cursor,
 #custom-cursor::after {
     font-family: 'Space Grotesk', -apple-system, sans-serif !important;
 }
 
-/* 1. Sticky Architectural Top Navigation */
+/* 1. üstte yapışık mimari menü */
 .project-nav {
     background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(8px) !important;
@@ -2905,7 +2905,7 @@ body.project-detail-body {
     border-bottom: 1.5px solid var(--folio-indigo) !important;
 }
 
-/* 2. Editorial Monograph Hero & Metadata */
+/* 2. editoryal monografi girişi & bilgiler */
 .project-editorial-header {
     border-bottom: 1px solid var(--folio-rule) !important;
 }
@@ -2996,7 +2996,7 @@ body.project-detail-body {
     font-family: var(--font-mono) !important;
 }
 
-/* 3. Section Headers & Typographic Hierarchy */
+/* 3. bölüm başlıkları & tipografik hiyerarşi */
 .section-badge-header {
     border-bottom: 1px solid var(--folio-rule) !important;
 }
@@ -3019,7 +3019,7 @@ body.project-detail-body {
     color: var(--folio-indigo) !important;
 }
 
-/* 4. Visual Plates, Captions & Architectural Cards */
+/* 4. görsel plakalar, açıklamalar & mimari kartlar */
 .visual-feature-plate,
 .visual-plate,
 .content-card,
@@ -3076,7 +3076,7 @@ body.project-detail-body {
     line-height: 1.32 !important;
 }
 
-/* Buttons & Action Links */
+/* butonlar & linkler */
 .doc-action-btn,
 .board-btn,
 .board-btn-primary,
@@ -3104,7 +3104,7 @@ body.project-detail-body {
     box-shadow: none !important;
 }
 
-/* 5. Bottom Related Projects & More Projects Grids (Exact Match with Homepage) */
+/* 5. alttaki ilgili projeler & daha fazla proje gridleri (ana sayfayla birebir) */
 .bottom-nav-separator .sep-line {
     background: var(--folio-rule) !important;
 }
@@ -3212,13 +3212,13 @@ body.project-detail-body {
     background: var(--folio-indigo) !important;
 }
 
-/* Hide leftover zoom hint captions since image click zoom is disabled */
+/* görsele tıklayıp zoom kapalı olduğu için kalan zoom ipucu yazılarını gizle */
 .caption-hint {
     display: none !important;
 }
 
 /* ==========================================================================
-   PROJECT AUTHORSHIP / NO-AI DISCLOSURE NOTICE (TOP OF EVERY PROJECT PAGE)
+   PROJE YAZARLIĞI / YAPAY ZEKA KULLANIM NOTU (HER PROJE SAYFASININ TEPESİNDE)
    ========================================================================== */
 .project-authorship-notice {
     display: flex !important;
@@ -3249,7 +3249,7 @@ body.project-detail-body {
 }
 
 /* ==========================================================================
-   "YOU WERE HERE." LIVE RESEARCH PROMPT — IDENTICAL TO HOMEPAGE FOLIO POPUP
+   "YOU WERE HERE." CANLI ARAŞTIRMA SORUSU — ANA SAYFADAKİ FOLYO POPUP'IYLA AYNI
    ========================================================================== */
 #wwh-consent-popup,
 .wwh-consent-popup {
@@ -3360,14 +3360,14 @@ body.project-detail-body {
     color: var(--folio-indigo) !important;
 }
 
-/* No divider lines between chapters: space alone separates them */
+/* bölümler arasında çizgi yok: sadece boşluk ayırıyor */
 html body .project-page-container .project-section {
     border-top: none !important;
 }
 
 /* =========================================================
-   Project pages render at 90% scale (header and content;
-   fixed overlays and the cursor stay at full size).
+   proje sayfaları %90 ölçekte (başlık ve içerik;
+   fixed katmanlar ve imleç tam boyda kalıyor).
    ========================================================= */
 body.project-detail-body > .project-nav,
 body.project-detail-body > .project-page-container {
@@ -3375,7 +3375,7 @@ body.project-detail-body > .project-page-container {
     zoom: var(--page-zoom);
 }
 
-/* Section headers read as real headings: number + large title */
+/* bölüm başlıkları gerçek başlık gibi okunsun: numara + büyük başlık */
 .section-badge-header {
     align-items: baseline !important;
     gap: 16px !important;

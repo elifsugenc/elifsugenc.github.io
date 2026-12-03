@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./style.css?v=20261201-recipes">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
     <link rel="stylesheet" href="../project-narrative.css?v=20261129-stray">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -36,13 +36,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #84cc16; --proj-rgb: 132, 204, 22; --proj-accent2: #eab308; --proj-accent2-rgb: 234, 179, 8; --nr-accent: #2356a4;">
-    <!-- Architectural Grid Background -->
+    <!-- mimari grid arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -72,12 +72,12 @@
         </div>
 
         
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">BIO-DECAY</h1>
                         <div class="editorial-narrative-grid">
@@ -99,10 +99,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -142,7 +142,7 @@
 
         </section>
 
-        <!-- 01 · MAPPING -->
+        <!-- 01 · HARİTALAMA -->
         <section id="mapping" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
@@ -208,7 +208,7 @@
             </div>
         </section>
 
-        <!-- 02 · RECIPES -->
+        <!-- 02 · TARİFLER -->
         <section id="chemistry" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -221,7 +221,7 @@
             </figure>
         </section>
 
-        <!-- 03 · TIME -->
+        <!-- 03 · ZAMAN -->
         <section id="decay-cycle" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -282,7 +282,7 @@
             </figure>
         </section>
 
-        <!-- 04 · STRUCTURE -->
+        <!-- 04 · STRÜKTÜR -->
         <section id="tectonics" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
@@ -329,7 +329,7 @@
             </div>
         </section>
 
-        <!-- 05 · PUBLIC LIFE -->
+        <!-- 05 · KAMUSAL HAYAT -->
         <section id="experience" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
@@ -371,7 +371,7 @@
             </blockquote>
         </section>
 
-        <!-- 06 · DRAWINGS -->
+        <!-- 06 · ÇİZİMLER -->
         <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
@@ -389,7 +389,7 @@
             </div>
         </section>
 
-        <!-- 07 · BOARDS -->
+        <!-- 07 · PAFTALAR -->
         <section id="boards" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">07</span>
@@ -420,7 +420,7 @@
         </section>
     </main>
 
-    <!-- Interactive Script -->
+    <!-- etkileşim scripti -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script>
         window.PROJECT_BOARDS = [

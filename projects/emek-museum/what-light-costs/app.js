@@ -1,16 +1,16 @@
-// What Light Costs — The Skylight.
-// Daylight falls through a glass skylight onto the floor. Time runs from 1983
-// to today; for every life lost in Türkiye's major mine disasters a hardhat
-// hangs under the skylight and closes one pane, so the room darkens as the
-// losses grow. Named people come from the Emek Museum archive (records.js);
-// for disasters whose names are not yet in the archive, the catalogue's count
-// is used and the hardhat stays unnamed.
+// What Light Costs — çatı camı.
+// gün ışığı cam bir çatı penceresinden zemine düşüyor. zaman 1983'ten bugüne
+// akıyor; türkiye'nin büyük maden facialarında kaybedilen her hayat için çatı
+// camının altına bir baret asılıyor ve bir camı kapatıyor, kayıplar arttıkça oda
+// kararıyor. isimli kişiler emek museum arşivinden geliyor (records.js);
+// isimleri henüz arşivde olmayan facialarda katalogdaki sayı kullanılıyor ve
+// baret isimsiz kalıyor.
 (function () {
     'use strict';
     var named = window.EMEK_RECORDS || [];
     var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var CATALOGUE = 'What Light Costs catalogue, p. 22';
-    // Disasters with counts only (What Light Costs, p. 22): years, no names.
+    // sadece sayısı olan facialar (What Light Costs, s. 22): yıllar var, isim yok.
     var UNNAMED = [
         ['Armutçuk mine disaster', 1983, 103],
         ['Yeni Çeltek mine disaster', 1990, 68],
@@ -23,7 +23,7 @@
         ['Şırvan mine disaster', 2016, 16]
     ];
 
-    // ---------- One list of losses, oldest first ----------
+    // ---------- tek kayıp listesi, eskiden yeniye ----------
     var losses = named.map(function (r) {
         var p = r.d.split('-');
         return { name: r.n, event: r.e, when: +p[0] + (+p[1] - 1) / 12 + (+p[2] - 1) / 365, date: r.d, time: r.t, age: r.a, home: r.h, src: r.src };
@@ -34,7 +34,7 @@
     losses.sort(function (a, b) { return a.when - b.when; });
     var total = losses.length;
 
-    // Disasters on the timeline
+    // zaman çizelgesindeki facialar
     var events = [];
     losses.forEach(function (l, i) {
         var e = events[events.length - 1];
@@ -54,20 +54,20 @@
     var person = $('.lr-person');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // ---------- Skylight panes: each loss closes one, scattered ----------
+    // ---------- çatı camları: her kayıp birini kapatıyor, dağınık ----------
     var COLS = 0, ROWS = 0, cellOf = [], lossAt = {};
     function shuffled(n) {
-        var a = [], s = 1864; // the year the Kuzguncuk gasworks first lit Beylerbeyi
+        var a = [], s = 1864; // kuzguncuk gazhanesinin beylerbeyi'ni ilk aydınlattığı yıl
         for (var i = 0; i < n; i++) a.push(i);
         for (var j = n - 1; j > 0; j--) { s = (s * 9301 + 49297) % 233280; var k = Math.floor(s / 233280 * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; }
         return a;
     }
 
-    // ---------- State ----------
+    // ---------- durum ----------
     var t = T0, shown = 0, playing = false, last = 0, raf = 0, timer = 0, hover = -1, geo = null;
     function lightLeft() { return 1 - 0.94 * (shown / total); }
 
-    // ---------- Geometry ----------
+    // ---------- geometri ----------
     function layout() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var W = window.innerWidth, H = window.innerHeight;
@@ -90,7 +90,7 @@
         draw();
     }
 
-    // ---------- Drawing ----------
+    // ---------- çizim ----------
     function hardhat(x, y, s, hot) {
         var r = s * 0.34;
         ctx.beginPath();
@@ -119,7 +119,7 @@
         var closed = new Uint8Array(COLS * ROWS);
         for (var i = 0; i < shown; i++) closed[cellOf[i]] = 1;
 
-        // Light: a faint shaft per open pane and its patch on the floor
+        // ışık: her açık cam için hafif bir hüzme ve yerdeki lekesi
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         var fw = g.fw / COLS, fh = g.fh / ROWS;
@@ -139,7 +139,7 @@
         }
         ctx.restore();
 
-        // Skylight glass and frame
+        // çatı camı ve çerçevesi
         for (k = 0; k < COLS * ROWS; k++) {
             col = k % COLS; row = Math.floor(k / COLS);
             x = g.sx + col * c; y = g.sy + row * c;
@@ -153,14 +153,14 @@
         for (row = 0; row <= ROWS; row++) { ctx.moveTo(g.sx, g.sy + row * c); ctx.lineTo(g.sx + g.skyW, g.sy + row * c); }
         ctx.stroke();
 
-        // Hardhats hanging in the closed panes
+        // kapanan camlarda asılı baretler
         for (i = 0; i < shown; i++) {
             k = cellOf[i]; col = k % COLS; row = Math.floor(k / COLS);
             hardhat(g.sx + col * c + c / 2, g.sy + row * c + c * 0.62, c, i === hover);
         }
     }
 
-    // ---------- Time ----------
+    // ---------- zaman ----------
     function countAt(time) {
         var n = 0;
         while (n < total && losses[n].when <= time) n++;
@@ -195,7 +195,7 @@
         updateChrome();
         draw();
     }
-    // Years pass quickly; at a disaster, time waits while its hardhats are hung
+    // yıllar hızlı geçiyor; bir faciada baretleri asılırken zaman bekliyor
     function step(now) {
         raf = 0;
         if (!playing) return;
@@ -213,7 +213,7 @@
         draw();
         schedule();
     }
-    // Frames where available; a timer keeps it going where frames are throttled
+    // mümkünse frame'lerle; frame'ler kısılırsa bir zamanlayıcı devam ettiriyor
     function schedule() {
         if (!playing) return;
         raf = requestAnimationFrame(step);
@@ -238,7 +238,7 @@
         setTime(T0 + (+slider.value / 1000) * (T1 - T0));
     });
 
-    // Year marks under the slider, one per disaster year
+    // slider'ın altında her facia yılı için bir işaret
     (function () {
         var box = $('.sk-ticks'), seen = {};
         events.forEach(function (e) {
@@ -251,7 +251,7 @@
         });
     })();
 
-    // ---------- Reading a hardhat ----------
+    // ---------- bareti okumak ----------
     function pick(e) {
         if (!geo) return -1;
         var g = geo, x = e.clientX - g.sx, y = e.clientY - g.sy;
@@ -287,7 +287,7 @@
         else { src.removeAttribute('href'); src.textContent = 'count: ' + CATALOGUE; }
     });
 
-    // ---------- Opening and ending ----------
+    // ---------- açılış ve kapanış ----------
     function begin() {
         body.classList.remove('is-intro', 'is-end');
         body.classList.add('is-room');
@@ -309,7 +309,7 @@
     $('.lr-again').addEventListener('click', begin);
     window.addEventListener('resize', function () { if (!body.classList.contains('is-intro')) layout(); });
 
-    // ---------- Sound (off until asked for) ----------
+    // ---------- ses (istenene kadar kapalı) ----------
     var sound = (function () {
         var ac = null, hiss = null, on = false;
         function start() {

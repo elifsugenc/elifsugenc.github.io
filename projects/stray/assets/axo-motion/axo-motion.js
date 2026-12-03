@@ -1,9 +1,9 @@
-// Scroll-driven exploded axonometric for STRAY.
-// The +3.00 and +6.00 floors start stacked on the ground floor and lift
-// into the exploded position as the reader scrolls; the dashed guide lines
-// grow with them and the matching component on the left panel lights up.
-// Hovering (or tapping) a component on the left panel keeps that system in
-// colour on the main drawing and greys out the rest.
+// STRAY için scroll'la çalışan patlatılmış aksonometri.
+// +3.00 ve +6.00 katlar zemin katın üstüne yığılı başlıyor, okuyucu
+// scroll ettikçe patlatılmış konuma kalkıyor; kesikli kılavuz çizgiler de
+// onlarla uzuyor ve soldaki paneldeki ilgili parça yanıyor.
+// soldaki panelde bir parçanın üstüne gelince (ya da dokununca) ana çizimde
+// o sistem renkli kalıyor, geri kalanı griye dönüyor.
 (function () {
     var root = document.querySelector('[data-axo-motion]');
     if (!root) return;
@@ -21,11 +21,11 @@
     var lastT = 0;
     var lastPointer = 'mouse';
 
-    // Offsets (image px) that put each floor just above the one below it.
+    // her katı alttakinin hemen üstüne koyan kaydırmalar (görsel pikseli).
     var TOP_OFFSET = 1492;
     var MID_OFFSET = 796;
-    // Panel components in order of appearance: present structure, other
-    // elements, metal parts, ramp system.
+    // paneldeki parçalar göründükleri sırayla: mevcut strüktür, diğer
+    // elemanlar, metal parçalar, rampa sistemi.
     var PANEL_STEPS = [0, 0.3, 0.6, 0.85];
 
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,7 +76,7 @@
         btn.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') setFocus(null); });
         btn.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
         btn.addEventListener('keydown', function () { lastPointer = 'keyboard'; });
-        // keyboard focus highlights; a tap toggles
+        // klavye odağı vurguluyor; dokunma aç/kapa yapıyor
         btn.addEventListener('focus', function () { if (lastPointer === 'keyboard') setFocus(sys); });
         btn.addEventListener('blur', function () { setFocus(null); });
         btn.addEventListener('click', function () {
@@ -89,13 +89,13 @@
     function update() {
         ticking = false;
         if (reduce.matches) { render(1); return; }
-        // Both rects are in on-screen pixels, so this holds when the page is zoomed.
+        // iki dikdörtgen de ekran pikseli, sayfa zoom'luyken de doğru kalıyor.
         var rect = track.getBoundingClientRect();
         var zoom = track.offsetHeight ? rect.height / track.offsetHeight : 1;
         var stickTop = (parseFloat(getComputedStyle(sticky).top) || 0) * zoom;
         var span = rect.height - sticky.getBoundingClientRect().height - stickTop;
         var p = span > 0 ? clamp(-rect.top / span) : 1;
-        // Hold the stacked state briefly, then explode.
+        // yığılı halde biraz bekle, sonra patlat.
         render(ease(clamp((p - 0.1) / 0.75)));
     }
     function request() {

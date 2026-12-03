@@ -1,8 +1,8 @@
 /* =========================================================
-   PROJECT NARRATIVE LAYOUT
-   Shared by project pages told as one argument: image size follows
-   importance, hairlines instead of boxes, drawings kept compact.
-   Accent colour: a page's --nr-accent, otherwise its --proj-color.
+   PROJE ANLATI DÜZENİ
+   tek bir argüman gibi anlatılan proje sayfalarında ortak: görsel boyu
+   önemine göre, kutu yerine ince çizgiler, çizimler derli toplu.
+   vurgu rengi: sayfanın --nr-accent'i, yoksa --proj-color'ı.
    ========================================================= */
 html body .project-page-container {
     --nr-ink: #191d23;
@@ -18,12 +18,12 @@ html body .project-page-container {
     scroll-margin-top: 72px;
 }
 
-/* A page that opens straight into its first chapter, without a hero image */
+/* giriş görseli olmadan direkt ilk bölümle açılan sayfa */
 html body .project-page-container #mapping {
     margin-top: 0 !important;
 }
 
-/* ---------- Figures ---------- */
+/* ---------- görseller ---------- */
 html body .nr-figure {
     margin: 0;
 }
@@ -64,7 +64,7 @@ html body .nr-space {
     margin-right: auto !important;
 }
 
-/* ---------- Text ---------- */
+/* ---------- yazı ---------- */
 html body .nr-lead {
     max-width: 62ch;
     margin: 0 0 36px;
@@ -111,7 +111,7 @@ html body .nr-pull p {
     color: var(--nr-ink);
 }
 
-/* ---------- Layouts ---------- */
+/* ---------- düzenler ---------- */
 .nr-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -127,7 +127,7 @@ html body .nr-pull p {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
 }
 
-/* Two views stacked beside one tall diagram */
+/* uzun bir diyagramın yanında üst üste iki görünüş */
 .nr-split-views {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: 20px;
@@ -164,7 +164,7 @@ html body .nr-columns p {
     color: var(--nr-soft);
 }
 
-/* ---------- A large map read beside its argument ---------- */
+/* ---------- argümanın yanında okunan büyük harita ---------- */
 .nr-split-map {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 }
@@ -202,7 +202,7 @@ html body .nr-conclusion {
     color: var(--nr-ink);
 }
 
-/* ---------- Tables ---------- */
+/* ---------- tablolar ---------- */
 html body .nr-table {
     width: 100%;
     border-collapse: collapse;
@@ -258,7 +258,7 @@ html body .nr-table .nr-no {
     white-space: nowrap;
 }
 
-/* ---------- Ageing timeline ---------- */
+/* ---------- yaşlanma zaman çizelgesi ---------- */
 html body .nr-ages {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -313,7 +313,7 @@ html body .nr-ages p {
     color: var(--nr-muted);
 }
 
-/* ---------- Small screens ---------- */
+/* ---------- küçük ekranlar ---------- */
 @media (max-width: 760px) {
     .nr-split,
     .nr-pair,
@@ -325,7 +325,7 @@ html body .nr-ages p {
         position: static;
     }
 
-    /* Definitions open from the paragraph's left edge so they stay on screen */
+    /* tanımlar paragrafın sol kenarından açılıyor, ekranda kalsınlar */
     html body .nr-lead,
     html body .nr-figure figcaption,
     html body .nr-conditions p,

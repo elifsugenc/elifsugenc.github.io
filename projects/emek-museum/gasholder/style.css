@@ -1,4 +1,4 @@
-/* What Light Costs — The Gasholder */
+/* What Light Costs — gazometre */
 :root {
     --ink: #ece4d6;
     --soft: #a99d8c;
@@ -25,7 +25,7 @@ button { font: inherit; color: inherit; }
 .gh-stage canvas:active { cursor: grabbing; }
 .gh-stage.is-pointing canvas { cursor: pointer; }
 
-/* ---------- Chrome ---------- */
+/* ---------- arayüz ---------- */
 .gh-back {
     position: fixed;
     top: 18px;
@@ -53,7 +53,7 @@ button { font: inherit; color: inherit; }
     pointer-events: none;
 }
 
-/* ---------- Intro / narrow ---------- */
+/* ---------- giriş / dar ekran ---------- */
 .gh-intro, .gh-narrow {
     position: fixed;
     inset: 0;
@@ -89,7 +89,7 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
 }
 .gh-how { margin: 14px 0 34px; font-style: italic; color: var(--soft); }
 .gh-narrow .gh-lede { margin-bottom: 34px; }
-/* AI use, stated before entering */
+/* yapay zeka kullanımı, girmeden önce yazıyor */
 .gh-ai {
     max-width: 38rem;
     margin: 0 0 30px;
@@ -134,7 +134,7 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
     outline: none;
 }
 
-/* ---------- Readout ---------- */
+/* ---------- gösterge ---------- */
 .gh-readout {
     position: fixed;
     top: 22px;
@@ -152,7 +152,7 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
 .gh-readout .gh-r-hint { display: none; }
 body.is-inside .gh-readout .gh-r-hint { display: inline; color: var(--soft); }
 
-/* ---------- Step inside ---------- */
+/* ---------- içeri gir ---------- */
 .gh-view {
     position: fixed;
     top: 18px;
@@ -171,7 +171,7 @@ body.is-inside .gh-readout .gh-r-hint { display: inline; color: var(--soft); }
 .gh-view:hover, .gh-view:focus-visible { color: #fff; border-color: var(--day); background: rgba(194, 80, 47, 0.25); outline: none; }
 body.is-intro .gh-view { opacity: 0; pointer-events: none; }
 
-/* ---------- Legend ---------- */
+/* ---------- lejant ---------- */
 .gh-legend {
     position: fixed;
     left: 20px;
@@ -221,7 +221,7 @@ body.is-intro .gh-view { opacity: 0; pointer-events: none; }
 .gh-dot-on { background: var(--day); border-color: var(--day); }
 .gh-legend-list .gh-dot { border: 0; }
 
-/* ---------- Tooltip ---------- */
+/* ---------- ipucu kutusu ---------- */
 .gh-tip {
     position: fixed;
     z-index: 4;
@@ -237,7 +237,7 @@ body.is-intro .gh-view { opacity: 0; pointer-events: none; }
 }
 .gh-tip.is-on { opacity: 1; }
 
-/* ---------- Record ---------- */
+/* ---------- kayıt ---------- */
 .gh-record {
     position: fixed;
     right: 20px;
@@ -295,7 +295,7 @@ body.is-intro .gh-view { opacity: 0; pointer-events: none; }
 
 body.is-intro .gh-legend, body.is-intro .gh-readout, body.is-intro .gh-record { opacity: 0; pointer-events: none; }
 
-/* ---------- Narrow screens: 2D fallback ---------- */
+/* ---------- dar ekranlar: 2d yedek ---------- */
 @media (max-width: 759px) {
     .gh-narrow { display: flex; }
     .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip, .gh-view { display: none !important; }

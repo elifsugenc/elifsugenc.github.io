@@ -1,12 +1,12 @@
-// The Gasholder as a Rhino model (.3dm), every object a solid with thickness.
-// Same data, rows, columns and Morse perforations as the web page (../app.js),
-// scaled so the longest plate is 1.2 m. Plates: 15 cm wide, 2 cm steel.
-// Run: npm install rhino3dm@8.4.0, then: node build-3dm.js [out.3dm]
+// gazometrenin rhino modeli (.3dm), her obje kalınlığı olan bir katı.
+// web sayfasıyla aynı veri, sıra, sütun ve mors delikleri (../app.js),
+// en uzun plaka 1.2 m olacak şekilde ölçeklendi. plakalar: 15 cm genişlik, 2 cm çelik.
+// çalıştırmak için: npm install rhino3dm@8.4.0, sonra: node build-3dm.js [out.3dm]
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-// ---------- Data, exactly as on the web page ----------
+// ---------- veri, web sayfasındakiyle birebir ----------
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../what-light-costs/records.js'), 'utf8'), ctx);
 const UNNAMED = [
@@ -44,12 +44,12 @@ const morseWords = (name) => name.toLocaleUpperCase('tr').split(/\s+/).map((w) =
     Array.from(w).map((ch) => MORSE[TR[ch] || ch]).filter(Boolean)).filter((w) => w.length);
 losses.forEach((l) => { if (l.name) l.morse = morseWords(l.name); });
 
-// ---------- Geometry of time (web units) ----------
+// ---------- zamanın geometrisi (web birimleri) ----------
 const R = 5, H = 14, T0 = 1983, T1 = 2027;
 const ROWS = 12, ROW_H = H / ROWS, COLS = 150, PLATE_MAX = ROW_H - 0.12;
 const railY = (k) => -H / 2 + (k + 1) * ROW_H;
 
-// Placement, as on the web page
+// yerleşim, web sayfasındaki gibi
 const used = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
 const plates = new Array(total);
 const groups = [];
@@ -79,7 +79,7 @@ groups.forEach((g, gi) => {
     });
 });
 
-// Morse layout, as on the web page (plate units)
+// mors düzeni, web sayfasındaki gibi (plaka birimleri)
 const DOT = 0.03, DASH = 0.08, GAP = 0.016, LETTER = 0.045, WORD = 0.1, MARGIN = 0.07, MAX_COL = PLATE_MAX - 2 * MARGIN;
 const symLen = (s) => (s === '.' ? DOT : DASH);
 const letterLen = (code) => Array.from(code).reduce((t, s) => t + symLen(s), 0) + (code.length - 1) * GAP;
@@ -101,7 +101,7 @@ function layoutMorse(words) {
     const s = Math.min(1, MAX_COL / longest);
     return { columns, s, h: Math.max(0.42, longest * s + 2 * MARGIN) };
 }
-// every hole as {x: across the plate (fraction), y: from the top, len, r} in plate units
+// her delik {x: plaka boyunca (oran), y: üstten, len, r} plaka birimiyle
 function holesOf(lay) {
     const out = [], xs = lay.columns.length === 2 ? [0.34, 0.66] : [0.5];
     lay.columns.forEach((col, ci) => {
@@ -124,12 +124,12 @@ losses.forEach((l, i) => {
     else { plates[i].h = BLANK_H; plates[i].holes = []; }
 });
 
-// ---------- To metres ----------
-const S = 1.2 / PLATE_MAX;            // the longest plate is 1.2 m
-const PW = 0.15, PT = 0.02;           // plate width and thickness
-const RAIL = { w: 0.04, h: 0.08 };    // flat steel ring the plates hang from
+// ---------- metreye çevir ----------
+const S = 1.2 / PLATE_MAX;            // en uzun plaka 1.2 m
+const PW = 0.15, PT = 0.02;           // plaka genişliği ve kalınlığı
+const RAIL = { w: 0.04, h: 0.08 };    // plakaların asıldığı lama çelik halka
 const POST_R = 0.07, BRACE_R = 0.025, ROD_R = 0.005, CORE_R = 0.2 * S;
-const Z0 = H / 2 + 0.6;               // ground at z = 0
+const Z0 = H / 2 + 0.6;               // zemin z = 0'da
 const z = (y) => (y + Z0) * S;
 
 require('rhino3dm')().then((rh) => {
@@ -152,7 +152,7 @@ require('rhino3dm')().then((rh) => {
         doc.objects().add(geo, a);
     }
 
-    // Solid along a straight path with a 2D profile (x across, y up)
+    // düz bir yol boyunca 2d profilli katı (x yatay, y yukarı)
     function extrude(outer, inners, from, to, up) {
         const e = new rh.Extrusion();
         e.setOuterProfile(outer, true);
@@ -166,7 +166,7 @@ require('rhino3dm')().then((rh) => {
         [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].forEach((p) => pl.add(p[0], p[1], 0));
         return pl.toNurbsCurve();
     }
-    // a slot: two half circles joined by straight sides
+    // yarık: düz kenarlarla birleşen iki yarım daire
     function slot(x, yTop, yBot, r) {
         const pc = new rh.PolyCurve();
         pc.appendArc(new rh.Arc([x, yTop, 0], r, Math.PI));
@@ -183,13 +183,13 @@ require('rhino3dm')().then((rh) => {
         return extrude(circle(0, 0, r), [], a, b, up);
     };
 
-    // ---------- Layers ----------
+    // ---------- katmanlar ----------
     layer('Gasholder', '#a99d8c');
     ['Rails', 'Posts', 'Bracing', 'Hanging rods'].forEach((n) => layer(n, '#8a7f70'));
     layer('Light core', '#ffd29a');
     events.forEach((e) => { e.layer = e.year + ' ' + e.event.replace(' mine disaster', ''); layer(e.layer, e.color); });
 
-    // ---------- Plates ----------
+    // ---------- plakalar ----------
     const RFm = (R + 0.1) * S, Rm = R * S;
     const counter = {};
     losses.forEach((l, i) => {
@@ -198,7 +198,7 @@ require('rhino3dm')().then((rh) => {
         const c = Math.cos(a), s = Math.sin(a);
         const top = railY(p.row) - 0.07;
         const hM = p.h * S;
-        // profile: x along the facade, y down from the hanging edge
+        // profil: x cephe boyunca, y asma kenarından aşağı
         const holes = p.holes.map((o) => {
             const x = (o.x - 0.5) * PW, r = o.r * S, yt = -(o.y) * S;
             return o.dot ? circle(x, yt - r, r) : slot(x, yt - r, yt - o.len * S + r, r);
@@ -212,11 +212,11 @@ require('rhino3dm')().then((rh) => {
         add(ext, l.ev.layer, name, l.name
             ? { name: l.name, disaster: l.event, date: l.date, age: l.age, home: l.home, source: l.src, morse: l.morse.map((w) => w.join(' ')).join(' / ') }
             : { disaster: l.event, year: l.year, note: 'Name not yet in the archive', source: 'What Light Costs catalogue, p. 22' });
-        // hanging rod from the rail to the plate
+        // raydan plakaya askı çubuğu
         add(rodBetween([c * RFm, s * RFm, z(railY(p.row)) - RAIL.h / 2], [c * Rm, s * Rm, z(top)], ROD_R), 'Hanging rods');
     });
 
-    // ---------- Frame ----------
+    // ---------- iskelet ----------
     for (let k = -1; k < ROWS; k++) {
         const zc = z(railY(k));
         add(extrude(circle(0, 0, RFm + RAIL.w / 2), [circle(0, 0, RFm - RAIL.w / 2)], [0, 0, zc - RAIL.h / 2], [0, 0, zc + RAIL.h / 2], [0, 1, 0]), 'Rails');
@@ -234,9 +234,9 @@ require('rhino3dm')().then((rh) => {
             }
         }
     }
-    // base ring on the ground
+    // zemindeki taban halkası
     add(extrude(circle(0, 0, (R + 0.6) * S + 0.1), [circle(0, 0, (R + 0.6) * S - 0.1)], [0, 0, 0], [0, 0, 0.1], [0, 1, 0]), 'Gasholder');
-    // the light column inside
+    // içerideki ışık sütunu
     add(extrude(circle(0, 0, CORE_R), [], [0, 0, z(-H / 2)], [0, 0, z(H / 2)], [1, 0, 0]), 'Light core', 'Light core');
 
     const out = process.argv[2] || path.join(__dirname, 'gasholder.3dm');

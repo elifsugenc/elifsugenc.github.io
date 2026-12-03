@@ -1,12 +1,12 @@
 /* ==========================================================================
-   ELIFSU GENÇ PORTFOLIO — CELESTIAL ATLAS & ARCHITECTURAL FOLIO THEME
+   ELIFSU GENÇ PORTFOLIO — GÖKYÜZÜ ATLASI & MİMARLIK FOLYOSU TEMASI
    "Gökyüzü Atlası & Mimarlık Foliosu"
-   Loaded exclusively on the homepage (index.html) so project detail pages
-   remain completely isolated.
-   - Crisp gallery white canvas (#ffffff) & fine architectural hairlines
-   - Prussian star-atlas indigo (#1e3a5f) + muted Merope copper (#b4654a)
-   - Typographic triad: Newsreader (editorial serif) + DM Sans + IBM Plex Mono
-   - Zero SaaS pills, zero neon glows, pure quiet architectural restraint
+   sadece ana sayfada (index.html) yükleniyor, proje detay sayfaları
+   tamamen ayrı kalsın diye.
+   - net galeri beyazı zemin (#ffffff) & ince mimari çizgiler
+   - prusya yıldız atlası çivit mavisi (#1e3a5f) + soluk merope bakırı (#b4654a)
+   - tipografi üçlüsü: newsreader (editoryal serif) + dm sans + ibm plex mono
+   - saas hapı yok, neon parıltı yok, sadece sakin mimari ölçülülük
    ========================================================================== */
 
 :root {
@@ -27,7 +27,7 @@
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Align base tokens on homepage */
+    /* ana sayfada temel token'ları hizala */
     --bg-color: #ffffff;
     --folder-bg: #ffffff;
     --folder-border: 1px solid #e6e5e0;
@@ -39,7 +39,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. WARM COTTON PAPER CANVAS & REFINED CUSTOM CURSOR
+   1. SICAK PAMUK KAĞIDI ZEMİN & ÖZEL İMLEÇ
    -------------------------------------------------------------------------- */
 html,
 body,
@@ -62,7 +62,7 @@ body,
     font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Preserve original custom cursor look & Space Grotesk question mark (?) */
+/* orijinal özel imleç görünümünü & space grotesk soru işaretini (?) koru */
 #custom-cursor,
 #custom-cursor.cursor-hover::after,
 #custom-cursor.cursor-project::after,
@@ -72,7 +72,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   2. EDITORIAL FOLIO NAVIGATION BAR
+   2. EDİTORYAL FOLYO MENÜ ÇUBUĞU
    -------------------------------------------------------------------------- */
 .ulker-topnav.folder-tabs {
     height: 64px !important;
@@ -139,7 +139,7 @@ body,
     gap: 1.15rem !important;
 }
 
-/* Strip boxed SaaS badge look — quiet editorial link */
+/* kutulu saas rozeti görünümünü kaldır — sakin editoryal link */
 .nav-demo-badge {
     background: transparent !important;
     border: none !important;
@@ -170,7 +170,7 @@ body,
     opacity: 0.85;
 }
 
-/* Strip heavy solid black rectangle — crisp hairline archival button */
+/* ağır siyah dikdörtgeni kaldır — ince çizgili arşiv butonu */
 .nav-cv-quickbtn {
     background: transparent !important;
     color: var(--folio-ink) !important;
@@ -192,7 +192,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   3. ÜLKER CLUSTER & ALL PROJECTS SPATIAL FOLIO STAGE
+   3. ÜLKER KÜMESİ & ALL PROJECTS MEKANSAL FOLYO SAHNESİ
    -------------------------------------------------------------------------- */
 #tab-main,
 #tab-projects {
@@ -249,7 +249,7 @@ body,
     gap: 1.35rem !important;
 }
 
-/* "Why Ülker?" / "← Selected Cluster" — italic editorial serif link */
+/* "Why Ülker?" / "← Selected Cluster" — italik editoryal serif link */
 .matrix-ghost-btn {
     background: transparent !important;
     border: none !important;
@@ -271,7 +271,7 @@ body,
     border-bottom-color: var(--folio-indigo) !important;
 }
 
-/* "SEE ALL 12 UNSEEN STARS →" — refined hairline folio button (no solid black box) */
+/* "SEE ALL 12 UNSEEN STARS →" — ince çizgili folyo butonu (siyah kutu yok) */
 .matrix-primary-btn {
     background: transparent !important;
     color: var(--folio-indigo) !important;
@@ -292,7 +292,7 @@ body,
     color: var(--folio-ivory) !important;
 }
 
-/* All Projects Discipline Filter — Frameless Exhibition Index Tabs */
+/* tüm projeler disiplin filtresi — çerçevesiz sergi dizini sekmeleri */
 .sp-filter-bar {
     gap: 0.45rem 1.45rem !important;
     padding-top: 0.35rem !important;
@@ -334,7 +334,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   4. SPATIAL GRID, PROJECT FOLIO PLATES & ALCYONE OPENING CELL
+   4. MEKANSAL GRID, PROJE FOLYO PLAKALARI & ALCYONE AÇILIŞ HÜCRESİ
    -------------------------------------------------------------------------- */
 .spatial-square-grid {
     gap: 3rem 2.6rem !important;
@@ -365,7 +365,7 @@ body,
     padding: 0 !important;
 }
 
-/* Poetic project questions in editorial Newsreader serif */
+/* proje soruları editoryal newsreader serif ile, şiirsel dursun */
 .sq-question {
     font-family: var(--font-serif) !important;
     font-size: 1.03rem !important;
@@ -409,7 +409,7 @@ body,
     color: var(--folio-muted) !important;
 }
 
-/* Calm architectural hover & partner emphasis */
+/* sakin mimari hover & partner vurgusu */
 .sq-project-tile.is-matrix-focus .sq-img-box {
     border-color: var(--folio-indigo) !important;
     box-shadow: 0 0 0 1px var(--folio-indigo) !important;
@@ -429,7 +429,7 @@ body,
     border-color: rgba(30, 58, 95, 0.3) !important;
 }
 
-/* Alcyone Opening Statement Cell (Top-Left of Ülker Cluster) */
+/* alcyone açılış metni hücresi (ülker kümesinin sol üstü) */
 .sq-alcyone-cell {
     padding: 0.35rem 0.65rem 0.35rem 0 !important;
 }
@@ -462,12 +462,12 @@ body,
     color: var(--folio-ink-soft) !important;
 }
 
-/* Hide redundant second "SEE ALL 12 UNSEEN STARS" button so Alcyone breathes purely as editorial prose */
+/* ikinci "SEE ALL 12 UNSEEN STARS" butonu fazlalık, gizle ki alcyone sadece metin olarak nefes alsın */
 .sq-alcyone-cta {
     display: none !important;
 }
 
-/* Celestial Star Cells (Atlas & Pleione, Maia, Electra, etc.) */
+/* yıldız hücreleri (atlas & pleione, maia, electra vs.) */
 .sq-celestial-inner {
     gap: 0.65rem !important;
     opacity: 0.78 !important;
@@ -492,7 +492,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   5. ARCHIVAL SVG GRID, STAR PLATE & CONNECTION ANNOTATION SLIPS
+   5. ARŞİV SVG GRID, YILDIZ PLAKASI & BAĞLANTI NOTU KAĞITLARI
    -------------------------------------------------------------------------- */
 .matrix-arch-grid-line {
     stroke: rgba(25, 29, 35, 0.055) !important;
@@ -538,7 +538,7 @@ body,
     stroke-width: 1.4 !important;
 }
 
-/* Archival paper slip label instead of harsh black SaaS pill */
+/* sert siyah saas hapı yerine arşiv kağıdı etiketi */
 .matrix-svg-pill {
     fill: var(--folio-ivory) !important;
     stroke: var(--folio-rule-strong) !important;
@@ -555,7 +555,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   6. STICKY SUB-TAB TOPBARS (METHODOLOGY, ARCHIVE, ABOUT)
+   6. YAPIŞKAN ALT SEKME ÇUBUKLARI (METODOLOJİ, ARŞİV, ABOUT)
    -------------------------------------------------------------------------- */
 .page-topbar {
     background: rgba(255, 255, 255, 0.95) !important;
@@ -592,7 +592,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   7. METHODOLOGY TAB (#tab-design-approach)
+   7. METODOLOJİ SEKMESİ (#tab-design-approach)
    -------------------------------------------------------------------------- */
 .approach-name {
     font-family: var(--font-serif) !important;
@@ -691,7 +691,7 @@ body,
     stroke: var(--folio-indigo) !important;
 }
 
-/* Ülker Cluster Interactive Methodology Field (Cluster intact at center, 4 stages around it) */
+/* ülker kümesi etkileşimli metodoloji alanı (küme ortada aynen duruyor, etrafında 4 aşama) */
 .ulker-method-field {
     display: grid !important;
     grid-template-columns: minmax(210px, 1fr) minmax(300px, 420px) minmax(210px, 1fr) !important;
@@ -799,7 +799,7 @@ body,
     color: var(--folio-terracotta) !important;
 }
 
-/* Central Interactive Ülker SVG */
+/* ortadaki etkileşimli ülker svg'si */
 .um-cluster-center {
     width: 100% !important;
     max-width: 420px !important;
@@ -836,7 +836,7 @@ body,
     opacity: 0.2 !important;
 }
 
-/* Hover-reactive SVG layers inside the Ülker cluster */
+/* ülker kümesinin içinde hover'a tepki veren svg katmanları */
 .um-layer-question,
 .um-layer-listen,
 .um-layer-diverge {
@@ -859,7 +859,7 @@ body,
     transition: stroke 0.35s ease, stroke-width 0.35s ease !important;
 }
 
-/* Stage 01 (QUESTION): Highlight the 7 visible Ülker stars, quiet the unseen field */
+/* aşama 01 (QUESTION): görünen 7 ülker yıldızını vurgula, görünmeyen alanı sustur */
 .ulker-method-field[data-stage="01"] .um-layer-question {
     opacity: 1 !important;
 }
@@ -872,7 +872,7 @@ body,
     opacity: 0.12 !important;
 }
 
-/* Stage 02 (LISTEN): Illuminate the spatial field & survey axes around the cluster */
+/* aşama 02 (LISTEN): kümenin etrafındaki mekansal alan & ölçüm eksenleri yansın */
 .ulker-method-field[data-stage="02"] .um-layer-listen {
     opacity: 1 !important;
 }
@@ -880,7 +880,7 @@ body,
     opacity: 0.35 !important;
 }
 
-/* Stage 03 (DIVERGE): Trace speculative trajectories branching outward */
+/* aşama 03 (DIVERGE): dışa doğru dallanan spekülatif rotalar */
 .ulker-method-field[data-stage="03"] .um-layer-diverge {
     opacity: 1 !important;
 }
@@ -888,7 +888,7 @@ body,
     opacity: 0.72 !important;
 }
 
-/* Stage 04 (REVEAL): Illuminate all unseen stars + Merope */
+/* aşama 04 (REVEAL): görünmeyen bütün yıldızlar + merope yansın */
 .ulker-method-field[data-stage="04"] .um-unseen-stars {
     opacity: 1 !important;
 }
@@ -953,7 +953,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   8. MEROPE STORY PANEL (#merope-story-modal)
+   8. MEROPE HİKAYE PANELİ (#merope-story-modal)
    -------------------------------------------------------------------------- */
 .merope-modal-backdrop {
     background: rgba(25, 29, 35, 0.42) !important;
@@ -1060,7 +1060,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   9. ARCHIVE TAB (#tab-archive) — BOOK OF QUESTIONS FEEL
+   9. ARŞİV SEKMESİ (#tab-archive) — SORULAR KİTABI HİSSİ
    -------------------------------------------------------------------------- */
 .archive-counter-badge {
     font-family: var(--font-mono) !important;
@@ -1208,7 +1208,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   10. ABOUT / CV TAB (#tab-about)
+   10. ABOUT / CV SEKMESİ (#tab-about)
    -------------------------------------------------------------------------- */
 .about-header {
     border-bottom: 1px solid var(--folio-rule) !important;
@@ -1380,7 +1380,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   10B. "YOU WERE HERE." LIVE RESEARCH PROMPT — ARCHIVAL FOLIO HARMONY
+   10B. "YOU WERE HERE." CANLI ARAŞTIRMA SORUSU — ARŞİV FOLYOSUYLA UYUMLU
    -------------------------------------------------------------------------- */
 #wwh-consent-popup,
 .wwh-consent-popup {
@@ -1472,7 +1472,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   11. RESPONSIVE REFINEMENTS
+   11. EKRANA GÖRE İNCE AYARLAR
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
     .spatial-square-grid {
@@ -1500,11 +1500,10 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   SELECTED CLUSTER FITS ONE SCREEN
-   The two rows of plates fit under the header without scrolling: tighter
-   vertical rhythm, and the grid narrows (so the square plates shrink) when
-   the window is short. --cluster-fixed is everything above, between and
-   below the two image squares.
+   SEÇİLİ KÜME TEK EKRANA SIĞIYOR
+   iki sıra plaka scroll olmadan başlığın altına sığıyor: dikey aralıklar
+   daha sık, pencere kısaysa grid daralıyor (kare plakalar da küçülüyor).
+   --cluster-fixed, iki görsel karenin üstü, arası ve altındaki her şey.
    -------------------------------------------------------------------------- */
 #tab-main .matrix-stage-wrap {
     padding-top: 1.5rem !important;
@@ -1520,7 +1519,7 @@ body,
     margin-top: 0.4rem !important;
 }
 
-/* About hero: portrait on the right */
+/* about girişi: portre sağda */
 .about-header {
     flex-direction: row !important;
     align-items: flex-start !important;
@@ -1546,25 +1545,25 @@ body,
     .about-portrait { width: 160px; height: 160px; }
 }
 
-/* Keep CV date ranges on one line */
+/* cv tarih aralıkları tek satırda kalsın */
 .date-badge { white-space: nowrap !important; }
 
-/* Methodology: no divider lines between the quote and the diagram */
+/* metodoloji: alıntıyla diyagram arasında çizgi yok */
 .approach-header { border-bottom: 0 !important; padding-bottom: 8px !important; }
 .approach-block { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
 .ulker-method-field { border-top: 0 !important; }
 
-/* Methodology tab fits one screen: tighter spacing, links in the top bar */
+/* metodoloji sekmesi tek ekrana sığıyor: aralıklar sık, linkler üst çubukta */
 #tab-design-approach .approach-wrapper { gap: 22px !important; }
 #tab-design-approach .approach-centered-content { padding-bottom: 32px !important; }
 #tab-design-approach .ulker-method-field { padding: 14px 0 !important; }
 #tab-design-approach .um-cluster-svg { max-width: 380px !important; max-height: 380px !important; margin: 0 auto !important; }
 .approach-topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 #tab-design-approach { min-height: calc(100vh - 74px) !important; }
-/* On shorter screens the cluster shrinks so the tab still fits */
+/* kısa ekranlarda küme küçülüyor, sekme yine sığıyor */
 #tab-design-approach .um-cluster-svg { width: min(380px, calc(100vh - 470px)) !important; height: auto !important; min-width: 260px; }
 
-/* Handwritten note across the bottom edge of the portrait */
+/* portrenin alt kenarında el yazısı not */
 .about-portrait-wrap {
     position: relative;
     flex: 0 0 auto;

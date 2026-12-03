@@ -1,6 +1,6 @@
 /* =========================================================
-   MILLIEU — ARCHITECTURAL PROJECT DETAIL STYLES
-   Culinary Interior & Spatial Branding
+   MILLIEU — MİMARİ PROJE DETAY STİLLERİ
+   mutfak iç mekanı & mekansal marka kimliği
    Kadıköy - Yeldeğirmeni, İstanbul
    Elifsu Genç Portfolio
    ========================================================= */
@@ -11,7 +11,7 @@
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --accent-color: #f43f5e; /* Rose / Bordeaux accent */
+    --accent-color: #f43f5e; /* gül / bordo vurgu */
     --accent-dark: #be123c;
     --accent-light: rgba(244, 63, 94, 0.12);
     --accent-border: rgba(244, 63, 94, 0.3);
@@ -31,7 +31,7 @@
     cursor: none !important;
 }
 
-/* Custom Cursor */
+/* özel imleç */
 #cursor-wrapper {
     position: fixed;
     top: 0;
@@ -82,7 +82,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Blueprint Grid Background */
+/* çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -94,7 +94,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -177,7 +177,7 @@ body.project-detail-body {
     background: var(--accent-light);
 }
 
-/* Page Container */
+/* sayfa kutusu */
 .project-page-container {
     max-width: 880px;
     margin: 0 auto;
@@ -186,7 +186,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 70px;
 }
@@ -247,7 +247,7 @@ body.project-detail-body {
     max-width: 920px;
 }
 
-/* Highlights Banner */
+/* öne çıkanlar şeridi */
 .award-hero-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -279,7 +279,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Specs Grid */
+/* bilgi gridi */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -311,7 +311,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Hero Visual Card */
+/* giriş görsel kartı */
 .hero-visual-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -367,7 +367,7 @@ body.project-detail-body {
     color: var(--accent-color);
 }
 
-/* Sections */
+/* bölümler */
 .project-section {
     margin-bottom: 80px;
     padding-top: 20px;
@@ -407,7 +407,7 @@ body.project-detail-body {
     max-width: 980px;
 }
 
-/* Grid Layouts */
+/* grid düzenleri */
 .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -427,7 +427,7 @@ body.project-detail-body {
     gap: 20px;
 }
 
-/* Content Cards */
+/* içerik kartları */
 .content-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -483,7 +483,7 @@ body.project-detail-body {
     line-height: 1.55;
 }
 
-/* Master Presentation Boards - Compact Strip */
+/* ana sunum paftaları - sıkı şerit */
 .boards-compact-gallery {
     display: grid !important;
     grid-template-columns: repeat(5, 1fr) !important;
@@ -692,7 +692,7 @@ body.project-detail-body {
     border-color: var(--accent-color, #a82020);
 }
 
-/* Curatorial Statement Block */
+/* küratöryel metin bloğu */
 .statement-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -740,7 +740,7 @@ body.project-detail-body {
     margin-bottom: 16px;
 }
 
-/* Project Footer Navigation */
+/* proje alt menüsü */
 .project-footer-nav {
     display: flex;
     align-items: center;
@@ -779,7 +779,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Minimalist Fullscreen Lightbox Overlay */
+/* sade tam ekran lightbox katmanı */
 .lightbox-overlay {
     position: fixed;
     inset: 0;
@@ -832,7 +832,7 @@ body.project-detail-body {
 }
 
 
-/* Responsive Styles */
+/* ekrana göre stiller */
 @media (max-width: 992px) {
     .two-col-grid,
     .three-col-grid {
@@ -873,7 +873,7 @@ body.project-detail-body {
     }
 }
 
-/* Narrative rows: column widths follow the drawings' proportions */
+/* anlatı satırları: sütun genişlikleri çizimlerin oranına uyuyor */
 @media (min-width: 761px) {
     .nr-split.ml-details { grid-template-columns: minmax(0, 0.892fr) minmax(0, 0.725fr); gap: 20px; }
     .nr-split.ml-maps { grid-template-columns: minmax(0, 1.066fr) minmax(0, 1.268fr); gap: 20px; }

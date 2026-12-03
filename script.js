@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Temporarily archived projects — all files, images, and data remain preserved on disk.
-    // Remove an ID from this Set to restore the project everywhere across the portfolio instantly.
+    // geçici olarak arşive alınan projeler — bütün dosyalar, görseller ve veriler diskte duruyor.
+    // bir id'yi bu set'ten silersen proje portfolyonun her yerinde anında geri gelir.
     const ARCHIVED_PROJECT_IDS = new Set(['sprouting-garden', 'wood-weave']);
     window.ARCHIVED_PROJECT_IDS = ARCHIVED_PROJECT_IDS;
 
-    // Strip trailing /index.html from URL bar so the URL is always clean (e.g. https://elifsugenc.github.io/ or /#constellation)
+    // url çubuğundan sondaki /index.html'i at, url hep temiz kalsın (ör. https://elifsugenc.github.io/ ya da /#constellation)
     try {
         if (window.location.pathname.endsWith('/index.html') || window.location.pathname.endsWith('index.html')) {
             const cleanPath = window.location.pathname.replace(/(^|\/)index\.html$/, '$1') || '/';
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorWrapper = document.getElementById('cursor-wrapper');
     const customCursor = document.getElementById('custom-cursor');
 
-    // Remove all native browser tooltips (black boxes) across entire document
+    // tarayıcının kendi tooltip'lerini (siyah kutular) bütün belgeden kaldır
     function stripNativeTooltips() {
         document.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
     }
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['title'] });
     } catch (_) {}
 
-    // Custom Cursor & Project Preview tracking
+    // özel imleç & proje önizleme takibi
     if (cursorWrapper && customCursor) {
         let cursorX = 0, cursorY = 0, cursorTicking = false;
         document.addEventListener('mousemove', (e) => {
@@ -50,21 +50,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
 
-        // Helper to check if a target is an active spatial interactive element based on current observatory state
+        // şu anki gözlemevi durumuna göre hedefin aktif mekansal etkileşimli eleman olup olmadığına bak
         function isSpatialInteractive(target) {
             if (!target) return false;
             const homeStage = document.getElementById('hq-constellation-sky');
             const state = (homeStage && homeStage.getAttribute('data-state')) || 'cluster';
 
             if (state === 'cluster') {
-                // In cluster state, circular star cores, cluster-brand-node, merope, and control buttons are interactive:
+                // küme durumunda yuvarlak yıldız çekirdekleri, cluster-brand-node, merope ve kontrol butonları etkileşimli:
                 if (target.closest('.cs-caption-block, .cs-caption, .cs-orbit-ring')) {
                     return false;
                 }
                 return !!target.closest('.cs-core, .cluster-brand-node, #cluster-brand-node, #merope-star-node, .merope-star, .cluster-transition-btn, #hq-cluster-toggle-pill');
             } else {
-                // In constellation state:
-                // Exclude labels, headers, keywords, orbit rigs, and hidden cluster elements
+                // takımyıldız durumunda:
+                // etiketler, başlıklar, anahtar kelimeler, yörünge çerçeveleri ve gizli küme elemanları hariç
                 if (target.closest('.cluster-star-visual, .merope-cluster-view, .node-label, .node-header, .node-title, .node-keywords, .node-orbit-rig, .center-ring, .relation-theme-badge')) {
                     return false;
                 }
@@ -72,17 +72,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Check if a target element is clickable/interactive across the entire portfolio
+        // bütün portfolyoda hedef eleman tıklanabilir/etkileşimli mi bak
         function isClickable(target) {
             if (!target || target === document.body || target === document.documentElement) return false;
             if (isSpatialInteractive(target)) return true;
 
-            // Never treat filter-muted tiles or non-matching tiles under an active filter as clickable/hoverable
+            // filtreyle sönmüş ya da aktif filtreye uymayan kutuları asla tıklanabilir/hover'lanabilir sayma
             if (target.closest('.is-filter-muted, .has-active-filter .sq-project-tile:not(.is-filter-match)')) {
                 return false;
             }
 
-            // When hovering over tags, keep cursor as plain blue dot (do not turn into question mark)
+            // etiketlerin üstündeyken imleç düz mavi nokta kalsın (soru işaretine dönmesin)
             if (target.closest('.archive-tag-btn, .archive-project-btn, .a-tag, .a-project-pill, .archive-pill, .archive-tag-list, .archive-filter-track-wrap, .archive-filter-row, .archive-filter-bar, .archive-entry-tags, .tag, .detail-tag, .filter-chip, [data-cursor="dot"]')) {
                 return false;
             }
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return false;
         }
 
-        // Helper to check if element is an image or image container
+        // eleman görsel ya da görsel kutusu mu bak
         function isImage(target) {
             if (!target || target === document.body || target === document.documentElement) return false;
             if (target.closest('.is-filter-muted, .has-active-filter .sq-project-tile:not(.is-filter-match)')) {
@@ -120,11 +120,11 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         }
 
-        // Add hover effect for clickable elements and images
+        // tıklanabilir elemanlar ve görseller için hover efekti
         document.addEventListener('mouseover', (e) => {
             if (!e.target) return;
 
-            // If hovering over a muted tile or non-matching tile, reset cursor and exit immediately
+            // sönük ya da uymayan kutunun üstündeyse imleci sıfırla ve hemen çık
             if (e.target.closest && e.target.closest('.is-filter-muted, .has-active-filter .sq-project-tile:not(.is-filter-match)')) {
                 customCursor.classList.remove('cursor-hover', 'cursor-question', 'cursor-project', 'cursor-img-hover');
                 cursorWrapper.classList.remove('cursor-spatial');
@@ -173,18 +173,18 @@ document.addEventListener('DOMContentLoaded', () => {
             cursorWrapper.style.opacity = '1';
         });
 
-        // Prevent native HTML5 drag ghosting and OS copy plus (+) cursor
+        // html5'in kendi sürükleme hayaletini ve sistemin kopyala artı (+) imlecini engelle
         window.addEventListener('dragstart', (e) => {
             e.preventDefault();
             return false;
         }, { passive: false });
     }
 
-    // Architectural Project Cards Data Store
+    // mimari proje kartları veri deposu
     const projectCards = Array.from(document.querySelectorAll('.project-card'));
 
     // =========================================================
-    // PLEIADES / M45 & SPATIAL CONSTELLATION ASTRONOMICAL CONFIG
+    // ÜLKER / M45 & MEKANSAL TAKIMYILDIZ AYARLARI
     // =========================================================
     const PLEIADES_CONFIG = {
         clusterMeta: {
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================
-    // INTERACTIVE SPATIAL CONSTELLATION — ALL 12 PROJECTS
+    // ETKİLEŞİMLİ MEKANSAL TAKIMYILDIZ — 12 PROJENİN HEPSİ
     // =========================================================
     const CONSTELLATION_PROJECTS = [
         {
@@ -588,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    // Secondary Conceptual Relationships (Curated 1-to-1 Thematic Connections)
+    // ikincil kavramsal bağlar (seçilmiş birebir tematik bağlantılar)
     const CONSTELLATION_RELATIONS = [
         {
             from: 'emek-museum',
@@ -647,7 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    // Selected works for special indicators
+    // özel işaretler için seçili işler
     const SELECTED_TITLES = new Set([
         "THE EARTHEN",
         "EMEK MUSEUM",
@@ -669,7 +669,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let cornersPulseTimeout = null;
     let morphingEntranceTimeout = null;
 
-    // Transition between Cluster (Pleiades M45) and Constellation (All 12 Projects)
+    // küme (ülker M45) ile takımyıldız (12 proje) arası geçiş
     function setConstellationState(container, targetState, updateHash = true) {
         if (!container) return;
         const stage = container.querySelector('.constellation-stage') || container;
@@ -680,7 +680,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isTargetConstellation = (targetState === 'constellation');
         const homeStage = document.getElementById('hq-constellation-sky');
 
-        // Synchronize browser URL hash: clean root for cluster, #constellation for constellation
+        // url hash'ini eşitle: küme için temiz kök, takımyıldız için #constellation
         if (updateHash) {
             try {
                 if (isTargetConstellation) {
@@ -695,14 +695,14 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (_) {}
         }
 
-        // Manage 3-corner gentle pulse emphasis (3-4 times on entering Constellation)
+        // 3 köşede hafif nabız vurgusu (takımyıldıza girince 3-4 kere)
         if (cornersPulseTimeout) {
             clearTimeout(cornersPulseTimeout);
             cornersPulseTimeout = null;
         }
         container.classList.remove('corners-intro-pulsing');
 
-        // Manage morphing entrance state
+        // dönüşerek giriş durumunu yönet
         if (morphingEntranceTimeout) {
             clearTimeout(morphingEntranceTimeout);
             morphingEntranceTimeout = null;
@@ -712,7 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (homeStage) homeStage.classList.remove('is-morphing-entrance');
 
         if (isTargetConstellation) {
-            // Force a reflow to smoothly start the keyframe animation
+            // keyframe animasyonu yumuşak başlasın diye reflow zorla
             void container.offsetWidth;
             container.classList.add('corners-intro-pulsing', 'is-morphing-entrance');
             if (stage) stage.classList.add('is-morphing-entrance');
@@ -732,7 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 2700);
         }
 
-        // Update state attributes on container and stage
+        // kutu ve sahnedeki durum özelliklerini güncelle
         container.setAttribute('data-state', targetState);
         stage.setAttribute('data-state', targetState);
 
@@ -743,7 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setActive(isTargetConstellation ? 'projects' : 'main');
         }
 
-        // Update all transition button texts and icons
+        // bütün geçiş butonlarının yazı ve ikonlarını güncelle
         document.querySelectorAll('.cluster-transition-btn, #hq-cluster-toggle-pill').forEach(btn => {
             const icon = btn.querySelector('.ctb-icon, .c-toggle-glyph');
             const label = btn.querySelector('.ctb-text, .c-toggle-label');
@@ -756,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Update status label
+        // durum etiketini güncelle
         const statusLabel = document.getElementById('pleiades-status-label');
         if (statusLabel) {
             statusLabel.textContent = isTargetConstellation
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'CLUSTER STATE • ÜLKER / M45 (7 STARS)';
         }
 
-        // 1. Smoothly glide the 5 selected project stars
+        // 1. seçili 5 proje yıldızını yumuşakça kaydır
         const stageWidth = 1000;
         const stageHeight = 750;
 
@@ -780,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
             node.style.top = (targetY / stageHeight * 100).toFixed(2) + '%';
         });
 
-        // 2. Smoothly glide Alcyone / Logo Node (from Cluster Center to Top-Left in Constellation)
+        // 2. alcyone / logo düğümünü yumuşakça kaydır (küme merkezinden takımyıldızda sol üste)
         const brandNode = container.querySelector('[id="cluster-brand-node"], [id="constellation-center-btn"]');
         if (brandNode) {
             const targetX = isTargetConstellation
@@ -794,7 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
             brandNode.style.top = (targetY / stageHeight * 100).toFixed(2) + '%';
         }
 
-        // 3. Smoothly glide Merope (The Hidden Sister -> Design Approach Center Barycenter)
+        // 3. merope'yi yumuşakça kaydır (gizli kardeş -> tasarım yaklaşımı ağırlık merkezi)
         const meropeNode = container.querySelector('[id="merope-star-node"], .constellation-design-approach-node');
         if (meropeNode) {
             const targetX = isTargetConstellation
@@ -808,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
             meropeNode.style.top = (targetY / stageHeight * 100).toFixed(2) + '%';
         }
 
-        // Unlock after transition duration (350ms to keep button instantly responsive)
+        // geçiş süresinden sonra kilidi aç (350ms, buton hemen tepki versin)
         setTimeout(() => {
             isTransitioning = false;
         }, 350);
@@ -830,7 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================================
-    // ORIGIN TRACKING & SAFE RETURN ACROSS ALL PORTFOLIO TABS
+    // GELİNEN YERİ TAKİP & BÜTÜN SEKMELERDE GÜVENLİ DÖNÜŞ
     // =========================================================
     function getPortfolioCurrentOrigin() {
         const curTab = window.currentTabId || (typeof currentTabId !== 'undefined' ? currentTabId : 'main') || 'main';
@@ -899,7 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
         container.className = 'constellation-map';
         container.setAttribute('data-state', initialState);
 
-        // Pre-build index of relations per project
+        // proje başına bağların dizinini önceden kur
         const relationsByProj = {};
         CONSTELLATION_RELATIONS.forEach((rel, rIdx) => {
             if (!relationsByProj[rel.from]) relationsByProj[rel.from] = [];
@@ -908,7 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
             relationsByProj[rel.to].push({ ...rel, otherId: rel.from, rIdx });
         });
 
-        // 1. Primary Radial Curves from EG. (500, 460) to each project
+        // 1. EG. (500, 460) noktasından her projeye ana radyal eğriler
         let radialSvgPaths = '';
         CONSTELLATION_PROJECTS.forEach((p, idx) => {
             const dx = p.x - centerX;
@@ -932,7 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         });
 
-        // 2. Secondary Conceptual Connection Curves
+        // 2. ikincil kavramsal bağlantı eğrileri
         let secondarySvgPaths = '';
         let relationLabelsHtml = '';
         CONSTELLATION_RELATIONS.forEach((rel, rIdx) => {
@@ -950,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         });
 
-        // 3. HTML Nodes for all 12 projects
+        // 3. 12 projenin hepsi için html düğümleri
         let nodesHtml = '';
 
         CONSTELLATION_PROJECTS.forEach((p, idx) => {
@@ -960,7 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const selectedClass = isSelected ? 'is-selected-work' : '';
             const clusterClass = isClusterStar ? 'is-cluster-star' : '';
 
-            // Initial coordinates based on state
+            // duruma göre başlangıç koordinatları
             const initX = (isClusterInitial && isClusterStar) ? pleiadesStar.clusterX : p.x;
             const initY = (isClusterInitial && isClusterStar) ? pleiadesStar.clusterY : p.y;
             const leftPct = (initX / stageWidth * 100).toFixed(2);
@@ -983,8 +983,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? `<span class="card-star-badge">★</span> ${p.num} &middot; ${p.title}`
                 : `${p.num} &middot; ${p.title}`;
 
-            // Cluster star visual markup (if part of Pleiades M45)
-            // Cluster star visual markup (if part of Pleiades M45)
+            // küme yıldızı görsel yapısı (ülker M45'in parçasıysa)
+            // küme yıldızı görsel yapısı (ülker M45'in parçasıysa)
             let clusterStarVisualHtml = '';
             if (isClusterStar) {
                 clusterStarVisualHtml = `
@@ -1007,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }
 
-            // Celestial star birth stagger delay
+            // yıldız doğuş gecikmesi, sırayla gelsinler
             const starDelay = isClusterStar ? '0s' : ((0.06 + (idx % 7) * 0.08).toFixed(2) + 's');
             const isAward = !!p.isAward;
             const awardClass = isAward ? 'is-award-winner' : '';
@@ -1072,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         });
 
-        // 4. Merope (The Hidden Sister) / DESIGN APPROACH Morphing Node
+        // 4. merope (gizli kardeş) / TASARIM YAKLAŞIMI dönüşen düğüm
         const meropeConfig = PLEIADES_STARS_BY_TARGET['merope-story'];
         const meropeInitX = isClusterInitial ? meropeConfig.clusterX : meropeConfig.triangleX;
         const meropeInitY = isClusterInitial ? meropeConfig.clusterY : meropeConfig.triangleY;
@@ -1120,7 +1120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </a>
         `;
 
-        // 5. Alcyone / EG Center coordinates based on state
+        // 5. duruma göre alcyone / EG merkez koordinatları
         const alcyoneConfig = PLEIADES_STARS_BY_TARGET['eg-center'];
         const egInitX = isClusterInitial ? alcyoneConfig.clusterX : alcyoneConfig.triangleX;
         const egInitY = isClusterInitial ? alcyoneConfig.clusterY : alcyoneConfig.triangleY;
@@ -1219,7 +1219,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         targetContainer.appendChild(container);
 
-        // --- Interaction Logic on Container ---
+        // --- kutudaki etkileşim mantığı ---
         const allNodes = container.querySelectorAll('.constellation-node');
         const allRadialLines = container.querySelectorAll('.radial-line');
         const allSecondaryLines = container.querySelectorAll('.secondary-line');
@@ -1245,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.hq-card').forEach(c => c.classList.remove('is-constellation-highlight'));
         }
 
-        // Merope / Hidden Sister -> Design Approach Morphing Node
+        // merope / gizli kardeş -> tasarım yaklaşımı dönüşen düğüm
         if (meropeStar) {
             meropeStar.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -1259,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Alcyone Brand Node -> Navigate to About
+        // alcyone marka düğümü -> about'a git
         if (brandNodeEl) {
             brandNodeEl.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -1267,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Clickable 3 Sector Headings -> Navigate to Methodology (ONLY in constellation state)
+        // tıklanabilir 3 bölüm başlığı -> metodolojiye git (SADECE takımyıldız durumunda)
         axisLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 if (container.getAttribute('data-state') !== 'constellation') {
@@ -1280,9 +1280,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // SECTION 06: Vertex Hover Emphasis Behavior
-        // Calculates Euclidean distance from each project to the 3 corner vertices
-        // and illuminates the projects closest to each respective corner
+        // BÖLÜM 06: köşe hover vurgusu
+        // her projenin 3 köşeye öklid mesafesini hesaplıyor
+        // ve her köşeye en yakın projeleri yakıyor
         const CORNER_COORDINATES = {
             'critical-inquiry': { x: 500, y: 60 },
             'contextual-research': { x: 115, y: 695 },
@@ -1310,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Synchronize PLEIADES_CONFIG.vertexAssociations with calculated closest sets
+        // PLEIADES_CONFIG.vertexAssociations'ı hesaplanan en yakın setlerle eşitle
         Object.keys(projectsByClosestCorner).forEach(key => {
             if (PLEIADES_CONFIG.vertexAssociations && PLEIADES_CONFIG.vertexAssociations[key]) {
                 PLEIADES_CONFIG.vertexAssociations[key].projects = Array.from(projectsByClosestCorner[key]);
@@ -1363,7 +1363,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-        // Node hover & click interactions (strictly triggered by project photo sphere .node-visual)
+        // düğüm hover & tık etkileşimleri (sadece proje fotoğraf küresi .node-visual tetikliyor)
         allNodes.forEach(node => {
             const projId = node.getAttribute('data-id');
             const projTitle = node.getAttribute('data-title');
@@ -1379,18 +1379,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 container.classList.remove('eg-intro-pulsing');
                 container.classList.add('has-hover');
 
-                // 1. Highlight this node & radial line
+                // 1. bu düğümü & radyal çizgiyi vurgula
                 node.classList.add('is-hovered');
                 if (radialLine) {
                     radialLine.classList.add('active');
                 }
 
-                // 2. Dim other nodes
+                // 2. diğer düğümleri söndür
                 allNodes.forEach(other => {
                     if (other !== node) other.classList.add('is-dimmed');
                 });
 
-                // 3. Highlight connected relations in constellation state
+                // 3. takımyıldız durumunda bağlı ilişkileri vurgula
                 const activeRelations = relations;
                 activeRelations.forEach(rel => {
                     const secLine = container.querySelector(`.secondary-line[data-ridx="${rel.rIdx}"]`);
@@ -1405,7 +1405,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
-                // 4. Update inquiry bar display & highlight card in #hq-grid
+                // 4. soru çubuğunu güncelle & #hq-grid'deki kartı vurgula
                 const inquiryDisplay = document.getElementById('home-inquiry-display');
                 if (inquiryDisplay) {
                     inquiryDisplay.innerHTML = projQuestion ? 
@@ -1418,7 +1418,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Only trigger hover when cursor enters the 66px project circle (.node-visual)
+            // hover sadece imleç 66px'lik proje dairesine (.node-visual) girince tetiklensin
             if (nodeVisual) {
                 nodeVisual.addEventListener('mouseenter', () => {
                     activateNodeHover();
@@ -1426,7 +1426,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 nodeVisual.addEventListener('mouseleave', (e) => {
                     if (container.getAttribute('data-state') !== 'constellation') return;
-                    // If moving into the open preview card, keep hover active
+                    // açık önizleme kartına geçiyorsa hover aktif kalsın
                     if (e.relatedTarget && hoverCard && (e.relatedTarget === hoverCard || hoverCard.contains(e.relatedTarget))) {
                         return;
                     }
@@ -1434,11 +1434,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Keep preview card interactive while hovering over it, reset when leaving both
+            // üstündeyken önizleme kartı etkileşimli kalsın, ikisinden de çıkınca sıfırla
             if (hoverCard) {
                 hoverCard.addEventListener('mouseleave', (e) => {
                     if (container.getAttribute('data-state') !== 'constellation') return;
-                    // If moving back to the visual circle, keep hover active
+                    // görsel daireye geri dönüyorsa hover aktif kalsın
                     if (e.relatedTarget && nodeVisual && (e.relatedTarget === nodeVisual || nodeVisual.contains(e.relatedTarget))) {
                         return;
                     }
@@ -1446,14 +1446,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Safety cleanup when mouse leaves the node hierarchy entirely
+            // fare düğümden tamamen çıkınca güvenlik için temizle
             node.addEventListener('mouseleave', (e) => {
                 if (container.getAttribute('data-state') !== 'constellation') return;
                 if (e.relatedTarget && node.contains(e.relatedTarget)) return;
                 resetConstellation();
             });
 
-            // Direct click & hover on cluster star visual (cluster state)
+            // küme yıldızı görseline direkt tık & hover (küme durumu)
             const clusterStarVis = node.querySelector('.cluster-star-visual');
             if (clusterStarVis) {
                 const csCore = clusterStarVis.querySelector('.cs-core') || clusterStarVis;
@@ -1487,11 +1487,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Card or node click -> navigate directly to dedicated project page
+            // kart ya da düğüm tıkı -> direkt o projenin sayfasına git
             node.addEventListener('click', (e) => {
                 const currentState = container.getAttribute('data-state');
                 if (currentState === 'cluster') {
-                    // In cluster mode, only allow clicks on actual .cluster-star-visual
+                    // küme modunda sadece gerçek .cluster-star-visual'a tık izinli
                     if (!node.classList.contains('is-cluster-star') || !e.target.closest('.cluster-star-visual')) {
                         e.preventDefault();
                         e.stopImmediatePropagation();
@@ -1503,7 +1503,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Synchronize parent sky state, toggle buttons and status label if starting in constellation view
+        // takımyıldız görünümünde başlıyorsa üst gökyüzü durumunu, butonları ve durum etiketini eşitle
         if (!isClusterInitial) {
             const homeSky = document.getElementById('hq-constellation-sky');
             if (homeSky) homeSky.setAttribute('data-state', 'constellation');
@@ -1519,7 +1519,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Initial gentle pulse on first entrance if in constellation view
+        // takımyıldız görünümündeyse ilk girişte hafif nabız
         if (!hasEgIntroPulsed && !isClusterInitial) {
             hasEgIntroPulsed = true;
             setTimeout(() => {
@@ -1535,9 +1535,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return container;
     }
 
-    // Merope Story Modal Open & Close Functions
+    // merope hikaye modal'ı aç & kapat
     function openMeropeStoryModal() {
-        // Ensure project preview modal is closed so modals never overlap
+        // proje önizleme modal'ı kapalı olsun, modallar asla üst üste binmesin
         const pModal = document.getElementById('project-modal');
         if (pModal && !pModal.classList.contains('hidden')) {
             pModal.classList.add('hidden');
@@ -1568,7 +1568,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openMeropeStoryModal = openMeropeStoryModal;
     window.closeMeropeStoryModal = closeMeropeStoryModal;
 
-    // Direct event delegation for Merope clicks (ONLY in cluster state)
+    // merope tıkları için direkt event delegation (SADECE küme durumunda)
     document.addEventListener('click', (e) => {
         const stage = document.getElementById('hq-constellation-sky');
         const isCluster = !stage || stage.getAttribute('data-state') === 'cluster';
@@ -1615,7 +1615,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Wire up Transition Affordance Buttons
+    // geçiş butonlarını bağla
     const homeTransitionBtn = document.getElementById('cluster-transition-btn');
     const homeTogglePill = document.getElementById('hq-cluster-toggle-pill');
     const homeBottomCta = document.getElementById('hq-explore-bottom-cta');
@@ -1635,7 +1635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (homeTransitionBtn) homeTransitionBtn.addEventListener('click', handleStageToggleClick);
     if (homeTogglePill) homeTogglePill.addEventListener('click', handleStageToggleClick);
 
-    // Global document-level click delegation to ensure transition clicks are never lost
+    // geçiş tıkları asla kaybolmasın diye belge seviyesinde tık delegation
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.cluster-transition-btn, #hq-cluster-toggle-pill');
         if (btn) {
@@ -1654,15 +1654,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Delayed cursor-following blue nebula: atmosphere only, never project/star positions.
-    // Throttled to ~20 FPS (50ms) with cached stage dimensions to prevent forced layout recalculations.
+    // imleci gecikmeli takip eden mavi bulutsu: sadece atmosfer, proje/yıldız konumlarına asla dokunmuyor.
+    // ~20 FPS'e (50ms) kısıldı, sahne boyutları önbellekte, zorunlu layout hesabı olmasın diye.
     const atmosphericStage = document.getElementById('hq-constellation-sky');
     if (atmosphericStage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let lastNebulaTime = 0;
         let nebulaBounds = null;
         let pendingPointerEvent = null;
         let nebulaRaf = 0;
-        const NEBULA_INTERVAL_MS = 50; // ~20 FPS throttle
+        const NEBULA_INTERVAL_MS = 50; // ~20 FPS sınırı
 
         function updateNebulaBounds() {
             if (atmosphericStage) {
@@ -1704,7 +1704,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Mount Pleiades Observatory Stage in #tab-main (Cluster View on Entry, or Constellation if requested by hash)
+    // ülker gözlemevi sahnesini #tab-main'e kur (girişte küme görünümü, hash isterse takımyıldız)
     const pleiadesMount = document.getElementById('pleiades-stage-mount');
     if (pleiadesMount) {
         const curHash = window.location.hash.replace(/^#/, '').trim();
@@ -1715,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderConstellation(pleiadesMount, startInConstellation ? 'constellation' : 'cluster');
     }
 
-    // --- SINGLE PAGE NAVIGATION ---
+    // --- TEK SAYFA GEZİNME ---
     const navBar = document.querySelector('.folder-tabs');
 
     function setActive(tabId) {
@@ -1736,13 +1736,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let pageHistory = ['main'];
     let lastBackTimestamp = 0;
 
-    // Helper to navigate to the separate All Projects tab (#tab-projects)
+    // ayrı all projects sekmesine (#tab-projects) gitmek için yardımcı
     function goToProjects() {
         switchTab('projects', true);
     }
     window.goToProjects = goToProjects;
 
-    // --- PAGE NAVIGATION: each section is a separate full-screen page ---
+    // --- SAYFA GEZİNME: her bölüm ayrı tam ekran sayfa ---
     function switchTab(targetTabId, updateHash = true, isBack = false) {
         if (targetTabId === 'constellation') {
             targetTabId = 'projects';
@@ -1751,11 +1751,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.getElementById(`tab-${targetTabId}`);
         if (!target) return;
 
-        // Maintain resilient navigation history stack
+        // sağlam bir gezinme geçmişi yığını tut
         if (isBack) {
-            // Stack was already popped by goBack()
+            // yığın goBack() tarafından zaten boşaltıldı
         } else if (!updateHash) {
-            // Direct hash / popstate navigation
+            // direkt hash / popstate ile gezinme
             if (targetTabId === 'main') {
                 pageHistory = ['main'];
             } else if (pageHistory.includes(targetTabId)) {
@@ -1764,11 +1764,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 pageHistory.push(targetTabId);
             }
         } else {
-            // Forward user action (click tab, link, etc.)
+            // kullanıcının ileri hareketi (sekmeye, linke tık vs.)
             if (targetTabId === 'main') {
                 pageHistory = ['main'];
             } else if (targetTabId === 'about') {
-                // If navigating to about, prune any trailing design-approach to avoid back button trap
+                // about'a gidiyorsa sondaki design-approach'u at, geri tuşu tuzağı olmasın
                 while (pageHistory.length > 1 && pageHistory[pageHistory.length - 1] === 'design-approach') {
                     pageHistory.pop();
                 }
@@ -1808,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Close project modal or merope story modal if open
+        // açıksa proje modal'ını ya da merope hikaye modal'ını kapat
         const pModal = document.getElementById('project-modal');
         if (pModal && !pModal.classList.contains('hidden')) {
             pModal.classList.add('hidden');
@@ -1825,12 +1825,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (now - lastBackTimestamp < 250) return;
         lastBackTimestamp = now;
 
-        // Pop current page off history stack if it's currently on top
+        // şu anki sayfa yığının tepesindeyse çıkar
         if (pageHistory.length > 0 && pageHistory[pageHistory.length - 1] === currentTabId) {
             pageHistory.pop();
         }
 
-        // If we are navigating back from 'about', ensure we never loop back into 'design-approach'
+        // about'tan geri dönüyorsak asla tekrar 'design-approach'a dönme
         if (currentTabId === 'about') {
             while (pageHistory.length > 0 && pageHistory[pageHistory.length - 1] === 'design-approach') {
                 pageHistory.pop();
@@ -1847,7 +1847,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goBack = goBack;
     window.goBackFromAbout = goBack;
     window.setPreviousTab = function(tabId) {
-        // Kept for backward compatibility
+        // eski kod çalışsın diye tutuldu
         if (tabId && !pageHistory.includes(tabId)) {
             pageHistory.unshift(tabId);
         }
@@ -1877,7 +1877,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // CV Toolbar View Switcher / Smooth Scroll
+    // cv araç çubuğu görünüm değiştirici / yumuşak kaydırma
     document.querySelectorAll('.cv-toolbar-nav .cv-tool-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const href = btn.getAttribute('href');
@@ -1956,28 +1956,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Open the page matching the URL (e.g. index.html#archive, index.html#constellation, index.html#stray) and support back/forward
+    // url'e uyan sayfayı aç (ör. index.html#archive, index.html#constellation, index.html#stray), ileri/geri de çalışsın
     function openFromHash() {
         let hash = window.location.hash.replace('#', '').trim();
         const savedTab = sessionStorage.getItem('portfolio_return_tab');
         const savedOrigin = sessionStorage.getItem('portfolio_return_origin');
         const projectSlugs = ['emek-museum', 'stray', 'you-were-here', 'chronoclines', 'millieu', 'sprouting-garden', 'bajo-la-fresca', 'wood-weave', 'ara-sira', 'the-earthen', 'bio-decay', 'fire-escape-simulation'];
         
-        // Handle direct navigation to a specific project (e.g. #stray, #project-wood-weave, #card-wood-weave)
+        // direkt belli bir projeye gitme (ör. #stray, #project-wood-weave, #card-wood-weave)
         if (projectSlugs.includes(hash) || hash.startsWith('project-') || hash.startsWith('modal-') || hash.startsWith('card-') || (hash && document.getElementById(`card-${hash}`))) {
             const slug = hash.replace(/^(project-|modal-|card-)/, '');
             navigateToProject(slug);
             return;
         }
 
-        // If modal was open and user navigated back to a non-project hash, close modal
+        // modal açıkken kullanıcı proje olmayan bir hash'e geri döndüyse modal'ı kapat
         const pModal = document.getElementById('project-modal');
         if (pModal && !pModal.classList.contains('hidden')) {
             pModal.classList.add('hidden');
             document.body.style.overflow = '';
         }
 
-        // If URL has no hash but we are returning from a project, restore saved origin/tab
+        // url'de hash yok ama projeden dönüyorsak kaydedilen yeri/sekmeyi geri getir
         if (!hash) {
             if (savedOrigin === 'constellation') {
                 hash = 'constellation';
@@ -2055,12 +2055,12 @@ document.addEventListener('DOMContentLoaded', () => {
     openFromHash();
     restorePortfolioReturnPosition();
 
-    // Subtle border under the nav once the page is scrolled
+    // sayfa kayınca menünün altında hafif çizgi
     window.addEventListener('scroll', () => {
         if (navBar) navBar.classList.toggle('scrolled', window.scrollY > 10);
     }, { passive: true });
 
-    // Keyboard accessibility for tabs
+    // sekmeler için klavye erişilebilirliği
     const folderTabs = document.querySelector('.folder-tabs');
     if (folderTabs) {
         folderTabs.addEventListener('keydown', (e) => {
@@ -2085,7 +2085,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- HOME: CURATED SPATIAL SHOWCASE & CONSTELLATION INTERACTION ---
+// --- ANA SAYFA: SEÇİLMİŞ MEKANSAL VİTRİN & TAKIMYILDIZ ETKİLEŞİMİ ---
 document.addEventListener('DOMContentLoaded', () => {
     const quadContainer = document.getElementById('home-selected-quad');
     const quadCards = document.querySelectorAll('.hq-card');
@@ -2096,9 +2096,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const matrixDisplay = document.getElementById('matrix-project-name');
     const defaultInquiry = '&ldquo;HOVER A CONSTELLATION STAR OR PROJECT CARD TO TRACE ITS CORE SPATIAL QUESTION&rdquo;';
 
-    // Helper to highlight a project across star node, lines, and cards
+    // bir projeyi yıldız düğümünde, çizgilerde ve kartlarda vurgulayan yardımcı
     function highlightConstellationProject(id, title, question, medium) {
-        // 1. Highlight star nodes in both observatory stage and legacy nodes
+        // 1. hem gözlemevi sahnesindeki hem eski düğümlerdeki yıldızları vurgula
         const allNodes = document.querySelectorAll('.hq-star-node, .constellation-node');
         allNodes.forEach(node => {
             if (node.getAttribute('data-id') === id) {
@@ -2108,7 +2108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 2. Highlight connected constellation lines
+        // 2. bağlı takımyıldız çizgilerini vurgula
         const allLines = document.querySelectorAll('.hq-constellation-line, .rel-line');
         allLines.forEach(line => {
             const from = line.getAttribute('data-from');
@@ -2120,7 +2120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 3. Highlight corresponding card
+        // 3. ilgili kartı vurgula
         quadCards.forEach(card => {
             if (card.getAttribute('data-id') === id) {
                 card.classList.add('is-constellation-highlight');
@@ -2129,7 +2129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 4. Update inquiry displays
+        // 4. soru göstergelerini güncelle
         if (inquiryDisplay) {
             inquiryDisplay.innerHTML = question ? 
                 `&ldquo;${question}&rdquo; &bull; <span style="color: var(--accent-color); font-weight: 700; font-style: normal; font-family: monospace;">[${title}${medium ? ' // ' + medium : ''}]</span>` : 
@@ -2152,7 +2152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Star Nodes events
+    // yıldız düğümü olayları
     starNodes.forEach(node => {
         const id = node.getAttribute('data-id');
         const question = node.getAttribute('data-question');
@@ -2180,7 +2180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Cards events
+    // kart olayları
     quadCards.forEach(card => {
         const id = card.getAttribute('data-id');
         const question = card.getAttribute('data-question');
@@ -2196,7 +2196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // View mode tabs (Both, Sky, Cards)
+    // görünüm modu sekmeleri (ikisi, gökyüzü, kartlar)
     if (viewButtons.length > 0 && quadContainer) {
         viewButtons.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2208,7 +2208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Fallback for m-hit if present
+    // varsa m-hit için yedek
     const hits = document.querySelectorAll('.m-hit');
     if (matrixDisplay && hits.length > 0) {
         hits.forEach(hit => {
@@ -2224,7 +2224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- METHODOLOGY: ARCHITECTURAL RESEARCH APPROACH INTERACTION ---
+// --- METODOLOJİ: MİMARİ ARAŞTIRMA YAKLAŞIMI ETKİLEŞİMİ ---
 document.addEventListener('DOMContentLoaded', () => {
     const synthesisNode = document.querySelector('.arch-diag-synthesis');
     if (synthesisNode) {
@@ -2238,7 +2238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- METHODOLOGY: TERNARY DIAGRAM & ACTIVE LENS INTERACTION ---
+// --- METODOLOJİ: ÜÇGEN DİYAGRAM & AKTİF LENS ETKİLEŞİMİ ---
 document.addEventListener('DOMContentLoaded', () => {
     const lensPanel = document.getElementById('methodology-lens');
     const lensStatus = document.getElementById('m-lens-status');
@@ -2354,32 +2354,32 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderLens(poleKey) {
         const data = LENS_DATA[poleKey] || LENS_DATA.all;
         
-        // Update header status
+        // başlık durumunu güncelle
         if (lensStatus) lensStatus.textContent = data.mode;
         
-        // Update container highlight classes
+        // kutunun vurgu class'larını güncelle
         lensPanel.classList.remove('highlight-v1', 'highlight-v2', 'highlight-v3');
         if (poleKey === 'v1') lensPanel.classList.add('highlight-v1');
         else if (poleKey === 'v2') lensPanel.classList.add('highlight-v2');
         else if (poleKey === 'v3') lensPanel.classList.add('highlight-v3');
 
-        // Update button active states
+        // butonların aktif durumunu güncelle
         lensButtons.forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-pole') === poleKey);
         });
 
-        // Update SVG node focus
+        // svg düğüm odağını güncelle
         triNodes.forEach(node => {
             node.classList.toggle('is-focused', node.getAttribute('data-pole') === poleKey);
         });
 
-        // Build project pills HTML
+        // proje haplarının html'ini kur
         let projHtml = '';
         if (data.projects && data.projects.length > 0) {
             projHtml = data.projects.map(p => `<a href="${p.url}" class="m-lens-proj-pill">${p.title} &nearr;</a>`).join(' ');
         }
 
-        // Build flow pills HTML
+        // akış haplarının html'ini kur
         let flowHtml = data.flow.map((step, idx) => {
             return step === '⇄' 
                 ? `<span class="m-flow-sep">&harr;</span>`
@@ -2407,7 +2407,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // Switcher buttons click
+    // değiştirici butonlara tık
     lensButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             currentSelectedPole = btn.getAttribute('data-pole');
@@ -2415,7 +2415,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // SVG Vertices hover and click
+    // svg köşelerine hover ve tık
     triNodes.forEach(node => {
         const pole = node.getAttribute('data-pole');
         node.addEventListener('mouseenter', () => {
@@ -2432,7 +2432,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // SVG Core hover and click
+    // svg çekirdeğine hover ve tık
     if (triCore) {
         triCore.addEventListener('mouseenter', () => {
             renderLens('all');
@@ -2446,7 +2446,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // SVG Tension Edges hover
+    // svg gerilim kenarlarına hover
     triEdges.forEach(edge => {
         const edgeId = 'edge-' + edge.getAttribute('data-edge');
         edge.addEventListener('mouseenter', () => {
@@ -2459,7 +2459,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// --- PROJECT MODAL INTERACTION ---
+// --- PROJE MODAL ETKİLEŞİMİ ---
 document.addEventListener('DOMContentLoaded', () => {
     const projectModal = document.getElementById('project-modal');
     const modalClose = document.getElementById('modal-close');
@@ -2467,7 +2467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (projectModal && modalClose) {
         const portfolioProjectSlugs = ['emek-museum', 'stray', 'you-were-here', 'chronoclines', 'millieu', 'sprouting-garden', 'bajo-la-fresca', 'wood-weave', 'ara-sira', 'the-earthen', 'bio-decay', 'fire-escape-simulation'];
 
-        // Centralized Bilingual Project Statements for Concise Previews
+        // kısa önizlemeler için iki dilli proje metinleri tek yerde
         const PROJECT_PREVIEW_STATEMENTS = {
             'emek-museum': {
                 en: `
@@ -2603,7 +2603,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        // Close modal and revert URL hash to #constellation
+        // modal'ı kapat ve url hash'ini #constellation'a geri al
         function closeProjectModal() {
             projectModal.classList.add('hidden');
             document.body.style.overflow = '';
@@ -2624,12 +2624,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         window.openProjectModalBySlug = openProjectModalBySlug;
 
-        // Intercept any link going to a project - direct navigation to dedicated page with origin tracking
+        // projeye giden her linki yakala - gelinen yeri takip ederek direkt kendi sayfasına git
         document.body.addEventListener('click', (e) => {
             const link = e.target.closest('a[href*="./projects/"]');
             if (link) {
-                // If this link is inside the constellation stage while in cluster state,
-                // only allow it if the user directly clicked a valid cluster star visual
+                // bu link küme durumundayken takımyıldız sahnesinin içindeyse,
+                // sadece kullanıcı geçerli bir küme yıldızına direkt tıkladıysa izin ver
                 const stage = link.closest('#hq-constellation-sky, .pleiades-observatory-stage');
                 if (stage && stage.getAttribute('data-state') === 'cluster') {
                     if (!e.target.closest('.cluster-star-visual')) {
@@ -2647,7 +2647,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Ensure clicking standalone page links updates history for seamless browser back button return
+        // ayrı sayfa linklerine tıklamak geçmişi güncellesin, tarayıcının geri tuşu sorunsuz dönsün
         projectModal.addEventListener('click', (e) => {
             const standaloneBtn = e.target.closest('.modal-open-standalone-btn');
             if (standaloneBtn && window.lastOpenedProjectSlug) {
@@ -2657,14 +2657,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Close on Escape key
+        // escape tuşuyla kapat
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
                 closeProjectModal();
             }
         });
 
-        // Check if page opened with a project hash or back/forward triggered hash
+        // sayfa proje hash'iyle mi açıldı ya da ileri/geri hash mi tetikledi bak
         function checkHashAndOpenModal() {
             const curHash = window.location.hash.replace(/^#/, '').trim();
             if (portfolioProjectSlugs.includes(curHash) || curHash.startsWith('project-') || curHash.startsWith('modal-') || curHash.startsWith('card-')) {
@@ -2683,7 +2683,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('popstate', checkHashAndOpenModal);
     }
 
-    // --- ARCHIVE QUESTIONS & INTERNAL MONOLOGUE FEED ---
+    // --- ARŞİV SORULARI & İÇ SES AKIŞI ---
     function initArchiveFeed() {
         const feedContainer = document.getElementById('archive-questions-feed');
         if (!feedContainer || !window.ARCHIVE_QUESTIONS) return;
@@ -2693,9 +2693,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const countBadge = document.getElementById('archive-count-badge');
         const statCount = document.getElementById('archive-stat-count');
 
-        // Multi-select state:
-        const activeFilters = new Set();   // active tag slugs
-        const activeProjects = new Set();  // active project IDs
+        // çoklu seçim durumu:
+        const activeFilters = new Set();   // aktif etiketler
+        const activeProjects = new Set();  // aktif proje id'leri
         let searchQuery = '';
 
         function toggleTag(tag) {
@@ -2725,7 +2725,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function render() {
-            // Update tag buttons state
+            // etiket butonlarının durumunu güncelle
             const tagButtons = document.querySelectorAll('#archive-filter-pills .archive-tag-btn, .archive-pill');
             const isAllTags = (activeFilters.size === 0);
             tagButtons.forEach(btn => {
@@ -2737,7 +2737,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Update project buttons state & hide temporarily archived projects
+            // proje butonlarının durumunu güncelle & geçici arşivdeki projeleri gizle
             const projectButtons = document.querySelectorAll('#archive-filter-projects .archive-project-btn');
             const isAllProjects = (activeProjects.size === 0);
             projectButtons.forEach(btn => {
@@ -2759,7 +2759,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 !(item.relatedProject && ARCHIVED_PROJECT_IDS.has(item.relatedProject.id))
             );
 
-            // 1. Tag filter logic
+            // 1. etiket filtresi
             if (activeFilters.size === 1) {
                 const single = Array.from(activeFilters)[0];
                 list = list.filter(item => item.tags && item.tags.includes(single));
@@ -2777,14 +2777,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // 2. Project filter logic
+            // 2. proje filtresi
             if (activeProjects.size > 0) {
                 list = list.filter(item =>
                     item.relatedProject && activeProjects.has(item.relatedProject.id)
                 );
             }
 
-            // 3. Text search query
+            // 3. yazıyla arama
             if (query) {
                 list = list.filter(item =>
                     (item.question && item.question.toLowerCase().includes(query)) ||
@@ -2794,7 +2794,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
             }
 
-            // Topbar badge & counter stats
+            // üst çubuk rozeti & sayaç
             if (countBadge) {
                 let badgeParts = [];
                 if (activeFilters.size > 0) {
@@ -2818,7 +2818,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 statCount.textContent = list.length < 10 ? `0${list.length}` : `${list.length}`;
             }
 
-            // Empty state
+            // boş durum
             if (list.length === 0) {
                 feedContainer.innerHTML = `
                     <div class="archive-empty-feed">
@@ -2840,7 +2840,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Question cards
+            // soru kartları
             feedContainer.innerHTML = list.map(item => {
                 const tagsHtml = (item.tags || []).map(t => {
                     const isTagActive = activeFilters.has(t);
@@ -2875,7 +2875,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }).join('');
 
-            // Clickable questions navigate directly without animation, preserving archive return state
+            // tıklanabilir sorular animasyonsuz direkt gidiyor, arşive dönüş durumu korunuyor
             feedContainer.querySelectorAll('.archive-entry-question.is-linked').forEach(linkEl => {
                 linkEl.addEventListener('click', (e) => {
                     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
@@ -2891,7 +2891,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            // Card project pills filter by that project
+            // karttaki proje hapı o projeye göre filtreliyor
             feedContainer.querySelectorAll('.a-project-pill').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -2902,7 +2902,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            // Card inline tags toggle tag filter
+            // karttaki etiketler etiket filtresini aç/kapa yapıyor
             feedContainer.querySelectorAll('.a-tag').forEach(tagBtn => {
                 tagBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -2914,7 +2914,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Attach click listeners to tag filter buttons
+        // etiket filtre butonlarına tık dinleyicisi ekle
         const tagFilterButtons = document.querySelectorAll('#archive-filter-pills .archive-tag-btn, .archive-pill');
         tagFilterButtons.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2923,7 +2923,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Attach click listeners to project filter buttons
+        // proje filtre butonlarına tık dinleyicisi ekle
         const projectFilterButtons = document.querySelectorAll('#archive-filter-projects .archive-project-btn');
         projectFilterButtons.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2932,7 +2932,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Search input
+        // arama kutusu
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
                 searchQuery = e.target.value;
@@ -2952,7 +2952,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Interactive Horizontal Drift for Filter Tracks
+        // filtre şeritleri için etkileşimli yatay kayma
         function initArchiveFilterTrackDrift() {
             const trackWraps = document.querySelectorAll('.archive-filter-track-wrap');
             if (!trackWraps.length) return;
@@ -3013,7 +3013,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Panoramic tracking: mouse moves right -> tags glide left to reveal further items
+                // panoramik takip: fare sağa gidince etiketler sola kayıp ilerideki maddeleri gösteriyor
                 wrap.addEventListener('mousemove', (e) => {
                     const maxScroll = wrap.scrollWidth - wrap.clientWidth;
                     if (maxScroll <= 0) return;
@@ -3039,7 +3039,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     isHovered = false;
                 });
 
-                // Mouse wheel horizontal scrolling
+                // fare tekerleğiyle yatay kaydırma
                 wrap.addEventListener('wheel', (e) => {
                     const maxScroll = wrap.scrollWidth - wrap.clientWidth;
                     if (maxScroll <= 0) return;
@@ -3052,7 +3052,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }, { passive: false });
 
-                // Native scroll synchronization
+                // tarayıcının kendi scroll'uyla eşitleme
                 wrap.addEventListener('scroll', () => {
                     if (!isHovered && !rafId) {
                         currentScroll = wrap.scrollLeft;
@@ -3088,7 +3088,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initArchiveFeed();
 });
 
-// Global language toggle for project modal
+// proje modal'ı için genel dil değiştirici
 
     window.toggleModalLang = function(lang) {
     const btns = document.querySelectorAll('.m-lang-btn');
@@ -3109,8 +3109,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // =========================================================
-// IMAGE CLICK ZOOM: DISABLED BY DESIGN
-// Images are static visual media; clicking does not trigger lightbox.
+// GÖRSELE TIKLAYIP ZOOM: BİLEREK KAPALI
+// görseller sabit, tıklamak lightbox açmıyor.
 // =========================================================
 window.openUniversalFullscreenImage = function() {};
 window.openLightbox = function() {};
@@ -3118,10 +3118,10 @@ window.closeLightbox = function() {};
 
 
 // =========================================================================
-// SPATIAL SQUARE MATRIX ENGINE V3
-// - Exact original project questions & cover images from main
-// - Pure empty negative space cells (no background grid clutter, no dashed boxes)
-// - Dual-Layer SVG (ambient background lines + foreground active connection pills)
+// MEKANSAL KARE MATRİS MOTORU V3
+// - main'deki orijinal proje soruları & kapak görselleri birebir
+// - tamamen boş negatif alan hücreleri (arka plan grid kalabalığı yok, kesikli kutu yok)
+// - iki katmanlı svg (arkada ambiyans çizgileri + önde aktif bağlantı hapları)
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
     const clusterGridEl = document.getElementById('ulker-cluster-grid');
@@ -3134,7 +3134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const allSvgFg = document.getElementById('all-projects-svg-fg');
     const allStageEl = document.getElementById('all-projects-matrix-stage');
 
-    // 100% VERBATIM QUESTIONS, IMAGES & YEARS FROM MAIN
+    // MAIN'DEKİ SORULAR, GÖRSELLER & YILLAR %100 BİREBİR
     const PROJECTS = {
         'emek-museum': {
             id: 'emek-museum',
@@ -3282,17 +3282,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 4x2 Ülker Cluster Layout (5 Core Ülker Projects + 1 quiet Alcyone intro + 2 pure empty spaces)
-    // Ordered chronologically: Newest projects in top row, older projects in bottom row
+    // 4x2 ülker kümesi düzeni (5 ana ülker projesi + 1 sakin alcyone girişi + 2 tamamen boş alan)
+    // yapılış sırasına göre: yeni projeler üst satırda, eskiler alt satırda
     const CLUSTER_MATRIX_SLOTS = [
         { type: 'alcyone' },                             // (0, 0)
-        { type: 'project', id: 'emek-museum' },          // (1, 0) #1 newest
+        { type: 'project', id: 'emek-museum' },          // (1, 0) 1 numara en yeni
         { type: 'project', id: 'the-earthen' },          // (2, 0) #6
         { type: 'project', id: 'you-were-here' },         // (3, 0)
 
-        { type: 'diagram' },                         // (0, 1) Vector Unseen Stars Plate
+        { type: 'diagram' },                         // (0, 1) vektör görünmeyen yıldızlar plakası
         { type: 'project', id: 'stray' },                 // (1, 1) #9
-        { type: 'star', name: 'Atlas & Pleione', spec: 'Parent Stars \u2022 M45' }, // (2, 1) Celestial Star
+        { type: 'star', name: 'Atlas & Pleione', spec: 'Parent Stars \u2022 M45' }, // (2, 1) gök yıldızı
         { type: 'project', id: 'bio-decay' }              // (3, 1) #8
     ];
 
@@ -3302,45 +3302,45 @@ document.addEventListener('DOMContentLoaded', () => {
         { a: 'the-earthen', b: 'bio-decay', label: 'EARTH CYCLES · MATERIAL DECAY', ambient: true },
         { a: 'stray', b: 'you-were-here', label: 'PRESENCE · TRACES · PARTICIPATION', ambient: true }
     ];
-    // 4x5 Spatial Grid on See All Projects
-    // Strictly ordered according to Elif's exact creation chronology:
-    // Newest at the top (Row 0) down to the first made at the bottom (Row 4)
-    // 1. Emek Museum -> 2. Fire Escape Simulation -> 3. You Were Here. -> 4. Bajo La Fresca -> 
-    // 5. Millieu -> 6. The Earthen -> 7. Chronoclines -> 8. Bio-Decay -> 
+    // see all projects'teki 4x5 mekansal grid
+    // benim yaptığım sıraya göre kesin sıralı:
+    // en yeni en üstte (satır 0), ilk yapılan en altta (satır 4)
+    // 1. Emek Museum -> 2. Fire Escape Simulation -> 3. You Were Here. -> 4. Bajo La Fresca ->
+    // 5. Millieu -> 6. The Earthen -> 7. Chronoclines -> 8. Bio-Decay ->
     // 9. Stray -> 10. Ara-Sira -> 11. Wood Weave -> 12. Sprouting Garden
     const ALL_PROJECTS_MATRIX_SLOTS = [
-        // Row 0 (Newest: #1, #2, #3):
-        { type: 'project', id: 'emek-museum' },           // #1 Newest
-        { type: 'star', name: 'Maia', spec: '20 Tauri \u2022 M45' }, // Ülker Star
+        // satır 0 (en yeni: #1, #2, #3):
+        { type: 'project', id: 'emek-museum' },           // #1 en yeni
+        { type: 'star', name: 'Maia', spec: '20 Tauri \u2022 M45' }, // ülker yıldızı
         { type: 'project', id: 'fire-escape-simulation' }, // #2
         { type: 'project', id: 'you-were-here' },          // #3
 
-        // Row 1 (Recent: #4, #5):
-        { type: 'project', id: 'millieu' },               // Col 0 (#5)
-        { type: 'star', name: 'Electra', spec: '17 Tauri \u2022 M45' }, // Ülker Star
-        { type: 'project', id: 'bajo-la-fresca' },        // Col 2 (#4)
-        { type: 'star', name: 'Taygeta', spec: '19 Tauri \u2022 M45' }, // Ülker Star
+        // satır 1 (yakın: #4, #5):
+        { type: 'project', id: 'millieu' },               // sütun 0 (#5)
+        { type: 'star', name: 'Electra', spec: '17 Tauri \u2022 M45' }, // ülker yıldızı
+        { type: 'project', id: 'bajo-la-fresca' },        // sütun 2 (#4)
+        { type: 'star', name: 'Taygeta', spec: '19 Tauri \u2022 M45' }, // ülker yıldızı
 
-        // Row 2 (Middle: #6, #7):
-        { type: 'star', name: 'Alcyone', spec: '\u03B7 Tauri \u2022 Core Star' }, // Ülker Star Core
+        // satır 2 (orta: #6, #7):
+        { type: 'star', name: 'Alcyone', spec: '\u03B7 Tauri \u2022 Core Star' }, // ülker yıldızı çekirdeği
         { type: 'project', id: 'the-earthen' },           // #6
         { type: 'project', id: 'chronoclines' },          // #7
-        { type: 'star', name: 'Merope', spec: '23 Tauri \u2022 M45' }, // Ülker Star
+        { type: 'star', name: 'Merope', spec: '23 Tauri \u2022 M45' }, // ülker yıldızı
 
-        // Row 3 (Earlier: #8, #9):
+        // satır 3 (daha eski: #8, #9):
         { type: 'project', id: 'stray' },                 // #9
-        { type: 'star', name: 'Celaeno', spec: '16 Tauri \u2022 M45' }, // Ülker Star
-        { type: 'star', name: 'Asterope', spec: '21 Tauri \u2022 M45' }, // Ülker Star
+        { type: 'star', name: 'Celaeno', spec: '16 Tauri \u2022 M45' }, // ülker yıldızı
+        { type: 'star', name: 'Asterope', spec: '21 Tauri \u2022 M45' }, // ülker yıldızı
         { type: 'project', id: 'bio-decay' },             // #8
 
-        // Row 4 (Earliest/First Made: #10, #11, #12):
+        // satır 4 (en eski/ilk yapılan: #10, #11, #12):
         { type: 'project', id: 'wood-weave' },            // #11
-        { type: 'star', name: 'Atlas & Pleione', spec: 'Parent Stars \u2022 M45' }, // Ülker Star
+        { type: 'star', name: 'Atlas & Pleione', spec: 'Parent Stars \u2022 M45' }, // ülker yıldızı
         { type: 'project', id: 'ara-sira' },              // #10
-        { type: 'project', id: 'sprouting-garden' }       // #12 First made
+        { type: 'project', id: 'sprouting-garden' }       // #12 ilk yapılan
     ];
 
-    // Curated 1-to-1 thematic relations (preserving exact themes from main/script.js)
+    // seçilmiş birebir tematik bağlar (main/script.js'teki temalar aynen)
     const ALL_PROJECTS_RELATIONS = [
         { a: 'emek-museum', b: 'fire-escape-simulation', label: 'DISASTER IS NEVER NATURAL', ambient: true },
         { a: 'stray', b: 'the-earthen', label: 'CARE · PAUSE · NONHUMAN AGENCY', ambient: true },
@@ -3357,7 +3357,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { a: 'the-earthen', b: 'fire-escape-simulation', label: 'BODILY THRESHOLDS', ambient: false },
         { a: 'fire-escape-simulation', b: 'bio-decay', label: 'TEMPORAL URGENCY', ambient: false }
     ];
-    // Project connection lines turned off exclusively for All Projects section as requested:
+    // istediğim gibi proje bağlantı çizgileri sadece all projects bölümünde kapalı:
     const ENABLE_ALL_PROJECTS_CONNECTIONS = false;
     const activeAllProjectsRelations = ENABLE_ALL_PROJECTS_CONNECTIONS ? ALL_PROJECTS_RELATIONS : [];
 
@@ -3571,7 +3571,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!rects.length) return '';
 
-        // 1. Cluster cells into distinct column bands (based on left coordinate)
+        // 1. hücreleri ayrı sütun bantlarına grupla (sol koordinata göre)
         const colClusters = [];
         const colTolerance = 18;
         rects.forEach(r => {
@@ -3593,7 +3593,7 @@ document.addEventListener('DOMContentLoaded', () => {
             right: c.rights.reduce((a, b) => a + b, 0) / c.rights.length
         }));
 
-        // 2. Cluster cells into distinct row bands (based on top coordinate)
+        // 2. hücreleri ayrı satır bantlarına grupla (üst koordinata göre)
         const rowClusters = [];
         const rowTolerance = 22;
         rects.forEach(r => {
@@ -3613,7 +3613,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bottom: Math.max(...rw.bottoms)
         }));
 
-        // 3. Compute half-gap dimensions
+        // 3. yarım boşluk ölçülerini hesapla
         let totalGapX = 0;
         for (let i = 0; i < cols.length - 1; i++) {
             totalGapX += (cols[i + 1].left - cols[i].right);
@@ -3626,7 +3626,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const halfGapY = rows.length > 1 ? (totalGapY / (rows.length - 1) / 2) : 20;
 
-        // 4. Calculate vertical line X positions (outer bounds + internal column dividers)
+        // 4. dikey çizgilerin x konumlarını hesapla (dış sınırlar + iç sütun ayırıcılar)
         const vLines = [];
         vLines.push(cols[0].left - halfGapX);
         for (let i = 0; i < cols.length - 1; i++) {
@@ -3634,7 +3634,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         vLines.push(cols[cols.length - 1].right + halfGapX);
 
-        // 5. Calculate horizontal line Y positions (outer bounds + internal row dividers)
+        // 5. yatay çizgilerin y konumlarını hesapla (dış sınırlar + iç satır ayırıcılar)
         const hLines = [];
         hLines.push(rows[0].top - halfGapY);
         for (let j = 0; j < rows.length - 1; j++) {
@@ -3650,17 +3650,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let svgMarkup = '<g class="matrix-arch-grid-group">';
 
-        // Continuous Vertical lines
+        // kesintisiz dikey çizgiler
         vLines.forEach(x => {
             svgMarkup += `<line x1="${x.toFixed(1)}" y1="${(minY - overshoot).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(maxY + overshoot).toFixed(1)}" class="matrix-arch-grid-line" />`;
         });
 
-        // Continuous Horizontal lines
+        // kesintisiz yatay çizgiler
         hLines.forEach(y => {
             svgMarkup += `<line x1="${(minX - overshoot).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(maxX + overshoot).toFixed(1)}" y2="${y.toFixed(1)}" class="matrix-arch-grid-line" />`;
         });
 
-        // Quiet celestial registration dots at every intersection
+        // her kesişimde sakin küçük hizalama noktaları
         vLines.forEach(x => {
             hLines.forEach(y => {
                 svgMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.35" class="matrix-arch-dot" />`;
@@ -3687,7 +3687,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hhTop = cardInfo.imgH / 2 + 1;
         const hhBottom = cardInfo.fullBottom - cardInfo.imgCy + 3;
 
-        // If target is predominantly below (dy > 0 and steep downward):
+        // hedef çoğunlukla aşağıdaysa (dy > 0 ve dik aşağı):
         if (dy > 0 && Math.abs(dy) >= Math.abs(dx) * 0.7) {
             const x = cx + dx * (hhBottom / dy);
             return {
@@ -3696,7 +3696,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         }
 
-        // If target is predominantly above (dy < 0 and steep upward):
+        // hedef çoğunlukla yukarıdaysa (dy < 0 ve dik yukarı):
         if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 0.7) {
             const x = cx + dx * (-hhTop / dy);
             return {
@@ -3705,7 +3705,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         }
 
-        // Horizontal connections: exit from left or right edge of image box
+        // yatay bağlantılar: görsel kutusunun sol ya da sağ kenarından çık
         if (dx > 0) {
             const y = cy + dy * (hw / dx);
             return {
@@ -3767,20 +3767,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const isHighlighted = isHoverConnected;
             const isDimmed = (hoveredId && !isHoverConnected) || (activeFilterSet && !inFilter);
 
-            // Calculate clean border exit points
+            // temiz kenar çıkış noktalarını hesapla
             const startPt = getCardAnchorPoint(cA, cB.imgCx, cB.imgCy);
             const endPt = getCardAnchorPoint(cB, cA.imgCx, cA.imgCy);
 
             if (!isHighlighted) {
                 if (isFilterConnected) {
-                    // Filter tag active: show as subtle dotted background line (NO automatic badge!)
+                    // filtre etiketi aktif: hafif noktalı arka plan çizgisi olarak göster (otomatik rozet YOK!)
                     bgHtml += `
                         <line x1="${startPt.x.toFixed(1)}" y1="${startPt.y.toFixed(1)}"
                               x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}"
                               class="matrix-svg-line-filter-dotted" />
                     `;
                 } else if (rel.ambient && !isDimmed && !activeFilterSet) {
-                    // Resting ambient line in full matrix
+                    // tam matriste duran ambiyans çizgisi
                     bgHtml += `
                         <line x1="${startPt.x.toFixed(1)}" y1="${startPt.y.toFixed(1)}"
                               x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}"
@@ -3788,7 +3788,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
                 }
             } else {
-                // Hovered: glowing foreground line + anchor dots
+                // hover'da: parlayan ön çizgi + çapa noktaları
                 fgLinesHtml += `
                     <line x1="${startPt.x.toFixed(1)}" y1="${startPt.y.toFixed(1)}"
                           x2="${endPt.x.toFixed(1)}" y2="${endPt.y.toFixed(1)}"
@@ -3801,7 +3801,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
 
                 if (rel.label) {
-                    // Position connection slip cleanly ON the connected partner project
+                    // bağlantı kağıdını bağlı partner projenin TAM ÜSTÜNE koy
                     const partner = (rel.a === hoveredId) ? cB : cA;
                     activeLabels.push({
                         x: partner.imgCx,
@@ -3814,7 +3814,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // De-duplicate / de-overlap multiple active label badges
+        // aktif birden fazla etiket rozetini tekrarsız / üst üste binmeden yap
         for (let i = 0; i < activeLabels.length; i++) {
             for (let j = 0; j < i; j++) {
                 const a = activeLabels[i];
@@ -3873,7 +3873,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         t.classList.toggle('is-matrix-dim', !connectedIds.has(tId));
                     });
                 } else {
-                    // When connections are disabled: calm focus on hovered card only, no other cards dimmed
+                    // bağlantılar kapalıyken: sadece hover'lanan karta sakin odak, diğer kartlar sönmüyor
                     tiles.forEach(t => {
                         const tId = t.getAttribute('data-proj-id');
                         if (activeFilterSet && !activeFilterSet.has(tId)) {
@@ -3915,7 +3915,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (activeDiscipline === 'ulker-cluster') {
                 if (p.isCluster) matched.add(p.id);
             } else if (p.disciplines && p.disciplines.includes(activeDiscipline)) {
-                // Bio-Decay is never in Editorial Design
+                // bio-decay asla editorial design'da değil
                 if (activeDiscipline === 'Editorial Design' && p.id === 'bio-decay') return;
                 matched.add(p.id);
             }
@@ -3934,7 +3934,7 @@ document.addEventListener('DOMContentLoaded', () => {
         allGridEl.classList.remove('is-hovering-matrix');
         const tiles = Array.from(allGridEl.querySelectorAll('.sq-project-tile'));
 
-        // 1. FIRST: Record bounding rects of all visible tiles before layout change
+        // 1. ÖNCE: layout değişmeden görünen bütün kutuların sınırlarını kaydet
         const firstRects = new Map();
         tiles.forEach(tile => {
             const r = tile.getBoundingClientRect();
@@ -3943,7 +3943,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 2. APPLY DOM CLASSES (Packs matching tiles up to the top and hides voids/non-matches)
+        // 2. DOM CLASS'LARINI UYGULA (uyan kutuları yukarı topluyor, boşlukları/uymayanları gizliyor)
         allGridEl.classList.toggle('has-active-filter', !!filterSet);
         tiles.forEach(tile => {
             const id = tile.getAttribute('data-proj-id');
@@ -3957,7 +3957,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 3. LAST: Record new bounding rects of all visible matching tiles
+        // 3. SON: uyan görünür kutuların yeni sınırlarını kaydet
         const lastRects = new Map();
         tiles.forEach(tile => {
             const r = tile.getBoundingClientRect();
@@ -3966,7 +3966,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 4. INVERT & PLAY: Smooth FLIP slide animation
+        // 4. TERS ÇEVİR & OYNAT: yumuşak FLIP kayma animasyonu
         tiles.forEach(tile => {
             const first = firstRects.get(tile);
             const last = lastRects.get(tile);
@@ -3978,7 +3978,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tile.style.transform = `translate(${dx}px, ${dy}px)`;
                 tile.style.transition = 'none';
 
-                // Force layout reflow
+                // layout reflow zorla
                 void tile.offsetWidth;
 
                 tile.style.transition = 'transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease';
@@ -3989,7 +3989,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Track and redraw SVG lines during and after the slide animation
+        // kayma animasyonu sırasında ve sonrasında svg çizgilerini takip edip yeniden çiz
         const startTime = performance.now();
         const duration = 460;
         function updateStep(now) {

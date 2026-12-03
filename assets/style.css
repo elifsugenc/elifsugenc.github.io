@@ -741,7 +741,7 @@ a:focus-visible {
     }
 }
 
-/* Portfolio navigation and centered introduction */
+/* site menüsü ve ortalanmış giriş */
 .header-mark {
     font: 700 1.4rem Georgia, serif;
     letter-spacing: -.09em
@@ -943,7 +943,7 @@ a:focus-visible {
     }
 }
 
-/* Projects constellation */
+/* proje takımyıldızı */
 .eye-page {
     min-height: calc(100svh - 86px);
     position: relative;
@@ -1591,7 +1591,7 @@ a:focus-visible {
     }
 }
 
-/* GitHub Pages edition */
+/* github pages sürümü */
 .logo-slot img {
     width: 100%;
     height: 100%;
@@ -1711,7 +1711,7 @@ a:focus-visible {
   margin-inline: auto;
 }
 
-/* Interactive skin grid canvas */
+/* etkileşimli deri ızgarası canvas'ı */
 #skin-grid-canvas {
   position: fixed;
   top: 0;
@@ -1721,8 +1721,8 @@ a:focus-visible {
   pointer-events: none;
   z-index: 9999;
 }
-/* Dynamic Projects Categories */
-/* Dynamic Mode Carousel */
+/* dinamik proje kategorileri */
+/* dinamik mod karuseli */
 .mode-carousel {
   position: absolute;
   top: 4%;
@@ -1819,7 +1819,7 @@ a:focus-visible {
 }
 
 /* ========================================================
-   ABOUT PAGE — CURRICULUM VITAE & PDF VIEWER
+   ABOUT SAYFASI — CV & PDF GÖRÜNTÜLEYİCİ
    ======================================================== */
 .about-cv {
     border-top: 1px solid #e0e0e0;
@@ -1952,7 +1952,7 @@ a:focus-visible {
     display: inline-block;
 }
 
-/* PDF Window & Frame */
+/* pdf penceresi & çerçevesi */
 .cv-pdf-block {
     margin-bottom: 60px;
     padding-top: 50px;
@@ -2096,7 +2096,7 @@ a:focus-visible {
     align-items: center;
 }
 
-/* Structured Details Section */
+/* detaylı bilgiler bölümü */
 .cv-details-block {
     margin-bottom: 70px;
 }
@@ -2153,7 +2153,7 @@ a:focus-visible {
     border-bottom: 1px solid #ececec;
 }
 
-/* Timeline Items */
+/* zaman çizelgesi maddeleri */
 .cv-timeline {
     display: flex;
     flex-direction: column;
@@ -2249,7 +2249,7 @@ a:focus-visible {
     color: #171717;
 }
 
-/* Awards List */
+/* ödüller listesi */
 .cv-awards-list {
     display: flex;
     flex-direction: column;
@@ -2288,7 +2288,7 @@ a:focus-visible {
     margin: 0;
 }
 
-/* Skills Grid */
+/* yetenekler ızgarası */
 .cv-skills-grid {
     display: flex;
     flex-wrap: wrap;
@@ -2314,7 +2314,7 @@ a:focus-visible {
     border-color: #171717;
 }
 
-/* Languages */
+/* diller */
 .cv-lang-list {
     display: flex;
     flex-direction: column;
@@ -2349,7 +2349,7 @@ a:focus-visible {
     color: #171717;
 }
 
-/* Contact Links */
+/* iletişim linkleri */
 .cv-contact-list {
     display: flex;
     flex-direction: column;
@@ -2384,7 +2384,7 @@ a:focus-visible {
     letter-spacing: 0.05em;
 }
 
-/* Responsive adjustments */
+/* ekran boyutuna göre ayarlar */
 @media(max-width: 900px) {
     .cv-grid {
         grid-template-columns: 1fr;
@@ -2437,7 +2437,7 @@ a:focus-visible {
     }
 }
 
-/* BY YEAR SECTION */
+/* YILLARA GÖRE BÖLÜMÜ */
 .by-year-section {
     padding: 100px var(--site-gutter) 120px;
 }
@@ -2537,7 +2537,7 @@ a:focus-visible {
     }
 }
 
-/* Typographic Poster Styles for Selected Projects */
+/* seçili projeler için tipografik afiş stilleri */
 .typo-poster {
     container-type: inline-size;
     position: relative;
@@ -2579,7 +2579,7 @@ a:focus-visible {
 .lists-wrapper .by-year-grid { margin: 0; }
 
 
-/* Project Filter Bar */
+/* proje filtre çubuğu */
 .project-filters {
     display: flex;
     flex-direction: row;
@@ -2646,7 +2646,7 @@ a:focus-visible {
     font-size: 0.85rem;
     font-weight: bold;
     margin-bottom: 8px;
-    margin-top: 5px; /* balance height with images */
+    margin-top: 5px; /* görsellerle boyu dengeli olsun */
 }
 
 .filter-item span {
@@ -2673,9 +2673,9 @@ a:focus-visible {
         font-size: 0.65rem;
     }
 }
-/* Project Tags Hover Effect */
+/* proje etiketleri hover efekti */
 .project-tags {
-    gap: 20px !important; /* give a bit more breathing room for labels */
+    gap: 20px !important; /* etiketlere biraz daha nefes alanı */
     margin-bottom: 25px !important;
 }
 .tag-wrapper {
@@ -2721,7 +2721,7 @@ a:focus-visible {
     transform: translateX(-50%) translateY(5px);
 }
 
-/* Project Bars (Selected Works on Main Page) */
+/* proje şeritleri (ana sayfadaki seçili işler) */
 .project-bars {
     display: flex;
     flex-direction: column;
@@ -2789,7 +2789,7 @@ a:focus-visible {
     .pb-title { font-size: clamp(2rem, 8vw, 3rem); }
 }
 
-/* Marquee for project bars */
+/* proje şeritleri için kayan yazı */
 .pb-marquee {
     position: absolute;
     top: 50%;
@@ -2821,7 +2821,7 @@ a:focus-visible {
     left: 0;
     width: 100%;
     height: 100%;
-    background: #000; /* or any dark color */
+    background: #000; /* ya da herhangi koyu bir renk */
     color: #fff;
     mix-blend-mode: multiply;
     transform: translateY(-100%);
@@ -2829,5 +2829,5 @@ a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: none; /* Let hover trigger on the parent easily */
+    pointer-events: none; /* hover üst elemanda kolayca tetiklensin */
 }

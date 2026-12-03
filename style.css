@@ -3,12 +3,12 @@ html {
 }
 
 :root {
-    --bg-color: #ffffff; /* Clean architectural white */
-    --folder-bg: #ffffff; /* Crisp white paper */
-    --folder-border: 1px solid #d4d4ce; /* Hairline drafting border */
-    --text-color: #111111; /* Architectural ink black */
-    --text-muted: #52525b; /* Warm graphite */
-    --accent-color: #1a365d; /* Prussian architectural ink */
+    --bg-color: #ffffff; /* temiz mimari beyaz */
+    --folder-bg: #ffffff; /* net beyaz kağıt */
+    --folder-border: 1px solid #d4d4ce; /* ince çizim kenarı */
+    --text-color: #111111; /* mimari mürekkep siyahı */
+    --text-muted: #52525b; /* sıcak grafit */
+    --accent-color: #1a365d; /* prusya mimari mürekkebi */
     --accent-glow: rgba(26, 54, 93, 0.14);
     --font-primary: 'Space Grotesk', sans-serif;
     --nav-height: 52px;
@@ -51,20 +51,20 @@ html {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    cursor: none !important; /* Force hide default cursor even on buttons */
+    cursor: none !important; /* varsayılan imleci butonlarda bile zorla gizle */
 }
 
-/* Custom Cursor Styles */
+/* özel imleç stilleri */
 #cursor-wrapper {
     position: fixed;
     top: 0;
     left: 0;
-    pointer-events: none !important; /* So it doesn't block clicks */
-    z-index: 2147483647 !important; /* Always render on top of every modal and overlay */
+    pointer-events: none !important; /* tıkları engellemesin diye */
+    z-index: 2147483647 !important; /* her modal'ın ve katmanın hep üstünde çizilsin */
     transform: translate(-50%, -50%);
     width: 0;
     height: 0;
-    will-change: transform; /* Hardware GPU layer */
+    will-change: transform; /* donanım gpu katmanı */
 }
 
 #custom-cursor {
@@ -136,7 +136,7 @@ html {
     -webkit-user-select: none !important;
 }
 
-/* Image hover state: Solid architectural blue dot slightly enlarged with gentle glow (NO question mark, NO ring) */
+/* görsel hover'ı: dolu mimari mavi nokta biraz büyüyor, hafif parıltıyla (soru işareti YOK, halka YOK) */
 #custom-cursor.cursor-img-hover {
     width: 22px !important;
     height: 22px !important;
@@ -170,11 +170,11 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    overflow: hidden; /* Avoid double scrollbars, handle scrolling in folder */
+    overflow: hidden; /* çift scrollbar olmasın, scroll klasörün içinde */
 }
 
 
-/* Typography */
+/* tipografi */
 h1, h2, h3 {
     font-weight: 500;
     text-transform: uppercase;
@@ -191,7 +191,7 @@ a:hover {
     color: var(--accent-color);
 }
 
-/* Folder Container */
+/* klasör kutusu */
 .folder-container {
     width: 90vw;
     height: 85vh;
@@ -199,16 +199,16 @@ a:hover {
     display: flex;
     flex-direction: column;
     position: relative;
-    /* Subtle architectural physical shadow */
+    /* hafif mimari fiziksel gölge */
     filter: drop-shadow(10px 10px 0px rgba(0,0,0,0.06));
 }
 
-/* Tabs */
+/* sekmeler */
 .folder-tabs {
     display: flex;
     align-items: flex-end;
-    margin-left: 40px; /* Deeper indent for physical feel */
-    gap: -15px; /* Overlapping tabs like physical paper! */
+    margin-left: 40px; /* daha derin girinti, fiziksel hissi için */
+    gap: -15px; /* gerçek kağıt gibi üst üste binen sekmeler! */
     overflow-x: auto;
     overflow-y: hidden;
     min-height: 65px; 
@@ -221,10 +221,10 @@ a:hover {
 }
 
 .tab-button {
-    background-color: #d8e2eb; /* Slightly darker paper texture */
-    border: 1px solid rgba(26,54,93,0.15); /* Soft border */
+    background-color: #d8e2eb; /* biraz daha koyu kağıt dokusu */
+    border: 1px solid rgba(26,54,93,0.15); /* yumuşak kenar */
     border-bottom: none;
-    border-radius: 16px 16px 0 0; /* Elegant rounded physical corners */
+    border-radius: 16px 16px 0 0; /* zarif yuvarlak fiziksel köşeler */
     cursor: pointer;
     font-family: var(--font-primary);
     font-weight: 500;
@@ -237,34 +237,34 @@ a:hover {
     justify-content: center;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     height: 45px; 
-    padding: 0 45px; /* Wide padding for overlap */
-    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.03); /* Inner shadow for depth */
-    z-index: 1; /* Inactive tabs sit behind */
+    padding: 0 45px; /* üst üste binme için geniş padding */
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.03); /* derinlik için iç gölge */
+    z-index: 1; /* aktif olmayan sekmeler arkada */
 }
 
 .tab-button:hover {
     background-color: #e2ebf3;
     color: var(--text-color);
-    height: 52px; /* Lift slightly */
-    z-index: 2; /* Bring above inactive siblings */
+    height: 52px; /* biraz kalksın */
+    z-index: 2; /* aktif olmayan kardeşlerin üstüne çık */
 }
 
-/* Active Tab Styles */
+/* aktif sekme stilleri */
 .tab-button.active {
-    background-color: var(--folder-bg); /* Pure white/bg */
+    background-color: var(--folder-bg); /* düz beyaz/arka plan */
     border: 1px solid rgba(26,54,93,0.15);
     border-bottom: none;
     color: var(--accent-color); 
     font-weight: 600;
-    height: 60px; /* Prominent height */
-    box-shadow: 0 -4px 15px rgba(0,0,0,0.04); /* Casts shadow on others */
-    z-index: 3; /* Always on top */
+    height: 60px; /* belirgin yükseklik */
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.04); /* diğerlerinin üstüne gölge düşürüyor */
+    z-index: 3; /* hep en üstte */
 }
 
 .tab-button.active::after {
     content: '';
     position: absolute;
-    bottom: -2px; /* Mask the folder body top border */
+    bottom: -2px; /* klasör gövdesinin üst kenarını maskele */
     left: 0;
     right: 0;
     height: 4px;
@@ -272,14 +272,14 @@ a:hover {
     z-index: 10;
 }
 
-/* Unique Floating Pill Style for ABOUT */
+/* ABOUT için kendine has yüzen hap stili */
 .tab-about-special {
-    border-radius: 50px !important; /* Full capsule/pill shape */
+    border-radius: 50px !important; /* tam kapsül/hap şekli */
     border: 1px solid var(--accent-color) !important;
     background-color: transparent !important;
     color: var(--accent-color) !important;
-    height: 36px !important; /* Thinner than other tabs */
-    margin-bottom: 12px !important; /* Float slightly above the folder */
+    height: 36px !important; /* diğer sekmelerden ince */
+    margin-bottom: 12px !important; /* klasörün biraz üstünde yüzsün */
     box-shadow: none !important;
     padding: 0 24px !important;
     font-weight: 600 !important;
@@ -295,15 +295,15 @@ a:hover {
 .tab-about-special.active {
     background-color: var(--accent-color) !important;
     color: var(--folder-bg) !important;
-    height: 36px !important; /* Doesn't stretch down */
+    height: 36px !important; /* aşağı uzamıyor */
     box-shadow: 0 4px 15px rgba(37,99,235,0.3) !important;
 }
 
 .tab-about-special.active::after {
-    display: none !important; /* Remove the mask that blends it with folder */
+    display: none !important; /* onu klasörle kaynaştıran maskeyi kaldır */
 }
 
-/* Folder Body */
+/* klasör gövdesi */
 .folder-body {
     flex-grow: 1;
     background-color: var(--folder-bg);
@@ -313,16 +313,16 @@ a:hover {
     overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
-    /* Soft internal shadow */
+    /* yumuşak iç gölge */
     box-shadow: inset 0 0 100px rgba(0,0,0,0.02);
 }
 
-/* Content Areas */
+/* içerik alanları */
 .tab-content {
     display: none;
     min-height: 100%;
     height: auto;
-    padding: 60px 60px 120px 60px; /* Exta padding at the bottom */
+    padding: 60px 60px 120px 60px; /* altta ekstra padding */
     animation: fadeIn 0.4s ease-out forwards;
     opacity: 0;
 }
@@ -336,7 +336,7 @@ a:hover {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-/* --- MAIN TAB --- */
+/* --- ANA SEKME --- */
 .main-intro-wrapper {
     display: flex;
     flex-direction: column;
@@ -363,7 +363,7 @@ a:hover {
 .accent-dot {
     color: var(--accent-color);
 }
-/* Mini Approach Diagram */
+/* mini yaklaşım diyagramı */
 .mini-diagram-container {
     margin-top: 50px;
     padding-top: 50px;
@@ -425,10 +425,10 @@ a:hover {
 }
 
 /* =========================================================
-   HOME: SELECTED WORKS CONSTELLATION OVERVIEW
+   ANA SAYFA: SEÇİLİ İŞLER TAKIMYILDIZ GENEL BAKIŞ
    ========================================================= */
 /* =========================================================
-   HOME: ARCHITECTURAL SELECTED WORKS // CURATED SPATIAL SHOWCASE
+   ANA SAYFA: MİMARİ SEÇİLİ İŞLER // SEÇİLMİŞ MEKANSAL VİTRİN
    ========================================================= */
 .home-selected-quad {
     margin-top: 25px;
@@ -442,7 +442,7 @@ a:hover {
     box-sizing: border-box;
 }
 
-/* Header */
+/* başlık */
 .hq-header {
     width: 100%;
     margin-bottom: 24px;
@@ -512,10 +512,10 @@ a:hover {
 }
 
 /* =========================================================
-   HOME: SELECTED CONSTELLATION (TAKIM YILDIZI) & CONTROLS
+   ANA SAYFA: SEÇİLİ TAKIMYILDIZ & KONTROLLER
    ========================================================= */
 
-/* View Controls Bar */
+/* görünüm kontrol çubuğu */
 .hq-view-controls {
     width: 100%;
     display: flex;
@@ -602,7 +602,7 @@ a:hover {
 }
 
 /* =========================================================
-   1. PLEIADES / M45 -> CONSTELLATION OBSERVATORY UNIVERSE STAGE
+   1. ÜLKER / M45 -> TAKIMYILDIZ GÖZLEMEVİ EVREN SAHNESİ
    ========================================================= */
 .pleiades-observatory-stage {
     position: relative;
@@ -620,7 +620,7 @@ a:hover {
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Background Universe Atmosphere: Subtle Luminous Blue Ambient Wash */
+/* arka plan evren atmosferi: hafif parlak mavi ambiyans */
 .pleiades-nebula-layer {
     position: absolute;
     inset: -8%;
@@ -642,7 +642,7 @@ a:hover {
     100% { transform: scale(0.98) translate(-8px, 10px); }
 }
 
-/* Fine Digital Grain / Noise (Lightweight GPU-friendly raster pattern) */
+/* ince dijital gren / noise (hafif, gpu dostu raster desen) */
 .pleiades-grain-layer {
     position: absolute;
     inset: 0;
@@ -652,7 +652,7 @@ a:hover {
     opacity: 0.4;
 }
 
-/* Fine Architectural Drafting Grid */
+/* ince mimari çizim gridi */
 .pleiades-grid-layer {
     position: absolute;
     inset: 0;
@@ -664,7 +664,7 @@ a:hover {
     z-index: 2;
 }
 
-/* Astronomical Coordinate References */
+/* astronomik koordinat referansları */
 .pleiades-coord-tag {
     position: absolute;
     font-family: monospace;
@@ -682,7 +682,7 @@ a:hover {
 .pct-bl { bottom: 16px; left: 20px; }
 .pct-br { bottom: 16px; right: 20px; text-align: right; }
 
-/* Astronomical Inscription / Observation Note (Cluster State) - Sits cleanly above the action button */
+/* astronomik yazıt / gözlem notu (küme durumu) - butonun hemen üstünde temizce duruyor */
 .cluster-astronomy-inscription {
     position: absolute;
     bottom: 74px;
@@ -725,7 +725,7 @@ a:hover {
     }
 }
 
-/* Observatory Top Bar */
+/* gözlemevi üst çubuğu */
 .pleiades-top-bar {
     position: absolute;
     top: 14px;
@@ -774,7 +774,7 @@ a:hover {
     text-transform: uppercase;
 }
 
-/* Primary Transition Affordance Button */
+/* ana geçiş butonu */
 .cluster-transition-btn,
 .hq-cluster-toggle-pill {
     display: inline-flex;
@@ -818,7 +818,7 @@ a:hover {
     transform: rotate(45deg);
 }
 
-/* Mount Container for stage */
+/* sahne için kutu */
 .pleiades-stage-mount {
     position: absolute;
     inset: 0;
@@ -827,7 +827,7 @@ a:hover {
     z-index: 10;
 }
 
-/* Cluster Star Visual Elements (Pleiades Asterism Representation) */
+/* küme yıldızı görselleri (ülker yıldız grubu temsili) */
 .cluster-star-visual {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -895,7 +895,7 @@ a:hover {
     color: #ffffff;
 }
 
-/* Dual Editorial & Astronomical Label Block for Cluster Stars */
+/* küme yıldızları için editoryal & astronomik ikili etiket bloğu */
 .cs-caption-block {
     position: absolute;
     top: calc(100% + 10px);
@@ -917,7 +917,7 @@ a:hover {
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color: #0f172a; /* Deep charcoal navy - Maximum High Contrast */
+    color: #0f172a; /* koyu kömür lacivert - en yüksek kontrast */
     text-transform: uppercase;
     text-shadow: none;
 }
@@ -927,13 +927,13 @@ a:hover {
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: #2563eb; /* Vibrant architectural blue */
+    color: #2563eb; /* canlı mimari mavi */
     opacity: 1;
     text-transform: uppercase;
     text-shadow: none;
 }
 
-/* Legacy .cs-caption fallback */
+/* eski .cs-caption yedeği */
 .cs-caption {
     position: absolute;
     top: calc(100% + 5px);
@@ -967,7 +967,7 @@ a:hover {
     transform: translateX(-50%) translateY(2px);
 }
 
-/* Minimal Editorial Star Identity Pill (Reveals on Hover in Cluster State) */
+/* sade editoryal yıldız kimlik hapı (küme durumunda hover'da çıkıyor) */
 .cluster-star-pill {
     position: absolute;
     bottom: calc(100% + 14px);
@@ -1038,8 +1038,8 @@ a:hover {
     box-shadow: 0 16px 40px rgba(2, 6, 23, 0.85), 0 0 24px rgba(56, 189, 248, 0.4);
 }
 
-/* Subtle Merope (The 7th Sister) Styling */
-/* Subtle Merope (The 7th Sister) Styling */
+/* hafif merope (7. kardeş) stili */
+/* hafif merope (7. kardeş) stili */
 .merope-star {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -1105,7 +1105,7 @@ a:hover {
     border-color: #2563eb;
 }
 
-/* State-Dependent Visibility & Pointer Events */
+/* duruma göre görünürlük & pointer olayları */
 .pleiades-observatory-stage[data-state="cluster"] .cluster-star-visual,
 .pleiades-observatory-stage[data-state="cluster"] .merope-star {
     opacity: 1;
@@ -1157,12 +1157,12 @@ a:hover {
 }
 
 /* ============================================================
-   CELESTIAL STAR GRAIN -> PROJECT SPHERE MORPHING SYSTEM
-   Projects emerge slowly as tiny sparkling star grains (scale ~0.08),
-   gracefully expanding & blossoming into full 66px project spheres.
+   YILDIZ TANESİ -> PROJE KÜRESİ DÖNÜŞÜM SİSTEMİ
+   projeler minik parlayan yıldız taneleri olarak yavaşça çıkıyor (ölçek ~0.08),
+   zarifçe büyüyüp 66px'lik proje kürelerine açılıyor.
    ============================================================ */
 
-/* 1. Base Star Particle Glow Pseudo-element on .node-visual */
+/* 1. .node-visual'da temel yıldız parçacığı parıltısı pseudo-element'i */
 .node-visual::after {
     content: '';
     position: absolute;
@@ -1175,16 +1175,16 @@ a:hover {
     z-index: 5;
 }
 
-/* 2. State Choreography:
-   A) GROUP 1: THE 5 EXISTING CLUSTER STARS (.is-cluster-star)
-      Directly morph from their Pleiades star shapes into project photo spheres
-   B) GROUP 2: THE 7 CONSTELLATION-ONLY NODES (:not(.is-cluster-star))
-      Arrive glowing from tiny star seeds ("parlayarak gelsin")
+/* 2. duruma göre koreografi:
+   A) GRUP 1: VAR OLAN 5 KÜME YILDIZI (.is-cluster-star)
+      ülker yıldız şekillerinden direkt proje fotoğraf kürelerine dönüşüyor
+   B) GRUP 2: SADECE TAKIMYILDIZDA OLAN 7 DÜĞÜM (:not(.is-cluster-star))
+      minik yıldız tohumlarından parlayarak geliyor ("parlayarak gelsin")
 */
 
-/* --- GROUP 1: THE 5 CLUSTER STARS IN CLUSTER STATE ---
-   - .cluster-star-visual is fully active & visible (36px core + golden ✦ + spinning rings + caption)
-   - .node-visual rests underneath at exact matching core size (scale 0.55 = 36px) */
+/* --- GRUP 1: KÜME DURUMUNDA 5 KÜME YILDIZI ---
+   - .cluster-star-visual tamamen aktif & görünür (36px çekirdek + altın ✦ + dönen halkalar + açıklama)
+   - .node-visual altta tam aynı çekirdek boyunda duruyor (scale 0.55 = 36px) */
 .pleiades-observatory-stage[data-state="cluster"] .constellation-node.is-cluster-star .cluster-star-visual {
     opacity: 1 !important;
     visibility: visible !important;
@@ -1221,7 +1221,7 @@ a:hover {
 
 .pleiades-observatory-stage[data-state="cluster"] .constellation-node.is-cluster-star .node-visual {
     opacity: 0 !important;
-    transform: translate(-50%, -50%) scale(0.55) !important; /* 36px exact match to .cs-core */
+    transform: translate(-50%, -50%) scale(0.55) !important; /* .cs-core ile birebir 36px */
     background: #ffffff !important;
     border: 2px solid #2563eb !important;
     box-shadow: 0 0 20px rgba(37, 99, 235, 0.6), 0 0 40px rgba(29, 78, 216, 0.35) !important;
@@ -1250,9 +1250,9 @@ a:hover {
 }
 
 
-/* --- GROUP 1: THE 5 CLUSTER STARS IN CONSTELLATION STATE (SEAMLESS MORPH) ---
-   - The 36px star shape expands directly into the 66px project sphere
-   - The golden ✦ star icon dissolves while the project photo emerges */
+/* --- GRUP 1: TAKIMYILDIZ DURUMUNDA 5 KÜME YILDIZI (KESİNTİSİZ DÖNÜŞÜM) ---
+   - 36px yıldız şekli direkt 66px proje küresine büyüyor
+   - altın ✦ yıldız ikonu eriyor, proje fotoğrafı beliriyor */
 .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-cluster-star .cluster-star-visual {
     opacity: 0 !important;
     visibility: hidden !important;
@@ -1321,9 +1321,9 @@ a:hover {
 }
 
 
-/* --- GROUP 2: THE 7 CONSTELLATION-ONLY NODES (:not(.is-cluster-star)) ---
-   - In Cluster State: dormant star seeds (scale 0.08, opacity 0)
-   - In Constellation State: arrive glowing from tiny seeds into 66px spheres ("parlayarak gelsin") */
+/* --- GRUP 2: SADECE TAKIMYILDIZDA OLAN 7 DÜĞÜM (:not(.is-cluster-star)) ---
+   - küme durumunda: uyuyan yıldız tohumları (scale 0.08, opacity 0)
+   - takımyıldız durumunda: minik tohumlardan 66px kürelere parlayarak geliyor ("parlayarak gelsin") */
 .pleiades-observatory-stage[data-state="cluster"] .constellation-node:not(.is-cluster-star) {
     opacity: 0 !important;
     pointer-events: none !important;
@@ -1405,7 +1405,7 @@ a:hover {
 }
 
 
-/* --- ALCYONE (CENTER) & MEROPE (THE HIDDEN SISTER -> DESIGN APPROACH) TRANSITIONS --- */
+/* --- ALCYONE (MERKEZ) & MEROPE (GİZLİ KARDEŞ -> TASARIM YAKLAŞIMI) GEÇİŞLERİ --- */
 .pleiades-observatory-stage .merope-star {
     opacity: 1 !important;
     visibility: visible !important;
@@ -1427,7 +1427,7 @@ a:hover {
     transition: opacity 0.7s ease 0.4s, transform 0.7s ease 0.4s !important;
 }
 
-/* Smooth GPU-Accelerated Glide Transitions (2.6s Elegant Easing) */
+/* yumuşak gpu hızlandırmalı kayma geçişleri (2.6 sn zarif easing) */
 .pleiades-observatory-stage .constellation-node,
 .pleiades-observatory-stage .cluster-brand-node,
 .pleiades-observatory-stage .constellation-center,
@@ -1442,7 +1442,7 @@ a:hover {
     will-change: left, top, transform;
 }
 
-/* Conceptual Corner Vertices in Cluster State */
+/* küme durumunda kavramsal köşeler */
 .pleiades-observatory-stage[data-state="cluster"] .c-corner-node {
     opacity: 0 !important;
     pointer-events: none !important;
@@ -1450,7 +1450,7 @@ a:hover {
     transition: opacity 1.2s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Conceptual Corner Vertices in Constellation State */
+/* takımyıldız durumunda kavramsal köşeler */
 .pleiades-observatory-stage[data-state="constellation"] .c-corner-node {
     opacity: 1 !important;
     pointer-events: auto !important;
@@ -1459,7 +1459,7 @@ a:hover {
                 transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
 }
 
-/* SVG Linework in Cluster State */
+/* küme durumunda svg çizgileri */
 .pleiades-observatory-stage[data-state="cluster"] .constellation-svg polygon,
 .pleiades-observatory-stage[data-state="cluster"] .constellation-svg line,
 .pleiades-observatory-stage[data-state="cluster"] .constellation-svg path,
@@ -1469,7 +1469,7 @@ a:hover {
     transition: opacity 1.0s ease;
 }
 
-/* SVG Linework in Constellation State: smoothly synchronizes with star arrival */
+/* takımyıldız durumunda svg çizgileri: yıldızların gelişiyle yumuşakça senkron */
 .pleiades-observatory-stage[data-state="constellation"] .constellation-svg polygon,
 .pleiades-observatory-stage[data-state="constellation"] .constellation-svg line,
 .pleiades-observatory-stage[data-state="constellation"] .constellation-svg path,
@@ -1477,7 +1477,7 @@ a:hover {
     transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
 }
 
-/* Section 06: Vertex Hover Emphasis */
+/* bölüm 06: köşe hover vurgusu */
 .pleiades-observatory-stage.is-vertex-hovered .constellation-node.is-dimmed {
     opacity: 0.18 !important;
     filter: grayscale(85%) contrast(85%) !important;
@@ -1507,13 +1507,13 @@ a:hover {
 }
 
 /* =========================================================
-   THE HIDDEN SISTER (MEROPE) INFORMATIONAL PANEL
-   Ultra-minimal, architectural editorial layout:
-   - Pure paper white background (#ffffff)
-   - Flat, sharp, 0px border-radius (zero rounded pills/cards)
-   - Crisp 1px hairlines (#0f172a and #e2e8f0)
-   - Calm, legible typography with generous whitespace
-   - Simple flat action buttons
+   GİZLİ KARDEŞ (MEROPE) BİLGİ PANELİ
+   çok sade, mimari editoryal düzen:
+   - düz kağıt beyazı arka plan (#ffffff)
+   - düz, keskin, 0px köşe (hiç yuvarlak hap/kart yok)
+   - net 1px ince çizgiler (#0f172a ve #e2e8f0)
+   - bol boşluklu, sakin, okunaklı tipografi
+   - basit düz butonlar
    ========================================================= */
 .merope-modal {
     position: fixed;
@@ -1827,7 +1827,7 @@ a:hover {
 }
 
 /* =========================================================
-   2. 5-CARD RESPONSIVE SHOWCASE GRID (CONSTELLATION HARMONY)
+   2. 5 KARTLI ESNEK VİTRİN GRİDİ (TAKIMYILDIZLA UYUMLU)
    ========================================================= */
 .hq-grid {
     display: grid;
@@ -1836,27 +1836,27 @@ a:hover {
     width: 100%;
 }
 
-/* Row 1: 3 cards (01 EMEK, 02 STRAY, 03 YOU WERE HERE.) span 2 cols each = 6 cols */
+/* satır 1: 3 kart (01 EMEK, 02 STRAY, 03 YOU WERE HERE.) her biri 2 sütun = 6 sütun */
 .hq-grid .hq-card:nth-child(1),
 .hq-grid .hq-card:nth-child(2),
 .hq-grid .hq-card:nth-child(3) {
     grid-column: span 2;
 }
 
-/* Row 2: 2 cards (10 THE EARTHEN, 11 BIO-DECAY) span 3 cols each = 6 cols */
+/* satır 2: 2 kart (10 THE EARTHEN, 11 BIO-DECAY) her biri 3 sütun = 6 sütun */
 .hq-grid .hq-card:nth-child(4),
 .hq-grid .hq-card:nth-child(5) {
     grid-column: span 3;
 }
 
-/* Two-way Highlight Synchronized from Constellation */
+/* takımyıldızdan senkron iki yönlü vurgu */
 .hq-card.is-constellation-highlight {
     border-color: #38bdf8 !important;
     box-shadow: 0 16px 38px rgba(37, 99, 235, 0.22), 0 0 0 3px rgba(56, 189, 248, 0.35) !important;
     transform: translateY(-6px) !important;
 }
 
-/* View Mode Toggles */
+/* görünüm modu düğmeleri */
 .home-selected-quad[data-active-mode="sky"] .hq-grid {
     display: none !important;
 }
@@ -1892,7 +1892,7 @@ a:hover {
     height: 100%;
 }
 
-/* Card Media / Photography Window */
+/* kart medyası / fotoğraf penceresi */
 .hq-card-media {
     position: relative;
     width: 100%;
@@ -2014,7 +2014,7 @@ a:hover {
     transform: translateY(0);
 }
 
-/* Card Body */
+/* kart gövdesi */
 .hq-card-body {
     padding: 18px 22px 16px 22px;
     display: flex;
@@ -2103,7 +2103,7 @@ a:hover {
     transform: translateX(4px);
 }
 
-/* Live Teletype Inquiry Bar */
+/* canlı teletype soru çubuğu */
 .hq-inquiry-bar {
     width: 100%;
     margin: 22px auto 0;
@@ -2150,7 +2150,7 @@ a:hover {
     transition: color 0.2s ease;
 }
 
-/* Call to Action Button */
+/* aksiyon butonu */
 .hq-cta-wrapper {
     margin-top: 26px;
     display: flex;
@@ -2209,7 +2209,7 @@ a:hover {
     text-transform: uppercase;
 }
 
-/* Responsive */
+/* ekrana göre */
 @media (max-width: 1040px) {
     .hq-constellation-sky {
         height: 360px;
@@ -2283,7 +2283,7 @@ a:hover {
     }
 }
 
-/* --- ARCHITECTURAL MATRIX EXPLORER (FALLBACK) --- */
+/* --- MİMARİ MATRİS GEZGİNİ (YEDEK) --- */
 .matrix-explorer {
     margin-top: 40px;
     display: flex;
@@ -2522,12 +2522,12 @@ a:hover {
     color: var(--folder-bg);
 }
 
-/* --- PROJECTS TAB (STRICT 2D MATRIX) --- */
+/* --- PROJELER SEKMESİ (KATI 2D MATRİS) --- */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 250px; /* Base block height */
-    grid-auto-flow: dense; /* Fills in holes perfectly */
+    grid-auto-rows: 250px; /* temel blok yüksekliği */
+    grid-auto-flow: dense; /* boşlukları tam dolduruyor */
     gap: 20px;
     width: 100%;
 }
@@ -2539,10 +2539,10 @@ a:hover {
     text-decoration: none;
     color: var(--text-color);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    overflow: hidden; /* Important for flex image */
+    overflow: hidden; /* esnek görsel için önemli */
 }
 
-/* 2D Matrix Layout Sizes */
+/* 2d matris düzen boyutları */
 .span-2x2 { grid-column: span 2; grid-row: span 2; }
 .span-1x2 { grid-column: span 1; grid-row: span 2; }
 .span-2x1 { grid-column: span 2; grid-row: span 1; }
@@ -2554,7 +2554,7 @@ a:hover {
     border-color: var(--accent-color);
 }
 
-/* --- SELECTED WORK HIGHLIGHT (FOR ALL "BY" VIEWS) --- */
+/* --- SEÇİLİ İŞ VURGUSU (BÜTÜN "BY" GÖRÜNÜMLERİ İÇİN) --- */
 .project-card.is-selected {
     border: 1.5px solid var(--accent-color);
     position: relative;
@@ -2595,8 +2595,8 @@ a:hover {
 }
 .card-img {
     width: 100%;
-    flex: 1; /* Takes up remaining height! Aspect ratio happens naturally */
-    background-color: #e2e2df; /* placeholder */
+    flex: 1; /* kalan yüksekliği alıyor! oran kendiliğinden oluyor */
+    background-color: #e2e2df; /* yer tutucu */
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid rgba(26, 54, 93, 0.2);
@@ -2656,7 +2656,7 @@ a:hover {
     margin-top: 10px;
 }
 
-/* --- TYPOGRAPHIC CARD MODE (BY QUESTION) --- */
+/* --- TİPOGRAFİK KART MODU (SORUYA GÖRE) --- */
 #projects-wrapper[data-view="question"] .project-card {
     border: 1px solid rgba(26, 54, 93, 0.2);
 }
@@ -2665,7 +2665,7 @@ a:hover {
     background: rgba(37, 99, 235, 0.03);
 }
 #projects-wrapper[data-view="question"] .card-img {
-    display: none; /* Hide images to focus purely on text */
+    display: none; /* sadece yazıya odaklanmak için görselleri gizle */
 }
 #projects-wrapper[data-view="question"] .card-info {
     height: 100%;
@@ -2682,13 +2682,13 @@ a:hover {
     margin: 0;
 }
 #projects-wrapper[data-view="question"] .span-2x2 .card-main-text {
-    font-size: 4.5rem; /* Massive text for huge squares */
+    font-size: 4.5rem; /* büyük kareler için kocaman yazı */
 }
 #projects-wrapper[data-view="question"] .span-2x1 .card-main-text {
-    font-size: 3.2rem; /* Large text for wide rectangles */
+    font-size: 3.2rem; /* geniş dikdörtgenler için büyük yazı */
 }
 #projects-wrapper[data-view="question"] .span-1x2 .card-main-text {
-    font-size: 2.3rem; /* Adjusted so long words don't overflow */
+    font-size: 2.3rem; /* uzun kelimeler taşmasın diye ayarlandı */
 }
 #projects-wrapper[data-view="question"] .card-footer {
     border-top: none;
@@ -2696,7 +2696,7 @@ a:hover {
     opacity: 0.8;
 }
 
-/* Mobile typography for question mode */
+/* soru modu için mobil tipografi */
 @media (max-width: 768px) {
     #projects-wrapper[data-view="question"] .card-main-text,
     #projects-wrapper[data-view="question"] .span-2x2 .card-main-text,
@@ -2709,7 +2709,7 @@ a:hover {
     }
 }
 
-/* --- PROJECTS MAP VIEW --- */
+/* --- PROJELER HARİTA GÖRÜNÜMÜ --- */
 .map-overlay {
     display: none;
     position: absolute;
@@ -2723,7 +2723,7 @@ a:hover {
 #projects-wrapper[data-view="map"] {
     display: block;
     position: relative;
-    height: 70vh; /* Fits within one screen in single-page layout */
+    height: 70vh; /* tek sayfa düzeninde bir ekrana sığıyor */
     min-height: 400px;
     border: 1px dashed rgba(26,54,93,0.3);
     background-color: var(--folder-bg);
@@ -2731,7 +2731,7 @@ a:hover {
     margin-top: 20px;
 }
 #projects-wrapper[data-view="map"] .projects-grid {
-    display: block; /* Disable the bento grid entirely */
+    display: block; /* bento grid'i tamamen kapat */
     width: 100%;
     height: 100%;
     position: absolute;
@@ -2739,21 +2739,21 @@ a:hover {
     left: 0;
 }
 #projects-wrapper[data-view="map"] .map-overlay {
-    display: block; /* Show axes */
+    display: block; /* eksenleri göster */
 }
 
-/* Axis Labels & Lines */
+/* eksen etiketleri & çizgileri */
 .map-overlay .axis-x {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 50%;
-    border-bottom: 1px solid rgba(26,54,93,0.15); /* Draw X axis */
+    border-bottom: 1px solid rgba(26,54,93,0.15); /* x eksenini çiz */
 }
 .map-overlay .axis-y {
     position: absolute;
     top: 0; left: 0; bottom: 0;
     width: 50%;
-    border-right: 1px solid rgba(26,54,93,0.15); /* Draw Y axis */
+    border-right: 1px solid rgba(26,54,93,0.15); /* y eksenini çiz */
 }
 .ax-left, .ax-right, .ax-top, .ax-bottom {
     position: absolute;
@@ -2767,11 +2767,11 @@ a:hover {
 .ax-left { top: 100%; left: 0; transform: translateY(-50%); }
 .ax-right { top: 100%; right: 0; transform: translateY(-50%); }
 .ax-top { left: 100%; top: 0; transform: translateX(-50%); }
-/* For ax-bottom, we are inside axis-y which is 100% height originally, but wait, axis-y is height 100%? 
-Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
+/* ax-bottom için aslında axis-y'nin içindeyiz, o da başta %100 yükseklik, ama dur, axis-y %100 mü?
+bakayım, axis-y'de top 0, bottom 0 var. yani %100 yükseklik. */
 .ax-bottom { left: 100%; bottom: 0; transform: translateX(-50%); }
 
-/* Project Points on Map */
+/* haritadaki proje noktaları */
 #projects-wrapper[data-view="map"] .project-card {
     position: absolute;
     left: var(--x);
@@ -2787,8 +2787,8 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     align-items: center;
     gap: 8px;
     padding: 5px;
-    overflow: visible; /* CRITICAL: Prevent text clipping */
-    white-space: nowrap; /* Keep titles on one line */
+    overflow: visible; /* ÖNEMLİ: yazı kesilmesin */
+    white-space: nowrap; /* başlıklar tek satırda kalsın */
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #projects-wrapper[data-view="map"] .project-card:hover {
@@ -2798,7 +2798,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
 #projects-wrapper[data-view="map"] .card-img,
 #projects-wrapper[data-view="map"] .card-main-text,
 #projects-wrapper[data-view="map"] .card-num {
-    display: none; /* Hide standard card elements */
+    display: none; /* standart kart elemanlarını gizle */
 }
 #projects-wrapper[data-view="map"] .card-info {
     display: flex;
@@ -2806,7 +2806,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     gap: 10px;
     padding: 0;
 }
-/* Crosshair Marker Removed */
+/* artı işareti kaldırıldı */
 #projects-wrapper[data-view="map"] .card-info::before {
     content: none !important;
     display: none !important;
@@ -2826,7 +2826,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     font-size: 0.85rem;
     letter-spacing: 0.05em;
     opacity: 0.8;
-    background: var(--folder-bg); /* so axes lines don't strike through text */
+    background: var(--folder-bg); /* eksen çizgileri yazının üstünden geçmesin */
     padding: 2px 5px;
     border-radius: 4px;
     transition: color 0.3s;
@@ -2836,20 +2836,20 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     color: var(--accent-color);
 }
 
-/* --- CINEMATIC PROJECTS INTRO --- */
+/* --- SİNEMATİK PROJELER GİRİŞİ --- */
 #projects-intro-overlay {
     position: absolute;
-    top: 65px; /* Directly below the tabs */
+    top: 65px; /* sekmelerin hemen altında */
     left: 0;
     width: 100%;
-    bottom: 0; /* Cover everything until the bottom of folder */
+    bottom: 0; /* klasörün dibine kadar her şeyi kapla */
     background-color: var(--folder-bg);
-    border: var(--folder-border); /* Match the folder body border */
-    z-index: 100; /* Above the grid content but inside the folder */
+    border: var(--folder-border); /* klasör gövdesinin kenarıyla aynı */
+    z-index: 100; /* grid içeriğinin üstünde ama klasörün içinde */
     display: flex;
     justify-content: center;
     align-items: center;
-    /* Opacity and visibility transition for the fade out */
+    /* sönme için opaklık ve görünürlük geçişi */
     transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.5s;
 }
 #projects-intro-overlay h1 {
@@ -2864,11 +2864,11 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     box-sizing: border-box;
     width: 100%;
     word-wrap: break-word;
-    /* Blur and scale transition for the text */
+    /* yazı için bulanıklık ve ölçek geçişi */
     transition: filter 1.5s cubic-bezier(0.4, 0, 0.2, 1), transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* State when it disappears */
+/* kaybolduğu durum */
 #projects-intro-overlay.hidden {
     opacity: 0;
     visibility: hidden;
@@ -2876,10 +2876,10 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
 }
 #projects-intro-overlay.hidden h1 {
     filter: blur(20px);
-    transform: scale(1.05); /* Slight zoom out while blurring */
+    transform: scale(1.05); /* bulanıklaşırken hafif uzaklaşma */
 }
 
-/* --- PROJECTS BACKGROUND WATERMARK (FAINT ARCHITECTURAL TEXT: ASK A QUESTION) --- */
+/* --- PROJELER ARKA PLAN FİLİGRANI (SİLİK MİMARİ YAZI: ASK A QUESTION) --- */
 .constellation-watermark {
     position: absolute;
     top: 50%;
@@ -2890,15 +2890,15 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     font-weight: 500;
     letter-spacing: -0.01em;
     text-transform: uppercase;
-    color: rgba(26, 54, 93, 0.08); /* Silik / Faint architectural watermark */
+    color: rgba(26, 54, 93, 0.08); /* silik mimari filigran */
     white-space: nowrap;
     text-align: center;
     pointer-events: none;
     user-select: none;
-    z-index: 1; /* Sits calmly behind the constellation linework and nodes */
+    z-index: 1; /* takımyıldız çizgilerinin ve düğümlerin arkasında sakince duruyor */
 }
 
-/* --- CENTERED PAGE LAYOUT (About & Methodology matching Project Modal boundaries) --- */
+/* --- ORTALANMIŞ SAYFA DÜZENİ (about & metodoloji proje modal'ının sınırlarıyla aynı) --- */
 .page-centered-tab {
     padding: 0 !important;
 }
@@ -2936,7 +2936,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     box-sizing: border-box;
 }
 
-/* --- ABOUT TAB (CURRICULUM VITAE & MANIFESTO) --- */
+/* --- ABOUT SEKMESİ (CV & MANİFESTO) --- */
 .about-topbar-inner {
     max-width: 980px;
     margin: 0 auto;
@@ -2985,7 +2985,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     width: 100%;
 }
 
-/* Hero Header */
+/* giriş başlığı */
 .about-header {
     border-bottom: 1px dashed rgba(26, 54, 93, 0.22);
     padding-bottom: 36px;
@@ -3080,7 +3080,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     background: rgba(26, 54, 93, 0.02);
 }
 
-/* CV Section Block */
+/* cv bölüm bloğu */
 .cv-block {
     display: flex;
     flex-direction: column;
@@ -3148,7 +3148,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     transform: translate(2px, -2px);
 }
 
-/* Manifesto */
+/* manifesto */
 .manifesto-lead-quote {
     font-size: clamp(1.25rem, 2.3vw, 1.7rem);
     font-weight: 500;
@@ -3199,7 +3199,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     margin: 0;
 }
 
-/* CV Timeline */
+/* cv zaman çizelgesi */
 .cv-timeline {
     display: flex;
     flex-direction: column;
@@ -3334,7 +3334,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     color: #fff;
 }
 
-/* Awards Grid */
+/* ödüller gridi */
 .awards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -3415,7 +3415,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     text-decoration: underline;
 }
 
-/* Skills Matrix — Flat, Neutral Architectural Grid */
+/* yetenek matrisi — düz, nötr mimari grid */
 .skills-matrix-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -3506,7 +3506,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     font-weight: 500;
 }
 
-/* Action Banner */
+/* aksiyon şeridi */
 .cv-action-banner {
     border: 1.5px solid var(--accent-color);
     border-radius: 8px;
@@ -3625,7 +3625,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
 }
 
 /* =========================================================
-   DESIGN APPROACH / METHODOLOGY TAB (SPATIAL INQUIRY)
+   TASARIM YAKLAŞIMI / METODOLOJİ SEKMESİ (MEKANSAL SORGU)
    ========================================================= */
 .approach-topbar-inner {
     max-width: 1260px;
@@ -3654,7 +3654,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     width: 100%;
 }
 
-/* Header & Intro */
+/* başlık & giriş */
 .approach-header {
     border-bottom: 1px dashed rgba(26, 54, 93, 0.22);
     padding-bottom: 40px;
@@ -3712,7 +3712,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     margin: 0;
 }
 
-/* Approach Section Blocks */
+/* yaklaşım bölüm blokları */
 .approach-block {
     display: flex;
     flex-direction: column;
@@ -3751,7 +3751,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     margin: 0;
 }
 
-/* SECTION 01: Methodology Triad Framework Card */
+/* BÖLÜM 01: metodoloji üçlü çerçeve kartı */
 .methodology-triad-card {
     background: #ffffff;
     border: 1px solid rgba(26, 54, 93, 0.18);
@@ -3835,7 +3835,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
-/* Center Col */
+/* orta sütun */
 .triad-center-col {
     grid-column: span 2;
     background: #f8faff;
@@ -3914,7 +3914,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     color: rgba(26, 54, 93, 0.4);
 }
 
-/* SECTION 02: Process Timeline Grid */
+/* BÖLÜM 02: süreç zaman çizelgesi gridi */
 .process-timeline-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -3988,7 +3988,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     font-weight: 700;
 }
 
-/* SECTION 03: Pillar Detail Boxes */
+/* BÖLÜM 03: sütun detay kutuları */
 .pillar-detail-box {
     background: #ffffff;
     border: 1px solid rgba(26, 54, 93, 0.16);
@@ -4072,7 +4072,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     line-height: 1.2;
 }
 
-/* Pillar Case Studies */
+/* sütun örnek çalışmaları */
 .pillar-case-studies {
     display: flex;
     flex-direction: column;
@@ -4154,7 +4154,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     padding-top: 6px;
 }
 
-/* SECTION 04: Principles Grid */
+/* BÖLÜM 04: ilkeler gridi */
 .principles-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -4196,7 +4196,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     margin: 0;
 }
 
-/* SECTION 05: Action Banner */
+/* BÖLÜM 05: aksiyon şeridi */
 .approach-nav-banner {
     border: 1.5px solid var(--accent-color);
     border-radius: 8px;
@@ -4268,7 +4268,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     box-shadow: none;
 }
 
-/* Responsive adjustments for Methodology */
+/* metodoloji için ekrana göre ayarlar */
 @media (max-width: 900px) {
     .process-timeline-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -4309,7 +4309,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     }
 }
 
-/* --- ARCHIVE TAB --- */
+/* --- ARŞİV SEKMESİ --- */
 .archive-layout {
     display: flex;
     flex-direction: column;
@@ -4338,7 +4338,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     font-size: 0.85rem;
 }
 
-/* --- RESPONSIVE DESIGN --- */
+/* --- EKRANA GÖRE TASARIM --- */
 @media (max-width: 1024px) {
     .folder-container {
         width: 95vw;
@@ -4385,7 +4385,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
 
     .projects-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: auto; /* Let them be as tall as they want on mobile */
+        grid-auto-rows: auto; /* mobilde istedikleri kadar uzun olsunlar */
         gap: 20px;
     }
     .span-2x2, .span-1x2, .span-2x1, .span-1x1 {
@@ -4393,7 +4393,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
         grid-row: auto; 
     }
     .card-img {
-        aspect-ratio: 4/3; /* Enforce an aspect ratio on mobile so they don't collapse */
+        aspect-ratio: 4/3; /* mobilde oran zorla, çökmesinler */
         flex: none;
     }
     
@@ -4408,7 +4408,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     }
 }
 
-/* --- PROJECT PREVIEW MODAL --- */
+/* --- PROJE ÖNİZLEME MODAL'I --- */
 .project-modal {
     position: absolute;
     top: 0;
@@ -4416,7 +4416,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     width: 100%;
     height: 100%;
     background-color: var(--folder-bg);
-    z-index: 100; /* Above all folder body content */
+    z-index: 100; /* bütün klasör içeriğinin üstünde */
     display: flex;
     flex-direction: column;
     transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -4602,7 +4602,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     color: #cbd5e1;
 }
 
-/* Rich Modal Project Body Elements — Deep Space Cosmic Observatory Theme */
+/* zengin modal proje gövdesi — derin uzay gözlemevi teması */
 .modal-project-body {
     display: flex;
     flex-direction: column;
@@ -4610,7 +4610,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
     margin-top: 10px;
 }
 
-/* Compact In-Page Project Statement Preview */
+/* sayfa içi kısa proje metni önizlemesi */
 .modal-preview-compact {
     gap: 22px;
     margin-top: 5px;
@@ -4941,7 +4941,7 @@ Let me check, axis-y has top 0, bottom 0. So it's 100% height. */
 
 
 /* =========================================================
-   SINGLE PAGE LAYOUT (overrides the old folder/tab system)
+   TEK SAYFA DÜZENİ (eski klasör/sekme sistemini eziyor)
    ========================================================= */
 html {
     scroll-behavior: smooth;
@@ -4961,7 +4961,7 @@ body {
     filter: none;
 }
 
-/* Sticky top architectural navigation */
+/* üstte yapışık mimari menü */
 .folder-tabs {
     position: sticky;
     top: 0;
@@ -5176,7 +5176,7 @@ body {
     .folder-tabs { padding: 0 16px; height: var(--nav-height, 48px); max-height: var(--nav-height, 48px); }
 }
 
-/* Content: all sections visible, stacked */
+/* içerik: bütün bölümler görünür, alt alta */
 .folder-body {
     border: none;
     background: transparent;
@@ -5207,7 +5207,7 @@ body {
 }
 .about-layout { padding-top: 0; }
 
-/* Intro + modal now cover the whole viewport */
+/* giriş + modal artık bütün ekranı kaplıyor */
 #projects-intro-overlay {
     position: fixed;
     inset: 0;
@@ -5233,8 +5233,8 @@ body {
 
 
 /* =========================================================
-   SHEET NAV — navigation integrated into the page like the
-   annotations / title block of an architectural drawing sheet
+   PAFTA MENÜSÜ — menü sayfaya, mimari çizim paftasının
+   notları / anteti gibi gömülü
    ========================================================= */
 .sheet-nav {
     position: fixed;
@@ -5251,7 +5251,7 @@ body {
     display: block;
     min-height: 0;
 }
-/* Soft paper fade at top & bottom so content slides under the annotations */
+/* üstte & altta yumuşak kağıt sönmesi, içerik notların altına kaysın */
 .sheet-nav::before,
 .sheet-nav::after {
     content: '';
@@ -5273,7 +5273,7 @@ body {
     gap: 10px;
 }
 
-/* Corner placements */
+/* köşe yerleşimleri */
 .sheet-nav .nav-home { top: 30px; left: 4vw; align-items: center; gap: 14px; letter-spacing: 0.05em; }
 .sheet-nav .tab-about-special { top: 30px; right: 4vw; margin: 0 !important; }
 .sheet-nav .nav-bl { bottom: 32px; left: 4vw; }
@@ -5292,7 +5292,7 @@ body {
 }
 .sheet-nav .tab-button.active .nav-num { opacity: 1; }
 
-/* Thin corner crop marks, like a drawing sheet frame */
+/* ince köşe kesim işaretleri, çizim paftası çerçevesi gibi */
 .sheet-mark {
     position: absolute;
     width: 14px;
@@ -5307,7 +5307,7 @@ body {
 .sheet-mark.bl { bottom: 14px; left: 14px;  border-bottom-width: 1px; border-left-width: 1px; }
 .sheet-mark.br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
 
-/* Pages leave room for the annotations */
+/* sayfalar notlara yer bırakıyor */
 .tab-content {
     min-height: 100vh;
     padding: 45px 6vw 80px;
@@ -5325,7 +5325,7 @@ body {
     .tab-content, .tab-content.active { padding: 90px 20px 100px; }
 }
 
-/* Clickable METHODOLOGY heading on the home page */
+/* ana sayfada tıklanabilir METODOLOJİ başlığı */
 .md-link {
     display: inline-block;
     text-align: center;
@@ -5342,8 +5342,8 @@ body {
 }
 
 /* =========================================================
-   NO FRAME: header scrolls with the page, no edge fades.
-   Only the corner marks stay fixed.
+   ÇERÇEVE YOK: başlık sayfayla birlikte kayıyor, kenar sönmesi yok.
+   sadece köşe işaretleri sabit kalıyor.
    ========================================================= */
 .sheet-nav {
     position: absolute;
@@ -5359,7 +5359,7 @@ body {
 .tab-content { padding-bottom: 80px; }
 
 /* =========================================================
-   INTERACTIVE SPATIAL CONSTELLATION (Selected Works)
+   ETKİLEŞİMLİ MEKANSAL TAKIMYILDIZ (seçili işler)
    ========================================================= */
 .dir-title-box {
     display: flex;
@@ -5415,7 +5415,7 @@ body {
     z-index: 2;
 }
 
-/* Background Architectural Drafting Guides */
+/* arka plandaki mimari çizim kılavuzları */
 .c-ternary-frame-glow {
     fill: none;
     stroke: var(--accent-color);
@@ -5506,7 +5506,7 @@ body {
     filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.75));
 }
 
-/* Architectural Corner Theme Circles (Ternary Methodology Vertices - 100% True Circular Geometry) */
+/* mimari köşe tema daireleri (üçlü metodoloji köşeleri - %100 gerçek daire geometrisi) */
 .c-corner-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -5591,7 +5591,7 @@ body {
     color: var(--accent-color);
 }
 
-/* 3-Corner Intro Gentle Pulse Emphasis (Gently pulses 3-4 times on entering Constellation) */
+/* 3 köşe giriş hafif nabız vurgusu (takımyıldıza girince 3-4 kere hafifçe atıyor) */
 @keyframes cornerVertexIntroDisc {
     0%, 100% {
         border-color: rgba(56, 189, 248, 0.4);
@@ -5662,7 +5662,7 @@ body {
     transition: opacity 0.35s ease;
 }
 
-/* Primary Radial Curved Connectors from EG. to Projects */
+/* EG.'den projelere ana radyal eğri bağlayıcılar */
 .radial-line {
     fill: none;
     stroke: rgba(26, 54, 93, 0.22);
@@ -5679,7 +5679,7 @@ body {
     filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.35));
 }
 
-/* Secondary Conceptual Relationship Curves */
+/* ikincil kavramsal ilişki eğrileri */
 .secondary-line {
     fill: none;
     stroke: rgba(26, 54, 93, 0.14);
@@ -5697,8 +5697,8 @@ body {
 }
 
 /* =========================================================
-   EG. PRACTICE CENTER HOVER STATE
-   (Only Ternary Triangle, 3 Corner-to-Center Lines, and Sector Headings Glow)
+   EG. PRACTICE MERKEZİ HOVER DURUMU
+   (sadece üçlü üçgen, köşeden merkeze 3 çizgi ve bölüm başlıkları parlıyor)
    ========================================================= */
 .constellation-map.is-center-hovered .c-ternary-frame-glow {
     opacity: 0.38;
@@ -5741,7 +5741,7 @@ body {
 }
 
 /* =========================================================
-   EG. PRACTICE CENTER INTRO PULSE (3 Gentle Pulses on First Entry)
+   EG. PRACTICE MERKEZİ GİRİŞ NABZI (ilk girişte 3 hafif nabız)
    ========================================================= */
 @keyframes egPulseFrame {
     0%, 100% {
@@ -5873,7 +5873,7 @@ body {
     animation: none !important;
 }
 
-/* Secondary Conceptual Relationship Badges (Architectural Crisp HTML Pills) */
+/* ikincil kavramsal ilişki rozetleri (net mimari html hapları) */
 .relation-theme-badge {
     position: absolute;
     transform: translate(-50%, -50%) scale(0.94);
@@ -5911,7 +5911,7 @@ body {
     text-align: center;
 }
 
-/* When any node is hovered, dim background axis drafting annotations so they never compete */
+/* herhangi bir düğüm hover'lanınca arka plandaki eksen notlarını söndür, yarışmasınlar */
 .constellation-map.has-hover .c-axis-label,
 .constellation-map.has-hover .c-guide-label,
 .constellation-map.has-hover .c-draft-crosses {
@@ -5919,7 +5919,7 @@ body {
     transition: opacity 0.35s ease;
 }
 
-/* Central EG. Element */
+/* merkezdeki EG. elemanı */
 .constellation-center {
     position: absolute;
     left: 50%;
@@ -5995,7 +5995,7 @@ body {
     text-transform: uppercase;
 }
 
-/* 12 Spatial Project Constellation Nodes */
+/* 12 mekansal proje takımyıldız düğümü */
 .constellation-node {
     position: absolute;
     width: 0;
@@ -6045,7 +6045,7 @@ body {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 0 16px rgba(37, 99, 235, 0.4);
 }
 
-/* Floating Architectural Fragment Containers */
+/* yüzen mimari parça kutuları */
 .node-visual {
     position: absolute;
     left: 0;
@@ -6083,7 +6083,7 @@ body {
     transform: scale(1.05);
 }
 
-/* Selected Works (Emek Museum, Stray, You Were Here, The Earthen, Bio-Decay) - Highlighted Curation (Larger Circle than Other Stars) */
+/* seçili işler (emek museum, stray, you were here, the earthen, bio-decay) - vurgulu seçki (diğer yıldızlardan büyük daire) */
 .is-selected-work .node-visual {
     width: 80px !important;
     height: 80px !important;
@@ -6113,7 +6113,7 @@ body {
     color: #1d4ed8 !important;
 }
 
-/* Node Typography & Labels (Non-interactive; only project circles trigger hover) */
+/* düğüm tipografisi & etiketleri (etkileşimsiz; hover'ı sadece proje daireleri tetikliyor) */
 .node-label {
     position: absolute;
     display: flex;
@@ -6146,7 +6146,7 @@ body {
     color: var(--accent-color);
     white-space: nowrap !important;
 }
-/* Selected Work Star Number Badge */
+/* seçili iş yıldız numarası rozeti */
 .node-star-badge {
     position: relative;
     display: inline-flex;
@@ -6245,7 +6245,7 @@ body {
     color: rgba(26, 54, 93, 0.85);
 }
 
-/* Hide static label of the hovered node completely so only the card renders */
+/* hover'lanan düğümün sabit etiketini tamamen gizle, sadece kart görünsün */
 .constellation-node:hover .node-label,
 .constellation-node.is-hovered .node-label,
 .constellation-node:hover .node-label *,
@@ -6255,7 +6255,7 @@ body {
     pointer-events: none !important;
 }
 
-/* Directional Placements to Prevent Any Overlaps */
+/* hiç üst üste binme olmasın diye yönlü yerleşimler */
 .node-right .node-label {
     left: 44px;
     top: 0;
@@ -6309,11 +6309,11 @@ body {
 }
 
 /* =========================================================
-   ANIMATED ORBITAL CONSTELLATION & PROJECT HOVER SYSTEM
-   (Rings, Satellites, Year Capsule Pill, Floating Card)
+   ANİMASYONLU YÖRÜNGE TAKIMYILDIZI & PROJE HOVER SİSTEMİ
+   (halkalar, uydular, yıl kapsülü hapı, yüzen kart)
    ========================================================= */
 
-/* Orbital System Container (Centered on the project node) */
+/* yörünge sistemi kutusu (proje düğümünde ortalı) */
 .node-orbit-rig {
     position: absolute;
     left: 0;
@@ -6332,7 +6332,7 @@ body {
     transform: scale(1) rotate(0deg);
 }
 
-/* Concentric Orbital Rings */
+/* iç içe yörünge halkaları */
 .orbit-circle {
     position: absolute;
     left: 0;
@@ -6370,7 +6370,7 @@ body {
     100% { transform: translate(-50%, -50%) rotate(0deg); }
 }
 
-/* Satellite Nodes ("noktalar") */
+/* uydu düğümleri ("noktalar") */
 .orbit-sat {
     position: absolute;
     pointer-events: none;
@@ -6407,28 +6407,28 @@ body {
     }
 }
 
-/* Polar positioning of satellites on orbit-ring-outer (144px diameter, radius = 72px) */
-/* Right-facing card */
+/* uyduların orbit-ring-outer üzerinde kutupsal yerleşimi (144px çap, yarıçap = 72px) */
+/* sağa bakan kart */
 .card-right .sat-year-anchor { left: 8px; top: 42px; }
 .card-right .sat-card-beacon { left: 132px; top: 32px; }
 
-/* Left-facing card */
+/* sola bakan kart */
 .card-left .sat-year-anchor { left: 138px; top: 72px; }
 .card-left .sat-card-beacon { left: 12px; top: 32px; }
 
-/* Top-Left facing card (Wood Weave, Millieu, Fire Escape) */
+/* sol üste bakan kart (wood weave, millieu, fire escape) */
 .card-top-left .sat-year-anchor { left: 136px; top: 42px; }
 .card-top-left .sat-card-beacon { left: 20px; top: 22px; }
 
-/* Bottom-Right facing card (Stray) */
+/* sağ alta bakan kart (stray) */
 .card-bottom-right .sat-year-anchor { left: 14px; top: 24px; }
 .card-bottom-right .sat-card-beacon { left: 126px; top: 110px; }
 
-/* Bottom-Left facing card (Bajo La Fresca) */
+/* sol alta bakan kart (bajo la fresca) */
 .card-bottom-left .sat-year-anchor { left: 130px; top: 24px; }
 .card-bottom-left .sat-card-beacon { left: 18px; top: 110px; }
 
-/* Top-facing card (Ara-Sira, Bio-Decay) */
+/* yukarı bakan kart (ara-sira, bio-decay) */
 .card-top .sat-year-anchor { left: 8px; top: 72px; }
 .card-top .sat-card-beacon { left: 72px; top: 2px; }
 
@@ -6444,7 +6444,7 @@ body {
     top: -1px;
 }
 
-/* Floating Year Capsule Pill Badge (permanently removed from constellation sky; year is integrated into the hover card as .card-year-tag) */
+/* yüzen yıl kapsülü rozeti (takımyıldız gökyüzünden kalıcı olarak kaldırıldı; yıl hover kartına .card-year-tag olarak girdi) */
 .node-year-capsule {
     display: none !important;
     opacity: 0 !important;
@@ -6452,7 +6452,7 @@ body {
     visibility: hidden !important;
 }
 
-/* Floating Project Contextual Constellation Card */
+/* yüzen proje bağlam kartı */
 .node-hover-card {
     position: absolute;
     width: 275px;
@@ -6473,7 +6473,7 @@ body {
     cursor: pointer;
 }
 
-/* Precise directional coordinates - vertically centered with circle core (y = 0) */
+/* kesin yönlü koordinatlar - daire çekirdeğiyle dikeyde ortalı (y = 0) */
 .card-right .node-hover-card,
 .card-top-right .node-hover-card,
 .card-bottom-right .node-hover-card {
@@ -6504,7 +6504,7 @@ body {
     transform: translate(-50%, calc(0% - 6px)) scale(0.95);
 }
 
-/* Hit bridges to maintain seamless cursor transition from node to card (active only during hover) */
+/* düğümden karta imleç geçişi kesilmesin diye isabet köprüleri (sadece hover sırasında aktif) */
 .card-right .node-hover-card::before,
 .card-top-right .node-hover-card::before,
 .card-bottom-right .node-hover-card::before {
@@ -6722,7 +6722,7 @@ body {
     box-shadow: 0 0 16px rgba(var(--proj-rgb, 56, 189, 248), 0.55);
 }
 
-/* On hover, fade default label so the card & pill shine with zero text collision */
+/* hover'da varsayılan etiketi söndür, kart & hap hiç yazı çakışmadan parlasın */
 .constellation-node:hover .node-label,
 .constellation-node.is-hovered .node-label,
 .constellation-node:hover .node-label *,
@@ -6734,7 +6734,7 @@ body {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
 }
 
-/* Responsiveness */
+/* ekrana göre */
 @media (max-width: 1024px) {
     .constellation-stage {
         max-width: 100%;
@@ -6785,7 +6785,7 @@ body {
     .constellation-watermark {
         font-size: clamp(1.6rem, 5.2vw, 2.6rem);
     }
-    /* Mobile-optimized node label directions to avoid screen-edge clippings */
+    /* ekran kenarında kesilmesin diye mobile göre düğüm etiketi yönleri */
     .node-left .node-label,
     .node-top-left .node-label,
     .node-bottom-left .node-label {
@@ -6804,7 +6804,7 @@ body {
         transform: translateY(-50%) !important;
         text-align: right !important;
     }
-    /* Mobile adaptations for orbital constellation cards & rings */
+    /* yörünge takımyıldız kartları & halkaları için mobil uyarlamalar */
     .node-hover-card {
         width: 240px;
         padding: 10px 12px 10px;
@@ -6881,8 +6881,8 @@ body {
     }
 }
 
-/* Project page opens above everything (logo, ABOUT, corner marks).
-   Modal is positioned fixed to viewport with high z-index. */
+/* proje sayfası her şeyin üstünde açılıyor (logo, ABOUT, köşe işaretleri).
+   modal yüksek z-index'le ekrana fixed. */
 .project-modal {
     position: fixed !important;
     inset: 0 !important;
@@ -6891,7 +6891,7 @@ body {
     z-index: 50000 !important;
 }
 
-/* Return animation when navigating back from dedicated page to project card */
+/* ayrı sayfadan proje kartına geri dönerken dönüş animasyonu */
 @keyframes returnPulse {
     0% {
         box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6);
@@ -6917,7 +6917,7 @@ body {
 }
 
 /* =========================================================
-   METHODOLOGY TRIANGLE DIAGRAM (Ternary Spatial Framework)
+   METODOLOJİ ÜÇGEN DİYAGRAMI (üçlü mekansal çerçeve)
    ========================================================= */
 .methodology-triangle-wrapper {
     position: relative;
@@ -6973,7 +6973,7 @@ body {
     stroke-dasharray: 4 4;
 }
 
-/* Edge Tensions */
+/* kenar gerilimleri */
 .m-tri-edge-group {
     cursor: pointer;
 }
@@ -7006,7 +7006,7 @@ body {
     fill: var(--accent-color);
 }
 
-/* Centroid Core */
+/* ağırlık merkezi çekirdeği */
 .m-tri-center-group {
     cursor: pointer;
 }
@@ -7042,7 +7042,7 @@ body {
     filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.55));
 }
 
-/* Vertex Poles (Bold, Crisp & Large Architectural Typography) */
+/* köşe kutupları (kalın, net & büyük mimari tipografi) */
 .m-tri-node-group {
     cursor: pointer;
 }
@@ -7091,7 +7091,7 @@ body {
     text-transform: uppercase;
 }
 
-/* Vertex Hover Effects */
+/* köşe hover efektleri */
 .m-tri-node-group:hover .m-tri-node-circle,
 .m-tri-node-group.is-focused .m-tri-node-circle {
     stroke: var(--accent-color);
@@ -7105,10 +7105,10 @@ body {
 }
 
 /* =========================================================
-   NEW METHODOLOGY STANCE CARDS & TERNARY MATRIX
+   YENİ METODOLOJİ DURUŞ KARTLARI & ÜÇLÜ MATRİS
    ========================================================= */
 
-/* Hero Stance Grid (3 Direct Takeaways) */
+/* giriş duruş gridi (3 direkt çıkarım) */
 .approach-stance-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -7157,7 +7157,7 @@ body {
     margin: 0;
 }
 
-/* Section 02: Matrix Poles Grid (3 Vertices + Center Card) */
+/* bölüm 02: matris kutupları gridi (3 köşe + merkez kart) */
 .matrix-poles-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -7283,7 +7283,7 @@ body {
     color: var(--accent-color);
 }
 
-/* Center Card (Spans full width across 3 columns) */
+/* merkez kart (3 sütun boyunca tam genişlik) */
 .matrix-center-card {
     grid-column: span 3;
     background: linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, rgba(248, 250, 255, 0.95) 100%);
@@ -7412,7 +7412,7 @@ body {
     font-size: 1.2rem;
 }
 
-/* Section 03: Dialectical Axes Grid */
+/* bölüm 03: diyalektik eksenler gridi */
 .dialectical-axes-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -7472,7 +7472,7 @@ body {
 }
 
 /* =========================================================
-   ACTIVE METHODOLOGY LENS CONSOLE
+   AKTİF METODOLOJİ LENS KONSOLU
    ========================================================= */
 .methodology-lens-panel {
     background: #ffffff;
@@ -7737,10 +7737,10 @@ body {
 }
 
 /* =========================================================
-   YOU WERE HERE. // WEBSITE-WIDE MOUSE TRACE SYSTEM
+   YOU WERE HERE. // BÜTÜN SİTEDE FARE İZİ SİSTEMİ
    ========================================================= */
 
-/* Consent Popup (Bottom of viewport with gentle upward animation) */
+/* izin popup'ı (ekranın altında, hafifçe yukarı çıkan animasyonla) */
 .wwh-consent-popup {
     position: fixed;
     bottom: 24px;
@@ -7768,7 +7768,7 @@ body {
     pointer-events: auto !important;
 }
 
-/* Smooth shrink towards the bottom-right corner circle */
+/* sağ alt köşedeki daireye doğru yumuşakça küçül */
 .wwh-consent-popup.wwh-shrinking {
     opacity: 0 !important;
     transform: translate(calc(-50% + 38vw), 18px) scale(0.12) !important;
@@ -7933,7 +7933,7 @@ body {
     background: rgba(15, 23, 42, 0.04);
 }
 
-/* Live Recording Indicator (Fixed bottom-right) */
+/* canlı kayıt göstergesi (sağ altta sabit) */
 .wwh-live-indicator {
     position: fixed;
     bottom: 24px;
@@ -8066,7 +8066,7 @@ body {
     }
 }
 
-/* Floating "you are here." Reopen Circle on Right Side */
+/* sağ tarafta yüzen "you are here." tekrar açma dairesi */
 .wwh-reopen-circle {
     position: fixed;
     right: 28px;
@@ -8147,25 +8147,25 @@ body {
 
 
 /* ============================================================
-   PLEIADES ENTRY REPAIR — 2026-10-13
-   The original Projects triangle and its coordinates remain untouched.
+   ÜLKER GİRİŞ TAMİRİ — 2026-10-13
+   orijinal projeler üçgeni ve koordinatları hiç değişmedi.
    ============================================================ */
 #tab-main .main-intro-wrapper { max-width: none !important; }
 #tab-main .home-selected-quad {
     max-width: none; width: 100%; padding: 0; margin: 0;
     display: flex; align-items: stretch;
 }
-/* The observatory is the entry experience, not a card inside a showcase. */
+/* gözlemevi giriş deneyimi, bir vitrinin içindeki kart değil. */
 #tab-main .hq-header, #tab-main .hq-view-controls { display: none !important; }
 #tab-main .pleiades-observatory-stage {
     width: 100%; max-width: none; height: min(850px, calc(100svh - 95px));
     min-height: 520px; margin: 0; border: 0; border-radius: 0;
     box-shadow: none; isolation: isolate;
 }
-/* Preserve all five original cards below the entry experience. */
+/* orijinal beş kartın hepsi giriş deneyiminin altında duruyor. */
 #tab-main .hq-grid { width: min(1140px, calc(100% - 36px)); margin: 42px auto 0; }
-/* The map and the sky must share one coordinate rectangle (1000 x 750).
-   Previously the stage could be 740px tall inside a 580px sky. */
+/* harita ve gökyüzü aynı koordinat dikdörtgenini paylaşmalı (1000 x 750).
+   önceden sahne 580px'lik gökyüzünün içinde 740px olabiliyordu. */
 #tab-main .pleiades-stage-mount {
     position: absolute !important;
     inset: 0 !important;
@@ -8209,11 +8209,11 @@ body {
     border-radius: 3px; box-shadow: none; font-weight: 500;
 }
 #tab-main .cluster-transition-btn:hover { background: rgba(70, 111, 168, .24); box-shadow: none; }
-/* Quiet, atmospheric cluster: hide orbital diagrams until constellation. */
+/* sakin, atmosferik küme: takımyıldıza kadar yörünge diyagramlarını gizle. */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .cs-orbit-ring,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .center-ring { opacity: 0.42; }
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .constellation-watermark { opacity: 0 !important; }
-/* Make the original conceptual lines delicate and dotted in all-projects. */
+/* all-projects'te orijinal kavramsal çizgiler ince ve noktalı olsun. */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .c-ternary-frame,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .c-ternary-axis,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-line {
@@ -8221,7 +8221,7 @@ body {
 }
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .c-ternary-frame-glow,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .c-ternary-axis-glow { opacity: 0; }
-/* Allow focus and hover without disturbing the fixed project positions. */
+/* sabit proje konumlarını bozmadan odak ve hover'a izin ver. */
 #tab-main .cluster-star-visual:focus-visible, #tab-main .merope-star:focus-visible,
 #tab-main .cluster-transition-btn:focus-visible { outline: 2px solid #c7dfff; outline-offset: 6px; }
 @media (max-width: 760px) {
@@ -8240,8 +8240,8 @@ body {
 }
 
 /* ============================================================
-   FULL-SCREEN CLUSTER / SLOW INTERACTIONS — 2026-10-13
-   No existing triangle project coordinates are changed.
+   TAM EKRAN KÜME / YAVAŞ ETKİLEŞİMLER — 2026-10-13
+   mevcut üçgen proje koordinatlarının hiçbiri değişmedi.
    ============================================================ */
 #tab-main {
   padding: 0 !important;
@@ -8281,7 +8281,7 @@ body {
   overflow: hidden !important;
   position: relative !important;
 }
-/* Keep original card markup for project-modal data, but never show it on the landing view. */
+/* proje modal verisi için orijinal kart yapısını tut ama giriş ekranında asla gösterme. */
 #tab-main .hq-grid, #tab-main .hq-inquiry-bar, #tab-main .hq-explore-bottom,
 #tab-main .hq-bottom-cta, #tab-main .hq-footer { display: none !important; }
 #tab-main .home-selected-quad > :not(.pleiades-observatory-stage) { display: none !important; }
@@ -8299,7 +8299,7 @@ body {
 #tab-main .constellation-node.is-hovered .node-visual { transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s ease, box-shadow .4s ease !important; }
 #tab-main .constellation-node:hover .visual-img,
 #tab-main .constellation-node.is-hovered .visual-img { transition: transform .4s cubic-bezier(.2,.7,.2,1), filter .4s ease !important; }
-/* Preserve original relationship paths with crisp architectural blue ink on white canvas */
+/* orijinal ilişki yollarını beyaz zeminde net mimari mavi mürekkeple koru */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .secondary-line {
   stroke: rgba(37, 99, 235, 0.45) !important;
   stroke-dasharray: 3 6 !important; stroke-width: 1.2px !important;
@@ -8317,8 +8317,8 @@ body {
 }
 
 
-/* OCT 2026 — PURE SPACE LANDING / READABLE CONCEPTUAL NETWORK */
-/* The landing view contains only the sky, stars and a single exploration action. */
+/* EKİM 2026 — SADECE UZAY GİRİŞİ / OKUNAKLI KAVRAMSAL AĞ */
+/* giriş görünümünde sadece gökyüzü, yıldızlar ve tek bir keşfet aksiyonu var. */
 #tab-main .mini-diagram-container,
 #tab-main .pleiades-coord-tag,
 #tab-main .pleiades-status-pill,
@@ -8349,7 +8349,7 @@ body {
   z-index: 950 !important;
 }
 
-/* 1. CLUSTER STATE: "EXPLORE CONSTELLATION ↗" at bottom, with inscription cleanly above it */
+/* 1. KÜME DURUMU: altta "EXPLORE CONSTELLATION ↗", yazıt temizce üstünde */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .cluster-transition-btn {
   top: auto !important;
   bottom: 22px !important;
@@ -8367,7 +8367,7 @@ body {
   bottom: 74px !important;
 }
 
-/* 2. CONSTELLATION STATE: "BACK TO CLUSTER" placed directly below EG. PRACTICE in center */
+/* 2. TAKIMYILDIZ DURUMU: "BACK TO CLUSTER" ortada EG. PRACTICE'in hemen altında */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .cluster-transition-btn {
   top: 68.5% !important;
   left: 50% !important;
@@ -8381,7 +8381,7 @@ body {
   box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
   transform: translate(-50%, -50%) scale(1.02) !important;
 }
-/* Methodology vertices form a readable, architectural backbone with EG. */
+/* metodoloji köşeleri EG. ile okunaklı, mimari bir omurga oluşturuyor. */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .c-ternary-axis {
   opacity: .9 !important;
   stroke: rgba(37, 99, 235, 0.55) !important;
@@ -8394,7 +8394,7 @@ body {
   stroke-width: 1.3px !important;
   stroke-dasharray: 2 10 !important;
 }
-/* Every project has a permanent but subtle path back to EG. */
+/* her projenin EG.'ye kalıcı ama hafif bir yolu var. */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .radial-line {
   opacity: .75 !important;
   stroke: rgba(37, 99, 235, 0.35) !important;
@@ -8408,7 +8408,7 @@ body {
   stroke-dasharray: 2 5 !important;
   filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.5)) !important;
 }
-/* Project-to-project links are fainter than the methodology backbone. */
+/* projeden projeye bağlar metodoloji omurgasından daha soluk. */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .secondary-line:not(.active) {
   opacity: .45 !important;
   stroke: rgba(37, 99, 235, 0.35) !important;
@@ -8416,7 +8416,7 @@ body {
   stroke-dasharray: 2 8 !important;
 }
 
-/* Stacking Context Fix: Ensure floating preview cards always render above navigation buttons */
+/* katman sırası düzeltmesi: yüzen önizleme kartları hep menü butonlarının üstünde çizilsin */
 #tab-main .pleiades-stage-mount {
   z-index: 50 !important;
   pointer-events: none !important;
@@ -8425,8 +8425,8 @@ body {
 #tab-main .pleiades-stage-mount .constellation-stage {
   pointer-events: none !important;
 }
-/* State-enforced pointer events to prevent cross-state interaction bleeding & phantom hover hits */
-/* 1. CLUSTER MODE: Strict circular hit-targets on star cores */
+/* duruma göre zorlanan pointer olayları, durumlar arası etkileşim sızmasın & hayalet hover olmasın */
+/* 1. KÜME MODU: yıldız çekirdeklerinde kesin yuvarlak tıklama alanları */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .cluster-star-visual,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .merope-star,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount #constellation-center-btn,
@@ -8465,7 +8465,7 @@ body {
   clip-path: circle(50% at 50% 50%) !important;
 }
 
-/* Cluster mode: Disable ALL non-cluster nodes, labels, visuals, cards, hit bridges, vertices, and SVG linework */
+/* küme modu: küme dışındaki BÜTÜN düğümleri, etiketleri, görselleri, kartları, isabet köprülerini, köşeleri ve svg çizgilerini kapat */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .constellation-node,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .constellation-node *,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .constellation-node::before,
@@ -8496,7 +8496,7 @@ body {
   cursor: none !important;
 }
 
-/* Cluster mode: Ensure ONLY .cluster-star-visual .cs-core inside .is-cluster-star stays clickable */
+/* küme modu: .is-cluster-star içindeki SADECE .cluster-star-visual .cs-core tıklanabilir kalsın */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .constellation-node.is-cluster-star .cluster-star-visual .cs-core,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .pleiades-stage-mount .constellation-node.is-cluster-star .cluster-star-visual .cs-core * {
   pointer-events: auto !important;
@@ -8511,7 +8511,7 @@ body {
   pointer-events: none !important;
 }
 
-/* 2. CONSTELLATION MODE: Strict circular hit-targets (only 66px project circles trigger hover) */
+/* 2. TAKIMYILDIZ MODU: kesin yuvarlak tıklama alanları (hover'ı sadece 66px proje daireleri tetikliyor) */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .constellation-node,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-label,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-label *,
@@ -8528,7 +8528,7 @@ body {
   pointer-events: none !important;
 }
 
-/* Default unhovered preview cards & hit bridges MUST NOT capture mouse */
+/* hover'lanmamış önizleme kartları & isabet köprüleri fareyi ASLA yakalamamalı */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-hover-card,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-hover-card *,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-hover-card::before,
@@ -8536,11 +8536,11 @@ body {
   pointer-events: none !important;
 }
 
-/* Enable pointer events strictly on:
-   - 66px project circle (.node-visual)
-   - 3 corner vertex nodes (.c-corner-node / .c-axis-link)
-   - Central practice core (.center-core)
-   - Relation theme badges (.relation-theme-badge)
+/* pointer olayları sadece şunlarda açık:
+   - 66px proje dairesi (.node-visual)
+   - 3 köşe düğümü (.c-corner-node / .c-axis-link)
+   - ortadaki practice çekirdeği (.center-core)
+   - ilişki tema rozetleri (.relation-theme-badge)
 */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-visual,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .pleiades-stage-mount .node-visual * {
@@ -8587,10 +8587,10 @@ body {
 }
 
 /* -------------------------------------------------------------
-   CONSTELLATION HOVER & RELATIONSHIP HIGHLIGHTING SYSTEM
+   TAKIMYILDIZ HOVER & İLİŞKİ VURGU SİSTEMİ
    ------------------------------------------------------------- */
 
-/* 1. HOVERED PROJECT: 2X EXPANDED CIRCULAR ARCHITECTURAL LENS (DEFAULT SITE BLUE GLOW) */
+/* 1. HOVER'LANAN PROJE: 2 KAT BÜYÜYEN YUVARLAK MİMARİ LENS (VARSAYILAN SİTE MAVİSİ PARILTI) */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-hovered {
   z-index: 350 !important;
@@ -8634,7 +8634,7 @@ body {
   transition-delay: 0s !important;
 }
 
-/* 2. HOVERED PREVIEW CARD */
+/* 2. HOVER'LANAN ÖNİZLEME KARTI */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover .node-hover-card,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-hovered .node-hover-card,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover .node-hover-card *,
@@ -8650,7 +8650,7 @@ body {
   pointer-events: auto !important;
 }
 
-/* STEADY CONSTELLATION MODE (POST-ENTRANCE): ZERO TRANSITION DELAYS FOR INSTANT, SNAPPY HOVER RECOVERY */
+/* SABİT TAKIMYILDIZ MODU (GİRİŞTEN SONRA): ANINDA, ÇITIR HOVER DÖNÜŞÜ İÇİN HİÇ GEÇİŞ GECİKMESİ YOK */
 #tab-main .pleiades-observatory-stage[data-state="constellation"]:not(.is-morphing-entrance) .constellation-node,
 #tab-main .pleiades-observatory-stage[data-state="constellation"]:not(.is-morphing-entrance) .constellation-node *,
 #tab-main .constellation-map[data-state="constellation"]:not(.is-morphing-entrance) .constellation-node,
@@ -8703,7 +8703,7 @@ body {
   transition-delay: 0s !important;
 }
 
-/* 3. CONNECTED / RELATED PROJECT NODES (STAY BRIGHT & HIGHLIGHTED) */
+/* 3. BAĞLI / İLGİLİ PROJE DÜĞÜMLERİ (PARLAK & VURGULU KALIYOR) */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-related {
   opacity: 1 !important;
   z-index: 180 !important;
@@ -8736,7 +8736,7 @@ body {
   font-weight: 700 !important;
 }
 
-/* 4. UNCONNECTED / UNRELATED NODES (DIMMED & SILİKLEŞTİRME) */
+/* 4. BAĞLANTISIZ / İLGİSİZ DÜĞÜMLER (SÖNÜK & SİLİKLEŞTİRME) */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-dimmed {
   opacity: 0.15 !important;
   filter: grayscale(85%) contrast(85%) !important;
@@ -8758,7 +8758,7 @@ body {
   transition: opacity 0.25s ease !important;
 }
 
-/* 5. RELATIONSHIP LINES & THEME BADGES DURING HOVER */
+/* 5. HOVER SIRASINDA İLİŞKİ ÇİZGİLERİ & TEMA ROZETLERİ */
 #tab-main .pleiades-observatory-stage[data-state="constellation"].has-hover .secondary-line:not(.active) {
   opacity: 0.08 !important;
   transition: opacity 0.35s ease !important;
@@ -8773,7 +8773,7 @@ body {
   transition: opacity 0.35s ease, stroke-width 0.35s ease !important;
 }
 
-/* Active relation theme badge: crisp white background with architectural blue text */
+/* aktif ilişki tema rozeti: net beyaz arka plan, mimari mavi yazı */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .relation-theme-badge {
   background: rgba(255, 255, 255, 0.98) !important;
   border: 1.2px solid rgba(37, 99, 235, 0.45) !important;
@@ -8816,7 +8816,7 @@ body {
   filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.5)) !important;
 }
 
-/* 6. CLUSTER MODE STAR HOVER EXPANSION */
+/* 6. KÜME MODUNDA YILDIZ HOVER BÜYÜMESİ */
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .constellation-node.is-cluster-star .cs-core:hover,
 #tab-main .pleiades-observatory-stage[data-state="cluster"] .constellation-node.is-cluster-star.is-hovered .cs-core {
   transform: scale(1.28) !important;
@@ -8832,7 +8832,7 @@ body {
   color: #ffffff !important;
 }
 
-/* 7. HIGH CONTRAST & ENHANCED READABILITY FOR PROJECT NAMES */
+/* 7. PROJE İSİMLERİ İÇİN YÜKSEK KONTRAST & DAHA İYİ OKUNURLUK */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .node-title {
   color: #0f172a !important;
   font-weight: 700 !important;
@@ -8851,10 +8851,10 @@ body {
   text-shadow: none !important;
 }
 /* -------------------------------------------------------------
-   HIDE STATIC NODE LABEL ON HOVER (HIGHEST SPECIFICITY OVERRIDE)
-   When a constellation node is hovered, its static label behind/beside
-   the circle MUST be completely hidden so only the hover card renders,
-   preventing the label from peeking out half-clipped behind the enlarged circle.
+   HOVER'DA SABİT DÜĞÜM ETİKETİNİ GİZLE (EN YÜKSEK ÖNCELİKLİ EZME)
+   bir takımyıldız düğümü hover'lanınca dairenin arkasındaki/yanındaki
+   sabit etiket TAMAMEN gizlenmeli ki sadece hover kartı görünsün,
+   etiket büyüyen dairenin arkasından yarım kesik şekilde gözükmesin.
    ------------------------------------------------------------- */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover .node-label,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-hovered .node-label,
@@ -8914,12 +8914,12 @@ body {
 }
 
 /* ============================================================
-   COHESIVE ARCHITECTURAL WHITE THEME ACROSS WEBSITE
-   Preserves 100% of existing content, text, data & functionality.
-   Pure #ffffff canvas with blue accents and glowing shadows.
+   BÜTÜN SİTEDE TUTARLI MİMARİ BEYAZ TEMA
+   mevcut içeriğin, yazının, verinin & işlevlerin %100'ü korunuyor.
+   düz #ffffff zemin, mavi vurgular ve parlayan gölgeler.
    ============================================================ */
 
-/* Page shell & background */
+/* sayfa kabuğu & arka plan */
 .folder-container,
 .folder-body {
     background: #ffffff !important;
@@ -8938,7 +8938,7 @@ body {
     border-color: rgba(37, 99, 235, 0.28) !important;
 }
 
-/* Sticky Page Topbar */
+/* yapışık sayfa üst çubuğu */
 .page-topbar {
     background: rgba(255, 255, 255, 0.98) !important;
     border-bottom: 1px solid #e4e4e0 !important;
@@ -8988,7 +8988,7 @@ body {
     box-shadow: none !important;
 }
 
-/* ABOUT TAB */
+/* ABOUT SEKMESİ */
 .about-header {
     border-bottom: 1px solid #e4e4e0 !important;
 }
@@ -9139,7 +9139,7 @@ body {
     color: #3f3f46 !important;
 }
 
-/* DESIGN APPROACH / METHODOLOGY TAB */
+/* TASARIM YAKLAŞIMI / METODOLOJİ SEKMESİ */
 .approach-block-desc, .approach-lead {
     color: #3f3f46 !important;
     line-height: 1.7 !important;
@@ -9224,7 +9224,7 @@ body {
     color: #111111 !important;
 }
 
-/* ARCHIVE TAB */
+/* ARŞİV SEKMESİ */
 .archive-topbar-inner {
     max-width: 1080px;
     margin: 0 auto;
@@ -9342,7 +9342,7 @@ body {
     margin-bottom: 12px;
 }
 
-/* ARCHIVE QUESTIONS FEED & CONTROLS */
+/* ARŞİV SORULARI AKIŞI & KONTROLLER */
 .archive-controls {
     display: flex;
     flex-direction: column;
@@ -9406,7 +9406,7 @@ body {
     display: none;
 }
 
-/* ARCHIVE TAG & PROJECT FILTER BAR — ARCHITECTURAL INK PALETTE */
+/* ARŞİV ETİKET & PROJE FİLTRE ÇUBUĞU — MİMARİ MÜREKKEP PALETİ */
 .archive-filter-bar {
     display: flex;
     flex-direction: column;
@@ -9459,7 +9459,7 @@ body {
     font-size: 0;
 }
 
-/* HORIZONTAL MOUSE-DRIFT TRACK VIEWPORT */
+/* YATAY FAREYLE KAYAN ŞERİT ALANI */
 .archive-filter-track-wrap {
     flex: 1 1 auto;
     min-width: 0;
@@ -9565,7 +9565,7 @@ body {
     outline-offset: 2px;
 }
 
-/* Card project pill badge */
+/* karttaki proje hapı rozeti */
 .a-project-pill {
     display: inline-flex;
     align-items: center;
@@ -9598,7 +9598,7 @@ body {
     border-color: #111111;
 }
 
-/* Fallback for legacy archive pill markup */
+/* eski arşiv hapı yapısı için yedek */
 .archive-pill {
     background: transparent;
     border: none;
@@ -9723,9 +9723,9 @@ body {
     display: block;
 }
 
-/* Clickable questions linked to projects:
-   Zero animation, zero color shift, pure plain text.
-   Only mouse cursor turns into question mark. */
+/* projelere bağlı tıklanabilir sorular:
+   hiç animasyon yok, renk değişmiyor, düz yazı.
+   sadece fare imleci soru işaretine dönüyor. */
 .archive-entry-question.is-linked {
     cursor: none !important;
     text-decoration: none !important;
@@ -9832,7 +9832,7 @@ body {
     }
 }
 
-/* CONSTELLATION HOVER CARDS */
+/* TAKIMYILDIZ HOVER KARTLARI */
 .node-hover-card {
     background: #ffffff !important;
     border: 1.5px solid rgba(var(--proj-rgb, 37, 99, 235), 0.4) !important;
@@ -9880,7 +9880,7 @@ body {
     color: #ffffff !important;
 }
 
-/* TRACKER CONSENT POPUP & LIVE INDICATOR */
+/* KAYIT İZİN POPUP'I & CANLI GÖSTERGE */
 .wwh-consent-popup {
     background: #ffffff !important;
     border: 1px solid #d4d4ce !important;
@@ -9960,7 +9960,7 @@ body {
     color: #ffffff !important;
 }
 
-/* PROJECT PREVIEW MODAL — DYNAMIC ATMOSPHERIC CHAMBER SYSTEM */
+/* PROJE ÖNİZLEME MODAL'I — DİNAMİK ATMOSFERİK ODA SİSTEMİ */
 .project-modal {
     background-color: #ffffff !important;
     background-image: 
@@ -10032,7 +10032,7 @@ body {
     box-shadow: 0 4px 16px rgba(var(--proj-rgb, 37, 99, 235), 0.25) !important;
 }
 
-/* PREVIEW MODAL — TEXT & STATEMENT ENHANCED CONTRAST OVERRIDES */
+/* ÖNİZLEME MODAL'I — YAZI & METİN İÇİN DAHA YÜKSEK KONTRAST */
 .modal-preview-compact .m-statement-block,
 .m-statement-block {
     background: #ffffff !important;
@@ -10139,7 +10139,7 @@ body {
     color: #475569 !important;
 }
 
-/* OBSERVATORY CANVAS ELEMENTS OVERRIDE (Corners, Center Core, Stars & Pills) */
+/* GÖZLEMEVİ CANVAS ELEMANLARINI EZME (köşeler, merkez çekirdek, yıldızlar & haplar) */
 .c-corner-disc {
     background: #ffffff !important;
     border: 1.5px solid #2563eb !important;
@@ -10218,28 +10218,28 @@ body {
     box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16), 0 0 24px rgba(37, 99, 235, 0.3) !important;
 }
 
-/* Merope modal architectural white styling - consolidated into primary rules */
+/* merope modal'ı mimari beyaz stil - ana kurallara toplandı */
 
 /* =========================================================
-   PROJECT HOVER GLOW / LIGHT SYSTEM:
-   - ALL STANDARD PROJECTS: ARCHITECTURAL SITE BLUE GLOW
-   - AWARD WINNER PROJECTS: RADIANT GOLDEN YELLOW BACK LIGHT
+   PROJE HOVER PARILTI / IŞIK SİSTEMİ:
+   - BÜTÜN STANDART PROJELER: MİMARİ SİTE MAVİSİ PARILTI
+   - ÖDÜLLÜ PROJELER: IŞIL IŞIL ALTIN SARISI ARKA IŞIK
    ========================================================= */
 
-/* 1. All Standard Projects: Vibrant Site Blue Hover Glow */
+/* 1. bütün standart projeler: canlı site mavisi hover parıltısı */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-hovered {
     filter: drop-shadow(0 0 24px rgba(37, 99, 235, 0.75)) !important;
 }
 
-/* Decorative Orbit Rings: subtle and faint (silik) by default (opacity 0.22) across all 12 projects to keep canvas clean & calm */
+/* süs yörünge halkaları: 12 projenin hepsinde varsayılan olarak hafif ve silik (opacity 0.22), zemin temiz & sakin kalsın */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node .node-orbit-rig {
     opacity: 0.22 !important;
     transform: scale(1) rotate(0deg) !important;
     transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Hovered state: Decorative orbit rings bloom to full crisp luminosity (opacity 1, scale 1.18) */
+/* hover durumu: süs yörünge halkaları tam netlikte açılıyor (opacity 1, scale 1.18) */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node:hover .node-orbit-rig,
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-hovered .node-orbit-rig {
     opacity: 1 !important;
@@ -10272,10 +10272,10 @@ body {
 }
 
 /* =========================================================
-   2. SELECTED WORKS (EMEK MUSEUM, STRAY, THE EARTHEN, BIO-DECAY, YOU WERE HERE)
-   - Selected projects' circles are slightly larger than other stars (80px vs 66px)
-   - Orbit rings are scaled proportionally (96px, 124px, 160px)
-   - Label clearance and preview card offsets adjusted
+   2. SEÇİLİ İŞLER (EMEK MUSEUM, STRAY, THE EARTHEN, BIO-DECAY, YOU WERE HERE)
+   - seçili projelerin daireleri diğer yıldızlardan biraz büyük (80px'e karşı 66px)
+   - yörünge halkaları orantılı büyüdü (96px, 124px, 160px)
+   - etiket boşlukları ve önizleme kartı kaydırmaları ayarlandı
    ========================================================= */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-selected-work .node-visual,
 .constellation-node.is-selected-work .node-visual {
@@ -10292,7 +10292,7 @@ body {
     box-shadow: 0 0 36px rgba(37, 99, 235, 0.7), 0 0 65px rgba(37, 99, 235, 0.4), 0 10px 28px rgba(15, 23, 42, 0.15) !important;
 }
 
-/* Proportionally larger orbit rings for selected work circles */
+/* seçili iş daireleri için orantılı büyük yörünge halkaları */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node.is-selected-work .orbit-ring-inner {
     width: 96px !important;
     height: 96px !important;
@@ -10306,8 +10306,8 @@ body {
     height: 160px !important;
 }
 
-/* Directional label clearances & exact horizontal/vertical centering */
-/* Regular works (66px circle, radius 33px) */
+/* yönlü etiket boşlukları & tam yatay/dikey ortalama */
+/* normal işler (66px daire, yarıçap 33px) */
 .constellation-node.node-right .node-label {
     left: 44px !important;
     top: 0 !important;
@@ -10341,7 +10341,7 @@ body {
     text-align: center !important;
 }
 
-/* Selected works (80px circle, radius 40px) */
+/* seçili işler (80px daire, yarıçap 40px) */
 .constellation-node.is-selected-work.node-right .node-label {
     left: 52px !important;
     top: 0 !important;
@@ -10392,7 +10392,7 @@ body {
     justify-content: center !important;
 }
 
-/* Preview card offset for selected works' 80px circles */
+/* seçili işlerin 80px dairesi için önizleme kartı kaydırması */
 .constellation-node.is-selected-work.card-right .node-hover-card,
 .constellation-node.is-selected-work.card-top-right .node-hover-card,
 .constellation-node.is-selected-work.card-bottom-right .node-hover-card {
@@ -10410,7 +10410,7 @@ body {
     bottom: 86px !important;
 }
 
-/* Standard clean card award pill */
+/* standart temiz kart ödül hapı */
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .constellation-node .card-award-pill {
     background: rgba(37, 99, 235, 0.08) !important;
     color: #1d4ed8 !important;
@@ -10419,11 +10419,11 @@ body {
 }
 
 /* =========================================================
-   ALCYONE BRAND LOGO NODE & CONSTELLATION DESIGN APPROACH NODE
+   ALCYONE MARKA LOGO DÜĞÜMÜ & TAKIMYILDIZ TASARIM YAKLAŞIMI DÜĞÜMÜ
    ========================================================= */
 
-/* 1. Alcyone Cluster Star / Floating Brand Logo Node */
-/* 1. Alcyone Cluster Star / Floating Brand Logo Node */
+/* 1. alcyone küme yıldızı / yüzen marka logo düğümü */
+/* 1. alcyone küme yıldızı / yüzen marka logo düğümü */
 .cluster-brand-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -10455,7 +10455,7 @@ body {
     transform: translate(-50%, -50%) scale(1.08);
 }
 
-/* Cluster Halo Circle surrounding the logo in Cluster Mode (Strict Perfect Circle) */
+/* küme modunda logonun etrafındaki küme hale dairesi (kusursuz daire) */
 .brand-cluster-circle {
     position: absolute;
     inset: 0;
@@ -10487,7 +10487,7 @@ body {
     box-shadow: 0 0 32px rgba(37, 99, 235, 0.65), 0 0 55px rgba(37, 99, 235, 0.35);
 }
 
-/* Outer & Mid spinning dashed rings inside brand circle */
+/* marka dairesinin içinde dönen dış & orta kesikli halkalar */
 .brand-cluster-circle .ring-outer {
     position: absolute;
     width: calc(100% + 28px);
@@ -10516,7 +10516,7 @@ body {
     animation: hqSpinRing 26s linear infinite;
 }
 
-/* When morphing to constellation, dissolve the circle halo ("yukarı çıkarken yuvarlağı gitsin") */
+/* takımyıldıza dönüşürken daire halesini erit ("yukarı çıkarken yuvarlağı gitsin") */
 .pleiades-observatory-stage[data-state="constellation"] .brand-cluster-circle {
     opacity: 0 !important;
     visibility: hidden;
@@ -10528,7 +10528,7 @@ body {
     visibility: visible;
 }
 
-/* Brand inner content (Gif Logo + Name) */
+/* marka iç içeriği (gif logo + isim) */
 .brand-content {
     position: relative;
     z-index: 2;
@@ -10554,14 +10554,14 @@ body {
     transform: scale(1.06);
 }
 
-/* In cluster mode: NO "elifsu genc." text! */
+/* küme modunda "elifsu genc." yazısı YOK! */
 .pleiades-observatory-stage[data-state="cluster"] .brand-name-text {
     display: none !important;
     opacity: 0 !important;
     visibility: hidden !important;
 }
 
-/* In constellation mode (top-left): Show "elifsu genc." underneath the logo */
+/* takımyıldız modunda (sol üst): logonun altında "elifsu genc." göster */
 .pleiades-observatory-stage[data-state="constellation"] .brand-name-text {
     display: block !important;
     font-family: var(--font-primary, 'Space Grotesk', sans-serif);
@@ -10582,7 +10582,7 @@ body {
     color: #1d4ed8;
 }
 
-/* Alcyone Caption Block in Cluster vs Constellation */
+/* küme ve takımyıldızda alcyone açıklama bloğu */
 .cluster-brand-node .cs-caption-block {
     position: absolute;
     top: calc(100% + 5px);
@@ -10649,7 +10649,7 @@ body {
     pointer-events: auto !important;
 }
 
-/* 2. Merope (The Hidden Sister) <-> DESIGN APPROACH Unified Morphing Node */
+/* 2. merope (gizli kardeş) <-> TASARIM YAKLAŞIMI ortak dönüşen düğüm */
 .merope-star.constellation-design-approach-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -10685,7 +10685,7 @@ body {
                 filter 0.6s ease !important;
 }
 
-/* Concentric Dual Rings around Merope / Design Approach (Strict 1:1 Circle Geometry) */
+/* merope / tasarım yaklaşımı etrafında iç içe çift halka (kesin 1:1 daire geometrisi) */
 .merope-star .ring-outer {
     position: absolute !important;
     width: calc(100% + 28px) !important;
@@ -10718,8 +10718,8 @@ body {
     transition: opacity 1.2s ease, width 1.8s cubic-bezier(0.22, 1, 0.36, 1), height 1.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Internal Views: Cluster (Hidden Sister) vs Constellation (Design Approach)
-   Both views stay in DOM simultaneously; cross-fading & scaling smoothly without display:none snapping */
+/* iç görünümler: küme (gizli kardeş) ve takımyıldız (tasarım yaklaşımı)
+   iki görünüm de aynı anda dom'da; display:none zıplaması olmadan yumuşakça çapraz sönüp ölçekleniyor */
 .merope-cluster-view {
     position: absolute !important;
     inset: 0 !important;
@@ -10749,7 +10749,7 @@ body {
     will-change: opacity, transform;
 }
 
-/* --- CLUSTER MODE: The Hidden Sister is Visible & Active --- */
+/* --- KÜME MODU: gizli kardeş görünür & aktif --- */
 .pleiades-observatory-stage[data-state="cluster"] .merope-star {
     width: 66px !important;
     height: 66px !important;
@@ -10806,7 +10806,7 @@ body {
     transition: opacity 0.8s ease !important;
 }
 
-/* --- CONSTELLATION MODE: The Hidden Sister Morphs into Radiant DESIGN APPROACH --- */
+/* --- TAKIMYILDIZ MODU: gizli kardeş ışıl ışıl TASARIM YAKLAŞIMI'na dönüşüyor --- */
 .pleiades-observatory-stage[data-state="constellation"] .merope-star {
     width: 78px !important;
     height: 78px !important;
@@ -10818,7 +10818,7 @@ body {
     border-radius: 50% !important;
 }
 
-/* The Hidden Sister star expands and dissolves smoothly like other cluster stars */
+/* gizli kardeş yıldızı diğer küme yıldızları gibi büyüyüp yumuşakça eriyor */
 .pleiades-observatory-stage[data-state="constellation"] .merope-star .merope-cluster-view {
     opacity: 0 !important;
     visibility: hidden !important;
@@ -10848,7 +10848,7 @@ body {
     transition: opacity 0.3s ease, visibility 0s 0.3s !important;
 }
 
-/* DESIGN APPROACH core emerges smoothly from a seed with identical timing to the 5 project circles */
+/* TASARIM YAKLAŞIMI çekirdeği 5 proje dairesiyle aynı zamanlamayla bir tohumdan yumuşakça çıkıyor */
 .pleiades-observatory-stage[data-state="constellation"] .merope-star .merope-constellation-view {
     opacity: 1 !important;
     visibility: visible !important;
@@ -10881,7 +10881,7 @@ body {
     transition: opacity 1.2s ease 0.3s !important;
 }
 
-/* Design Approach Core Styling (Strict 1:1 Perfect Circle) */
+/* tasarım yaklaşımı çekirdeği stili (kusursuz 1:1 daire) */
 .c-approach-core {
     width: 68px !important;
     height: 68px !important;
@@ -10938,7 +10938,7 @@ body {
     border-color: #2563eb !important;
 }
 
-/* Explicit Keyframe Definitions for Smooth Rotating Rings */
+/* dönen halkalar için açık keyframe tanımları */
 @keyframes hqSpinRing {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
@@ -10949,7 +10949,7 @@ body {
     100% { transform: rotate(-360deg); }
 }
 
-/* Mobile & Touch Responsiveness */
+/* mobil & dokunmatik uyum */
 @media (max-width: 768px) {
     .brand-logo-gif {
         width: 36px;
@@ -10984,7 +10984,7 @@ body {
     }
 }
 
-/* Pointer Events and Cursor overrides for observatory stage mount */
+/* gözlemevi sahnesi için pointer olayları ve imleç ezmeleri */
 #tab-main .pleiades-observatory-stage .cluster-brand-node,
 #tab-main .pleiades-observatory-stage .cluster-brand-node *,
 #tab-main .pleiades-observatory-stage .merope-star,
@@ -10994,10 +10994,10 @@ body {
 }
 
 /* =========================================================
-   ABSOLUTE NATIVE CURSOR & DRAG PLUS ARTIFACT SUPPRESSION
-   Ensures the OS/browser native mouse cursor is 100% hidden across all elements,
-   states, pseudo-elements, viewports, and hover transitions.
-   Only the custom clean question mark cursor shall render.
+   SİSTEM İMLECİNİ & SÜRÜKLEME ARTISINI TAMAMEN GİZLE
+   işletim sistemi/tarayıcı imleci bütün elemanlarda, durumlarda,
+   pseudo-element'lerde, ekranlarda ve hover geçişlerinde %100 gizli.
+   sadece özel temiz soru işareti imleci görünsün.
    ========================================================= */
 html,
 body,
@@ -11026,8 +11026,8 @@ iframe,
 }
 
 /* ==========================================================================
-   RESEARCH APPROACH // ARCHITECTURAL SYNTHESIS DIAGRAM & 3-ICON PILLAR SYSTEM
-   (Architectural electric blue #2563eb, deep slate #0f172a, high-contrast)
+   ARAŞTIRMA YAKLAŞIMI // MİMARİ SENTEZ DİYAGRAMI & 3 İKONLU SÜTUN SİSTEMİ
+   (mimari elektrik mavisi #2563eb, koyu arduvaz #0f172a, yüksek kontrast)
    ========================================================================== */
 
 .arch-research-framework {
@@ -11260,12 +11260,12 @@ iframe,
 }
 
 /* =========================================================
-   UNIVERSAL MINIMALIST FULLSCREEN IMAGE LIGHTBOX
-   Pure architectural presentation:
-   - Only the image itself, full screen with aspect ratio preserved
-   - Semi-transparent dark background with low opacity (rgba(0, 0, 0, 0.72))
-   - Click ANYWHERE on the screen (image or backdrop) to close
-   - Zero text, zero captions, zero buttons, zero card wrappers
+   HER YERDE SADE TAM EKRAN GÖRSEL LIGHTBOX
+   saf mimari sunum:
+   - sadece görselin kendisi, oranı korunarak tam ekran
+   - düşük opaklıkta yarı saydam koyu arka plan (rgba(0, 0, 0, 0.72))
+   - ekranda HERHANGİ bir yere tıkla (görsel ya da arka plan), kapansın
+   - hiç yazı, açıklama, buton, kart sarmalayıcı yok
    ========================================================= */
 .image-lightbox,
 .lightbox-overlay,
@@ -11356,7 +11356,7 @@ iframe,
     }
 }
 
-/* Minimalist Architectural Close Button */
+/* sade mimari kapatma butonu */
 .lightbox-close-btn {
     position: fixed !important;
     top: 24px !important;
@@ -11393,7 +11393,7 @@ iframe,
     border-color: rgba(255, 255, 255, 0.45) !important;
 }
 
-/* Minimalist Architectural Caption Pill */
+/* sade mimari açıklama hapı */
 .lightbox-caption,
 .lightbox-caption-text,
 #lightbox-caption {
@@ -11431,7 +11431,7 @@ iframe,
     opacity: 0 !important;
 }
 
-/* Suppress redundant toolbar controls */
+/* gereksiz araç çubuğu kontrollerini gizle */
 .lightbox-top-bar,
 .lightbox-top-info,
 .lightbox-controls,
@@ -11466,8 +11466,8 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
 }
 
 /* =========================================================
-   ABSOLUTE NATIVE OS MOUSE POINTER SUPPRESSION
-   Guarantees that no OS pointer / hand / arrow leaks anywhere
+   İŞLETİM SİSTEMİNİN FARE İMLECİNİ TAMAMEN GİZLE
+   hiçbir yerde sistem imleci / el / ok sızmasın
    ========================================================= */
 html, body, *, *::before, *::after,
 a, button, input, select, textarea, [role="button"],
@@ -11486,11 +11486,11 @@ img, picture, figure, canvas, svg,
 
 
 /* ==========================================================================
-   YENI-LAYOUT01: SPATIAL SQUARE MATRIX V3 (CALM GALLERY NEGATIVE SPACE)
-   - No background grid lines (.ulker-grid-bg removed)
-   - Empty squares (.sq-void-cell) are 100% pure negative space (no dashed borders)
-   - Pure 1:1 project images with exact original questions underneath
-   - Foreground SVG (z-index: 30) renders active connection lines & pills clearly
+   YENI-LAYOUT01: MEKANSAL KARE MATRİS V3 (SAKİN GALERİ NEGATİF ALANI)
+   - arka plan grid çizgileri yok (.ulker-grid-bg kaldırıldı)
+   - boş kareler (.sq-void-cell) %100 saf negatif alan (kesikli kenar yok)
+   - 1:1 proje görselleri, altında orijinal sorular birebir
+   - öndeki svg (z-index: 30) aktif bağlantı çizgilerini & hapları net çiziyor
    ========================================================================== */
 
 #tab-main,
@@ -11595,7 +11595,7 @@ img, picture, figure, canvas, svg,
     gap: 0.55rem;
 }
 
-/* Matrix Stage Wrapper — Calm architectural white without radial blobs */
+/* matris sahne sarmalayıcı — radyal lekeler olmadan sakin mimari beyaz */
 .matrix-stage-wrap {
     position: relative;
     width: 100%;
@@ -11610,7 +11610,7 @@ img, picture, figure, canvas, svg,
     background: none !important;
 }
 
-/* Dual SVG Connection Layers */
+/* çift svg bağlantı katmanları */
 .matrix-svg-layer {
     position: absolute;
     inset: 0;
@@ -11623,7 +11623,7 @@ img, picture, figure, canvas, svg,
     z-index: 2;
 }
 
-/* Foreground SVG sits ABOVE all project cards (z-index: 30) so active lines & labels are never covered! */
+/* öndeki svg bütün proje kartlarının ÜSTÜNDE (z-index: 30), aktif çizgiler & etiketler asla kapanmıyor! */
 .matrix-svg-fg {
     z-index: 30;
 }
@@ -11686,7 +11686,7 @@ img, picture, figure, canvas, svg,
     gap: 2.2rem;
 }
 
-/* Minimal Header */
+/* sade başlık */
 .matrix-topbar {
     display: flex;
     align-items: flex-end;
@@ -11781,7 +11781,7 @@ img, picture, figure, canvas, svg,
 }
 
 /* ==========================================================================
-   4-COLUMN SPATIAL SQUARE GRID WITH BREATHING ROOM
+   NEFES ALAN 4 SÜTUNLU MEKANSAL KARE GRİD
    ========================================================================== */
 .spatial-square-grid {
     display: grid;
@@ -11798,7 +11798,7 @@ img, picture, figure, canvas, svg,
 }
 
 /* ==========================================================================
-   ARCHITECTURAL GRAPHITE GRID (Quiet Continuous Hairlines in SVG)
+   MİMARİ GRAFİT GRİD (svg'de sakin kesintisiz ince çizgiler)
    ========================================================================== */
 .matrix-arch-grid-group {
     pointer-events: none;
@@ -11816,7 +11816,7 @@ img, picture, figure, canvas, svg,
     shape-rendering: crispEdges;
 }
 
-/* Clean, frameless gallery tile so images and questions breathe without box clutter */
+/* temiz, çerçevesiz galeri kutusu, görseller ve sorular kutu kalabalığı olmadan nefes alsın */
 .sq-project-tile {
     z-index: 6;
     background: transparent;
@@ -11908,7 +11908,7 @@ img, picture, figure, canvas, svg,
     white-space: nowrap;
 }
 
-/* Hover & Connected Partner States */
+/* hover & bağlı partner durumları */
 .sq-project-tile.is-matrix-focus {
     z-index: 25;
 }
@@ -11948,7 +11948,7 @@ img, picture, figure, canvas, svg,
 }
 
 /* ==========================================================================
-   SMOOTH COMPACTING FILTER PACK (Slide Up into Top Slots on Active Filter)
+   YUMUŞAK TOPLANAN FİLTRE (aktif filtrede üstteki boş yerlere kayıyor)
    ========================================================================== */
 .has-active-filter .sq-void-cell {
     display: none !important;
@@ -11974,7 +11974,7 @@ img, picture, figure, canvas, svg,
     box-shadow: none;
 }
 
-/* Subtle Dotted Background Line for Active Filter Connections */
+/* aktif filtre bağlantıları için hafif noktalı arka plan çizgisi */
 .matrix-svg-line-filter-dotted {
     stroke: rgba(17, 17, 17, 0.28);
     stroke-width: 1px;
@@ -11982,7 +11982,7 @@ img, picture, figure, canvas, svg,
     fill: none;
 }
 
-/* Intentional Empty Squares — Pure Negative Space */
+/* bilerek boş bırakılan kareler — saf negatif alan */
 .sq-void-cell {
     aspect-ratio: 1 / 1;
     border: none;
@@ -11991,7 +11991,7 @@ img, picture, figure, canvas, svg,
     z-index: 1;
 }
 
-/* Quiet Alcyone Intro Note in Top-Left Slot of Ülker Cluster */
+/* ülker kümesinin sol üst yerindeki sakin alcyone giriş notu */
 .sq-alcyone-cell {
     pointer-events: auto;
     display: flex;
@@ -12055,7 +12055,7 @@ img, picture, figure, canvas, svg,
     color: #ffffff;
 }
 
-/* Minimalist Filter Bar */
+/* sade filtre çubuğu */
 .sp-filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -12128,14 +12128,14 @@ img, picture, figure, canvas, svg,
 }
 
 /* ==========================================================================
-   CONCEPTUAL ARCHITECTURAL DIAGRAM (FRAMELESS OPEN SURFACE)
+   KAVRAMSAL MİMARİ DİYAGRAM (ÇERÇEVESİZ AÇIK YÜZEY)
    ========================================================================== */
 .sq-diagram-cell {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     z-index: 2;
-    pointer-events: none; /* No hover, purely static visual */
+    pointer-events: none; /* hover yok, tamamen sabit görsel */
     user-select: none;
 }
 
@@ -12215,7 +12215,7 @@ img, picture, figure, canvas, svg,
     color: #94a3b8;
 }
 
-/* Faint blueprint watermark text on grid */
+/* grid üstünde silik çizim filigranı yazısı */
 .matrix-arch-blueprint-text {
     font-family: var(--font-primary, 'Space Grotesk', sans-serif);
     font-size: 7.5px;
@@ -12225,12 +12225,12 @@ img, picture, figure, canvas, svg,
     fill: rgba(17, 17, 17, 0.34);
 }
 
-/* Dim celestial star motifs when hovering another card on the matrix */
+/* matriste başka karta hover'lanınca yıldız motiflerini söndür */
 .spatial-square-grid.is-hovering-matrix .sq-celestial-inner {
     opacity: 0.18;
 }
 
-/* Methodology sequence: warm paper, fine ink, and a restrained blue signal. */
+/* metodoloji sırası: sıcak kağıt, ince mürekkep ve ölçülü mavi bir işaret. */
 .arch-research-framework { background: transparent; border: 0; padding: 0; overflow-x: auto; }
 .arch-main-diagram-svg { min-width: 0; }
 .arch-step-card { fill: #fffefa; stroke: #e4dfd6; stroke-width: 1; transition: fill .22s ease, stroke .22s ease, transform .22s ease; }
@@ -12252,7 +12252,7 @@ img, picture, figure, canvas, svg,
   .arch-main-diagram-svg { min-width: 960px; }
 }
 
-/* Keep the methodology plate and every step card explicitly white. */
+/* metodoloji plakası ve her adım kartı açıkça beyaz kalsın. */
 .arch-research-framework,
 .arch-main-diagram-wrap { background: #ffffff !important; }
 .arch-main-diagram-svg .arch-step-card,
@@ -12262,7 +12262,7 @@ img, picture, figure, canvas, svg,
 .arch-diag-synthesis:hover .arch-step-card-final,
 .arch-diag-synthesis:focus .arch-step-card-final { fill: #ffffff !important; }
 
-/* Merope story: a softer, clearer companion to the methodology diagram. */
+/* merope hikayesi: metodoloji diyagramının daha yumuşak, daha net eşlikçisi. */
 .merope-modal-backdrop { background: rgba(37, 46, 55, .46); backdrop-filter: blur(5px); }
 .merope-modal-card { max-width: 820px; max-height: 90vh; padding: clamp(22px, 4vw, 38px); background: #fffefa; border: 1px solid #e3ded5; border-radius: 18px; box-shadow: 0 24px 72px rgba(35, 45, 55, .18); color: #28343d; }
 .merope-modal-header { border-color: #e7e2d9; }
@@ -12294,7 +12294,7 @@ img, picture, figure, canvas, svg,
   .merope-constellation-mark { width: 112px; justify-self: end; margin-top: -8px; }
 }
 
-/* Blue signal for the Ülker mark and selected navigation state. */
+/* ülker işareti ve seçili menü durumu için mavi işaret. */
 .ulker-dot,
 .ulker-nav-star { color: #2563eb !important; }
 .ulker-nav-star { margin-right: .38em; font-size: .9em; }

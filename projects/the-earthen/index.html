@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css?v=20261201-headings2">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -35,13 +35,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #c2410c; --proj-rgb: 194, 65, 12; --proj-accent2: #d97706; --proj-accent2-rgb: 217, 119, 6;">
-    <!-- Architectural Grid & Registration Marks Background -->
+    <!-- mimari grid & hizalama işaretli arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -68,12 +68,12 @@
             <span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.<br>STATED: AI ASSISTED WITH THE TEXT EDITING AND LAYOUT OF THIS PAGE, AND WITH THE RENDERS LABELED BELOW.</span>
         </div>
 
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">THE EARTHEN</h1>
                         <div class="editorial-narrative-grid">
@@ -95,10 +95,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -132,14 +132,14 @@
                 </div>
             </div>
 
-            <!-- Hero: the body inside the material cycle -->
+            <!-- giriş: malzeme döngüsünün içindeki beden -->
             <figure class="te-figure te-hero">
                 <img src="./assets/collage-atmosphere-mudbath.jpg?v=20261201-notext" alt="First idea collage: a person bathing in mud, another kneading material, a third standing in a clay pool, and seeds being planted on the terrace above" width="1481" height="1106" decoding="async">
                 <figcaption>First idea collage</figcaption>
             </figure>
         </section>
 
-        <!-- 01 · THE QUESTION -->
+        <!-- 01 · SORU -->
         <section id="inquiry" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
@@ -161,7 +161,7 @@
             </figure>
         </section>
 
-        <!-- 02 · SITE & POSITION -->
+        <!-- 02 · ALAN & KONUM -->
         <section id="manifesto" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -182,7 +182,7 @@
             </div>
         </section>
 
-        <!-- 03 · THE CORE IDEA -->
+        <!-- 03 · ANA FİKİR -->
         <section id="cycle" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -241,7 +241,7 @@
             </figure>
         </section>
 
-        <!-- 04 · THE BUILDING AS PARTICIPANT -->
+        <!-- 04 · KATILIMCI OLARAK YAPI -->
         <section id="metabolism" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
@@ -325,7 +325,7 @@
             </figure>
         </section>
 
-        <!-- 05 · DRAWINGS -->
+        <!-- 05 · ÇİZİMLER -->
         <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
@@ -351,7 +351,7 @@
             </div>
         </section>
 
-        <!-- 06 · MAIN PRESENTATION BOARD -->
+        <!-- 06 · ANA SUNUM PAFTASI -->
         <section id="boards" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
@@ -364,7 +364,7 @@
         </section>
     </main>
 
-    <!-- Page Scripts -->
+    <!-- sayfa scriptleri -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>

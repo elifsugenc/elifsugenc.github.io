@@ -1,5 +1,5 @@
 /* =========================================================
-   SPROUTING GARDEN — ARCHITECTURAL PROJECT DETAIL STYLES
+   SPROUTING GARDEN — MİMARİ PROJE DETAY STİLLERİ
    Elifsu Genç Portfolio
    ========================================================= */
 
@@ -26,7 +26,7 @@
     cursor: none !important;
 }
 
-/* Custom Cursor - Hardware 1:1 GPU Accelerated Transform */
+/* özel imleç - donanım hızlandırmalı 1:1 gpu transform */
 #cursor-wrapper {
     position: fixed;
     top: 0;
@@ -77,7 +77,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Subtle Architectural Blueprint Grid Background */
+/* hafif mimari çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -89,7 +89,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -183,7 +183,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Page Layout Container */
+/* sayfa düzeni kutusu */
 .project-page-container {
     position: relative;
     max-width: 880px;
@@ -192,7 +192,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 70px;
 }
@@ -252,7 +252,7 @@ body.project-detail-body {
     margin-bottom: 24px;
 }
 
-/* Award Highlights Banner */
+/* ödül şeridi */
 .award-hero-banner {
     display: flex;
     gap: 16px;
@@ -285,7 +285,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Architectural Specs Grid */
+/* mimari bilgi gridi */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -319,7 +319,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Hero Visual Card */
+/* giriş görsel kartı */
 .hero-visual-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -373,7 +373,7 @@ body.project-detail-body {
     font-weight: 600;
 }
 
-/* Sections */
+/* bölümler */
 .project-section {
     margin-bottom: 90px;
     padding-top: 40px;
@@ -405,7 +405,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Manifesto Grid */
+/* manifesto gridi */
 .manifesto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -444,7 +444,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Bilingual Statements */
+/* iki dilli metinler */
 .bilingual-container {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -501,7 +501,7 @@ body.project-detail-body {
     line-height: 1.6;
 }
 
-/* Feature 2-Column (Ritual & Sprouting Plate) */
+/* öne çıkan 2 sütun (ritüel & filizlenme plakası) */
 .feature-two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -621,7 +621,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Exploded Axonometric Layout */
+/* patlatılmış aksonometri düzeni */
 .axo-highlight-wrapper {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -699,7 +699,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Programs Dual Grid (Kitchen & Toilet) */
+/* programlar ikili grid (mutfak & tuvalet) */
 .programs-dual-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -755,7 +755,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Drawings Gallery */
+/* çizimler galerisi */
 .drawings-gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -818,7 +818,7 @@ body.project-detail-body {
     color: var(--text-secondary);
 }
 
-/* Physical Models Grid */
+/* maketler gridi */
 .models-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -864,7 +864,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Presentation Boards Section */
+/* sunum paftaları bölümü */
 .boards-intro {
     font-size: 1rem;
     color: var(--text-secondary);
@@ -938,7 +938,7 @@ body.project-detail-body {
     color: var(--text-secondary);
 }
 
-/* Booklet Action Box */
+/* kitapçık kutusu */
 .booklet-action-box {
     background: #ffffff;
     border: 1px solid var(--accent-blue);
@@ -983,7 +983,7 @@ body.project-detail-body {
     transform: translateY(-2px);
 }
 
-/* Bottom Navigation */
+/* alt menü */
 .project-bottom-nav {
     margin-top: 80px;
     border-top: 1px solid var(--border-light);
@@ -1046,7 +1046,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Lightbox Modal */
+/* lightbox modal */
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -1113,7 +1113,7 @@ body.project-detail-body {
     line-height: 1.4;
 }
 
-/* Responsive adjustments */
+/* ekran boyutuna göre ayarlar */
 @media (max-width: 992px) {
     .feature-two-col,
     .axo-highlight-wrapper,
@@ -1152,7 +1152,7 @@ body.project-detail-body {
     }
 }
 
-/* Narrative rows: column widths follow the drawings' proportions */
+/* anlatı satırları: sütun genişlikleri çizimlerin oranına uyuyor */
 @media (min-width: 761px) {
     .nr-split.sg-mapping { grid-template-columns: minmax(0, 8.02fr) minmax(0, 14.4fr); gap: 20px; }
     .nr-split.sg-ritual { grid-template-columns: minmax(0, 14.04fr) minmax(0, 7.0fr); gap: 20px; }

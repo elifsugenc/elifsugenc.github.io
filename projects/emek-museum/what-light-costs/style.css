@@ -1,4 +1,4 @@
-/* What Light Costs — The Skylight */
+/* What Light Costs — çatı camı */
 :root {
     --ink: #ece4d6;
     --soft: #a99d8c;
@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; }
 }
 .sk-scene.is-pointing { cursor: pointer; }
 
-/* ---------- Chrome ---------- */
+/* ---------- arayüz ---------- */
 .lr-back, .lr-sound {
     position: fixed;
     top: 18px;
@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
     z-index: 1;
 }
 
-/* ---------- Intro ---------- */
+/* ---------- giriş ---------- */
 .lr-intro {
     position: fixed;
     inset: 0;
@@ -111,7 +111,7 @@ body:not(.is-intro) .lr-intro { opacity: 0; pointer-events: none; }
     outline: none;
 }
 
-/* ---------- Reading ---------- */
+/* ---------- okuma ---------- */
 .sk-reading {
     position: fixed;
     left: 50%;
@@ -176,7 +176,7 @@ body.is-intro .sk-reading, body.is-end .sk-reading { opacity: 0; }
 }
 .lr-tip.is-on { opacity: 1; }
 
-/* ---------- Timeline ---------- */
+/* ---------- zaman çizelgesi ---------- */
 .sk-bar {
     position: fixed;
     left: 0; right: 0; bottom: 22px;
@@ -215,7 +215,7 @@ body.is-intro .sk-bar, body.is-end .sk-bar { opacity: 0; pointer-events: none; }
 }
 .sk-count span { color: var(--ink); }
 
-/* ---------- End ---------- */
+/* ---------- son ---------- */
 .lr-end {
     position: fixed;
     inset: 0;

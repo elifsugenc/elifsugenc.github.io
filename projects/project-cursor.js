@@ -1,7 +1,7 @@
 // =========================================================
-// ELIFSU GENÇ PORTFOLIO — PROJECT PAGES UNIFIED CUSTOM CURSOR
-// Hardware-accelerated 60+ FPS smooth tracking with GPU layer
-// Complete suppression of native cursor and scroll-glitch protection
+// ELIFSU GENÇ PORTFOLIO — PROJE SAYFALARINDA ORTAK ÖZEL İMLEÇ
+// gpu katmanıyla donanım hızlandırmalı 60+ fps yumuşak takip
+// sistem imleci tamamen gizli ve scroll aksaklığına karşı korumalı
 // =========================================================
 
 (function() {
@@ -10,7 +10,7 @@
     if (window.__portfolioProjectCursorInitialized) return;
     window.__portfolioProjectCursorInitialized = true;
 
-    // Dynamically ensure project-related.js is loaded
+    // project-related.js yüklü olduğundan emin ol
     if (!document.querySelector('script[src*="project-related.js"]')) {
         const relScript = document.createElement('script');
         relScript.src = '../project-related.js';
@@ -18,7 +18,7 @@
         document.head.appendChild(relScript);
     }
 
-    // Ensure clean URLs on all project pages (strip trailing /index.html and any ?from=... parameters)
+    // bütün proje sayfalarında temiz url (sondaki /index.html ve ?from=... gibi parametreleri at)
     try {
         const searchParams = new URLSearchParams(window.location.search);
         const fromParam = searchParams.get('from');
@@ -35,14 +35,14 @@
         let cursorWrapper = document.getElementById('cursor-wrapper');
         let customCursor = document.getElementById('custom-cursor');
 
-        // Dynamically ensure DOM elements exist
+        // dom elemanlarının var olduğundan emin ol
         if (!cursorWrapper) {
             cursorWrapper = document.createElement('div');
             cursorWrapper.id = 'cursor-wrapper';
             document.documentElement.appendChild(cursorWrapper);
         } else if (cursorWrapper.parentElement !== document.documentElement) {
-            // Crucial: Mount directly to documentElement (<html>)
-            // This prevents ANY body transform or scroll offset from ever affecting the fixed position!
+            // önemli: direkt documentElement'e (<html>) ekle
+            // böylece body'deki transform ya da scroll kayması fixed konumu ASLA etkilemiyor!
             document.documentElement.appendChild(cursorWrapper);
         }
 
@@ -52,11 +52,11 @@
             cursorWrapper.appendChild(customCursor);
         }
 
-        // Clean up any stray text/label elements inside cursor wrapper
+        // imleç kutusunun içinde kalan yazı/etiket elemanlarını temizle
         const strayLabels = cursorWrapper.querySelectorAll('#cursor-label, .cursor-label');
         strayLabels.forEach(el => el.remove());
 
-        // Start hidden until user moves mouse
+        // kullanıcı fareyi oynatana kadar gizli başla
         cursorWrapper.style.opacity = '0';
         cursorWrapper.style.transition = 'opacity 0.2s ease';
 
@@ -81,7 +81,7 @@
             }
         }, { passive: true });
 
-        // Image elements selector — triggers solid blue dot expansion (NO question mark, NO hollow ring)
+        // görsel elemanlar seçicisi — dolu mavi noktayı büyütüyor (soru işareti YOK, boş halka YOK)
         const imageSelector = [
             'img:not(.brand-logo-gif):not([src*="favicon"])',
             '.zoomable-image-container',
@@ -107,7 +107,7 @@
             '.lightbox-img'
         ].join(', ');
 
-        // Interactive UI elements selector (buttons, navigation links, tabs, form controls)
+        // etkileşimli arayüz elemanları seçicisi (butonlar, menü linkleri, sekmeler, form kontrolleri)
         const interactiveSelector = [
             'a',
             'button',
@@ -156,12 +156,12 @@
             }
         }
 
-        // On scroll: position:fixed keeps cursor locked to screen. Zero forced layout reflows!
+        // scroll'da: position:fixed imleci ekrana kilitli tutuyor. hiç zorunlu reflow yok!
         window.addEventListener('scroll', () => {
-            // Hover states update naturally via mouseover/mousemove without layout thrashing
+            // hover durumları mouseover/mousemove ile doğal güncelleniyor, layout zorlanmıyor
         }, { passive: true });
 
-        // Hide when mouse exits window
+        // fare pencereden çıkınca gizle
         document.addEventListener('mouseleave', () => {
             cursorWrapper.style.opacity = '0';
             customCursor.classList.remove('cursor-hover', 'cursor-img-hover');
@@ -173,7 +173,7 @@
             }
         });
 
-        // Event delegation for rock-solid hover states across dynamic and static elements
+        // dinamik ve statik elemanlarda sağlam hover için event delegation
         document.addEventListener('mouseover', (e) => {
             if (e.target && e.target.closest) {
                 updateCursorHoverState(e.target);
@@ -189,8 +189,8 @@
     }
 
     // =========================================================
-    // IN-PAGE ANCHOR NAVIGATION WITHOUT HISTORY POLLUTION
-    // Prevents in-page # links from creating back-button traps
+    // GEÇMİŞİ KİRLETMEDEN SAYFA İÇİ ÇAPA LİNKLERİ
+    // sayfa içi # linkleri geri tuşunu tuzağa düşürmesin
     // =========================================================
     document.addEventListener('click', function(e) {
         const link = e.target.closest('a[href^="#"]');
@@ -203,7 +203,7 @@
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth' });
-                // Use replaceState so in-page browsing NEVER traps the back button!
+                // replaceState kullan, sayfa içinde gezmek geri tuşunu ASLA tuzağa düşürmesin!
                 if (window.history && window.history.replaceState) {
                     window.history.replaceState(null, '', hash);
                 }
@@ -212,9 +212,9 @@
     });
 
     // =========================================================
-    // UNIVERSAL SAFE RETURN TO PREVIOUS PORTFOLIO VIEW
-    // Always returns directly to the exact spot where the user came from
-    // Never traps the user in in-page # hash history!
+    // PORTFOLYODA ÖNCEKİ GÖRÜNÜME HER YERDEN GÜVENLİ DÖNÜŞ
+    // kullanıcı nereden geldiyse hep tam oraya dönüyor
+    // sayfa içi # geçmişinde asla takılıp kalmıyor!
     // =========================================================
     window.handleProjectReturn = function(e) {
         if (e) {
@@ -222,7 +222,7 @@
             e.stopPropagation();
         }
 
-        // 1. Try exact returnUrl from sessionStorage
+        // 1. önce sessionStorage'daki returnUrl'i dene
         try {
             sessionStorage.setItem('portfolio_return_active', 'true');
             const returnUrl = sessionStorage.getItem('portfolio_return_url');
@@ -232,7 +232,7 @@
             }
         } catch (err) {}
 
-        // 2. Try URL query parameter ?from=...
+        // 2. url'deki ?from=... parametresini dene
         try {
             const params = new URLSearchParams(window.location.search);
             const from = params.get('from');
@@ -254,7 +254,7 @@
             }
         } catch (err) {}
 
-        // 3. Fallback to browser history back if previous page was our site
+        // 3. önceki sayfa bizim siteyse tarayıcının geri'sine düş
         try {
             if (document.referrer && document.referrer.includes(window.location.host)) {
                 window.history.back();
@@ -262,7 +262,7 @@
             }
         } catch (err) {}
 
-        // 4. Default fallback to portfolio root
+        // 4. olmazsa portfolyo ana sayfası
         window.location.href = '../../';
         return false;
     };
@@ -300,7 +300,7 @@
         } catch (err) {}
     }
 
-    // Event delegation for all return links on project pages
+    // proje sayfalarındaki bütün geri dönüş linkleri için event delegation
     document.addEventListener('click', function(e) {
         const btn = e.target.closest('.back-link, .back-btn, .footer-nav-btn, .footer-back-link, .pnav-center-btn, .center-directory-btn');
         if (btn) {
@@ -309,9 +309,9 @@
     });
 
     // =========================================================
-    // UNIVERSAL LIGHTBOX CONTROLLER (CLICK ANYWHERE TO CLOSE)
-    // Pure minimal fullscreen image viewer, zero text noise, dark translucent overlay
-    // Zero layout shift via stable scroll locking + padding compensation
+    // HER YERDE ÇALIŞAN LIGHTBOX (HER YERE TIKLA, KAPANSIN)
+    // sade tam ekran görsel görüntüleyici, hiç yazı yok, yarı saydam koyu katman
+    // scroll kilidi + padding dengelemesiyle hiç kayma olmuyor
     // =========================================================
     let lastLightboxOpenedTime = 0;
     let isBodyScrollLocked = false;
@@ -341,14 +341,14 @@
         isBodyScrollLocked = false;
     };
 
-    // Image click zoom completely disabled per user preference
+    // görsele tıklayıp zoom tamamen kapalı, öyle istedim
     window.openLightbox = function() {};
     window.closeLightbox = function() {};
     window.openUniversalFullscreenImage = function() {};
     window.closeLightboxDirect = function() {};
     window.openBoardLightbox = function() {};
 
-    // Prevent any clicks on images or zoom containers from triggering lightbox
+    // görsellere ya da zoom kutularına tıklamak lightbox'ı açmasın
     document.addEventListener('click', function(e) {
         const clickedImg = e.target.closest('img, .zoomable-image-container, .board-compact-card');
         if (clickedImg && !clickedImg.closest('a, button, input, textarea, select, [role="button"]')) {

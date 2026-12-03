@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -35,13 +35,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #ea580c; --proj-rgb: 234, 88, 12; --proj-accent2: #d97706; --proj-accent2-rgb: 217, 119, 6;">
-    <!-- Subtle Architectural Blueprint Grid Background -->
+    <!-- hafif mimari çizim gridi arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -66,12 +66,12 @@
 
     <main class="project-page-container">
         
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title, Description, and Role -->
+                    <!-- sol: başlık, açıklama ve rol -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">BAJO LA FRESCA</h1>
                         <div class="editorial-narrative-grid">
@@ -99,10 +99,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Authors</span>
@@ -148,7 +148,7 @@
                 </div>
             </div>
 
-            <!-- Hero Showcase Image -->
+            <!-- giriş görseli -->
             <div class="visual-feature-plate zoomable-image-container" onclick="openLightbox('./assets/bajo-la-fresca-courtyard-wide.jpg', 'Bajo La Fresca: Suspended textile canopy in Patio San Basilio 44 during the Fiesta de los Patios de Córdoba')">
                 <div class="visual-plate-caption">
                     <div class="caption-meta-row">
@@ -164,7 +164,7 @@
             </div>
         </section>
 
-        <!-- SECTION 01: HISTORICAL TRADITION & PATIO SAN BASILIO 44 -->
+        <!-- BÖLÜM 01: TARİHİ GELENEK & PATIO SAN BASILIO 44 -->
         <section id="tradition" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
@@ -223,7 +223,7 @@
             </figure>
         </section>
 
-        <!-- SECTION 02: THE INTERVENTION -->
+        <!-- BÖLÜM 02: MÜDAHALE -->
         <section id="intervention" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -265,7 +265,7 @@
             </div>
         </section>
 
-        <!-- SECTION 03: FABRICATION & PROTOTYPING -->
+        <!-- BÖLÜM 03: ÜRETİM & PROTOTİP -->
         <section id="fabrication" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -276,7 +276,7 @@
                 The journey from conceptual drawing to physical installation was driven by hands-on physical prototyping, testing fabric behavior, structural tension, and pocket formation under real atmospheric forces:
             </p>
 
-            <!-- Iteration 01 -->
+            <!-- deneme 01 -->
             <div style="margin-bottom: 36px;">
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">ITERATION 01: Hand-Sewn Pockets &amp; Structural Limits</h3>
                 <p class="section-lead-text" style="font-size: 0.95rem; margin-bottom: 20px;">
@@ -314,7 +314,7 @@
                 </div>
             </div>
 
-            <!-- Iteration 02 -->
+            <!-- deneme 02 -->
             <div>
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">ITERATION 02: Sinusoidal Wave Geometry &amp; Pleated Rigidity</h3>
                 <p class="section-lead-text" style="font-size: 0.95rem; margin-bottom: 20px;">
@@ -353,7 +353,7 @@
             </div>
         </section>
 
-        <!-- SECTION 04: BOTANICAL PIGMENTS & OLFACTORY INFUSION -->
+        <!-- BÖLÜM 04: BİTKİSEL PİGMENTLER & KOKU -->
         <section id="scent" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
@@ -409,7 +409,7 @@
             </div>
         </section>
 
-        <!-- SECTION 05: ON-SITE INSTALLATION & PATIO ARCHIVE -->
+        <!-- BÖLÜM 05: SAHADA KURULUM & PATIO ARŞİVİ -->
         <section id="installation" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
@@ -465,7 +465,7 @@
             </figure>
         </section>
 
-        <!-- SECTION 06: BILINGUAL CURATORIAL STATEMENTS -->
+        <!-- BÖLÜM 06: İKİ DİLLİ KÜRATÖRYEL METİNLER -->
         <section id="statement" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
@@ -490,14 +490,14 @@
             </div>
         </section>
 
-        <!-- SECTION 07: FESTIVAL FEATURE & RESEARCH ARCHIVE -->
+        <!-- BÖLÜM 07: FESTİVAL HABERİ & ARAŞTIRMA ARŞİVİ -->
         <section id="presentation" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">07</span>
                 <span class="sec-title">FESTIVAL FEATURE &amp; RESEARCH ARCHIVE</span>
             </div>
 
-            <!-- Published Festival Article Banner -->
+            <!-- yayınlanan festival yazısı şeridi -->
             <div class="document-dl-banner" style="margin-bottom: 20px;">
                 <div class="doc-info">
                     <span class="caption-tag" style="margin-bottom: 4px;">EXPLORE CÓRDOBA // EDITORIAL FEATURE</span>
@@ -510,7 +510,7 @@
                 </a>
             </div>
 
-            <!-- Official Festival Instagram Banner -->
+            <!-- festivalin resmi instagram şeridi -->
             <div class="document-dl-banner" style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.5); border: 1px solid var(--border-light);">
                 <div class="doc-info">
                     <span class="caption-tag" style="margin-bottom: 4px; color: var(--text-muted);">FESTIVAL DISPATCH // INSTAGRAM ARCHIVE</span>
@@ -523,7 +523,7 @@
                 </a>
             </div>
 
-            <!-- Interactive Festival Installation Map Banner -->
+            <!-- festival kurulum haritası şeridi -->
             <div class="document-dl-banner" style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.5); border: 1px solid var(--border-light);">
                 <div class="doc-info">
                     <span class="caption-tag" style="margin-bottom: 4px; color: var(--text-muted);">INTERACTIVE MAP // GOOGLE MAPS TOUR</span>
@@ -536,7 +536,7 @@
                 </a>
             </div>
 
-            <!-- Project Dossier / Presentation PDF Download Banner -->
+            <!-- proje dosyası / sunum pdf indirme şeridi -->
             <div class="document-dl-banner" style="background: rgba(255, 255, 255, 0.6); border: 1px solid var(--border-light);">
                 <div class="doc-info">
                     <span class="caption-tag" style="margin-bottom: 4px; color: var(--text-muted);">ACADEMIC DOSSIER // AA VISITING SCHOOL</span>
@@ -552,7 +552,7 @@
 
     </main>
 
-    <!-- Fullscreen Lightbox Modal -->
+    <!-- tam ekran lightbox modal -->
     <div id="image-lightbox" class="image-lightbox" onclick="closeLightbox(event)">
         <div class="lightbox-content-box" onclick="event.stopPropagation()">
             <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close lightbox">&times;</button>
@@ -561,7 +561,7 @@
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- scriptler -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>

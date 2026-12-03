@@ -1,17 +1,17 @@
-// Presentation boards beside each project page.
-// Desktop: boards sit in the empty margins left and right of the text and
-// follow the reader down the page with a slight lag. Narrow screens: they
-// become a small stack of cards in the bottom-left corner that fans open on
-// tap. Any board opens large on click.
+// her proje sayfasının yanında sunum paftaları.
+// masaüstü: paftalar metnin sağında ve solundaki boş kenarlarda duruyor ve
+// okuyucuyu biraz gecikmeyle aşağı takip ediyor. dar ekranlar: sol alt köşede
+// küçük bir kart destesine dönüşüyor, dokununca yelpaze gibi açılıyor.
+// her pafta tıklayınca büyük açılıyor.
 //
-// To fill a page, set before this script:
+// bir sayfayı doldurmak için bu script'ten önce yaz:
 //   <script>window.PROJECT_BOARDS = [{ src: './assets/board-1.jpg', full: './assets/board-1-full.jpg',
 //       title: 'Board 01', w: 2000, h: 1125 }, ...];</script>
-// src is the small preview beside the text; srcset (optional) gives sharp 1x/2x
-// previews; full (optional) is the sharp file opened in the zoomable viewer.
-// A booklet is a board with pages: [url, ...]; its src is the cover, and it
-// opens as a book (two-page spreads on wide screens, single pages on phones).
-// Without it, four empty placeholders are shown.
+// src metnin yanındaki küçük önizleme; srcset (isteğe bağlı) net 1x/2x
+// önizlemeler veriyor; full (isteğe bağlı) zoom'lu görüntüleyicide açılan net dosya.
+// kitapçık, pages: [url, ...] olan bir pafta; src kapak oluyor ve kitap gibi
+// açılıyor (geniş ekranda çift sayfa, telefonda tek sayfa).
+// hiç pafta yoksa dört boş yer tutucu gösteriliyor.
 (function () {
     'use strict';
     if (window.__projectBoards) return;
@@ -43,7 +43,7 @@
         if (b.src) {
             var img = document.createElement('img');
             img.src = b.src;
-            // Small previews: sharp 1x/2x files chosen for the screen
+            // küçük önizlemeler: ekrana göre seçilen net 1x/2x dosyalar
             if (b.srcset && cls !== 'pb-large') {
                 img.srcset = b.srcset;
                 img.sizes = '320px';
@@ -63,11 +63,11 @@
     function build() {
         var main = document.querySelector('main');
         if (!main) return;
-        // The page's fade-in leaves a transform on <body>, which would pin
-        // fixed elements to the page instead of the screen; mount outside it.
+        // sayfanın fade-in'i <body>'de bir transform bırakıyor, bu da fixed elemanları
+        // ekrana değil sayfaya sabitliyor; o yüzden dışarıya ekle.
         var host = document.documentElement;
 
-        // Desktop rail: every board in the left margin
+        // masaüstü rayı: her pafta sol kenarda
         var rails = ['left'].map(function (side) {
             var rail = document.createElement('aside');
             rail.className = 'pb-rail pb-rail--' + side;
@@ -80,7 +80,7 @@
             return { el: rail, inner: inner, y: 0 };
         });
 
-        // Mobile stack
+        // mobil deste
         var stack = document.createElement('div');
         stack.className = 'pb-stack';
         var deck = document.createElement('button');
@@ -114,7 +114,7 @@
             if (!stack.contains(e.target)) setOpen(false);
         });
 
-        // Lightbox
+        // lightbox
         var box = document.createElement('div');
         box.className = 'pb-lightbox';
         box.setAttribute('role', 'dialog');
@@ -130,7 +130,7 @@
         var body = box.querySelector('.pb-lightbox-body');
         var lastFocus = null;
 
-        // Zoom and pan inside the lightbox
+        // lightbox içinde zoom ve kaydırma
         var zoomBar = box.querySelector('.pb-zoombar');
         var zoomLevel = box.querySelector('.pb-zoom-level');
         var MAX = 6;
@@ -142,15 +142,15 @@
         function applyZoom(animate) {
             if (!z.img) return;
             if (!z.w || !z.h) measure();
-            // Keep the board from being dragged fully out of view
+            // paftanın tamamen görüş dışına sürüklenmesini engelle
             var limX = Math.max(0, (z.w * z.s - window.innerWidth) / 2 + 60);
             var limY = Math.max(0, (z.h * z.s - window.innerHeight) / 2 + 60);
             if (z.s <= 1) { z.x = 0; z.y = 0; }
             z.x = Math.max(-limX, Math.min(limX, z.x));
             z.y = Math.max(-limY, Math.min(limY, z.y));
-            // Resize the image box directly instead of transform: scale(), so the browser
-            // re-rasterizes from the full-resolution source at every zoom level.
-            // !important: the shared project theme resets transforms/transitions on images.
+            // transform: scale() yerine görsel kutusunu direkt boyutlandır, böylece tarayıcı
+            // her zoom seviyesinde tam çözünürlüklü kaynaktan yeniden çiziyor.
+            // !important: ortak proje teması görsellerde transform/transition'ları sıfırlıyor.
             z.img.style.setProperty('transition', animate ? 'width 0.22s ease, height 0.22s ease, transform 0.22s ease' : 'none', 'important');
             z.img.style.setProperty('max-width', 'none', 'important');
             z.img.style.setProperty('max-height', 'none', 'important');
@@ -160,7 +160,7 @@
             box.classList.toggle('is-zoomed', z.s > 1.01);
             zoomLevel.textContent = Math.round(z.s * 100) + '%';
         }
-        // Zoom to scale ns, keeping the screen point (px, py) still
+        // ns ölçeğine zoom yap, ekrandaki (px, py) noktası yerinde kalsın
         function zoomAt(ns, px, py, animate) {
             ns = Math.max(1, Math.min(MAX, ns));
             var dx = px - z.cx, dy = py - z.cy;
@@ -169,7 +169,7 @@
             z.s = ns;
             applyZoom(animate);
         }
-        // Fitted 1x size and viewport centre of the board image
+        // pafta görselinin sığdırılmış 1x boyutu ve ekran merkezi
         function measure() {
             if (!z.img) return;
             var maxW = window.innerWidth * 0.92;
@@ -245,7 +245,7 @@
             if (!pointers[e.pointerId]) return;
             delete pointers[e.pointerId];
             var ids = Object.keys(pointers);
-            // After a pinch, carry on panning with the remaining finger
+            // iki parmakla zoom'dan sonra kalan parmakla kaydırmaya devam
             drag = ids.length === 1 ? { x: pointers[ids[0]].x, y: pointers[ids[0]].y, ox: z.x, oy: z.y } : null;
         }
         window.addEventListener('pointerup', endPointer);
@@ -255,19 +255,19 @@
             if (book && !book.flipping) renderBook();
         });
 
-        // ---------- Booklet: a board with pages turns like a book ----------
+        // ---------- kitapçık: sayfaları olan pafta kitap gibi çevriliyor ----------
         var book = null;
         var FLIP_MS = 720;
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         function spreadMode() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.15; }
-        // Pages shown together: the cover alone, then pairs, like a bound booklet
+        // birlikte görünen sayfalar: önce tek başına kapak, sonra ikişer, ciltli kitapçık gibi
         function spreadAt(n, total, wide) {
             if (!wide) return [n];
             if (n === 0) return [0];
             var left = n % 2 === 1 ? n : n - 1;
             return left + 1 < total ? [left, left + 1] : [left];
         }
-        // Left and right slots of a spread; null is an empty side
+        // çift sayfanın sol ve sağ yeri; null boş taraf
         function slotsOf(shown, wide) {
             if (!wide) return [shown[0]];
             if (shown[0] === 0) return [null, 0];
@@ -299,7 +299,7 @@
             book.count.textContent = (first === last ? first : first + '\u2013' + last) + ' / ' + total;
             book.prev.disabled = shown[0] === 0;
             book.next.disabled = shown[shown.length - 1] >= total - 1;
-            // Warm up the next and previous spreads
+            // sonraki ve önceki çift sayfayı önceden hazırla
             [last, last + 1, first - 2, first - 3].forEach(function (p) {
                 if (p >= 0 && p < total) { var im = new Image(); im.src = book.b.pages[p]; }
             });
@@ -311,8 +311,8 @@
             book.stage.appendChild(spreadEl(slotsOf(book.shown, book.wide)));
             updateChrome();
         }
-        // One leaf turns over the spine: its front is the page being left,
-        // its back the page being arrived at
+        // sırtın üstünden tek yaprak dönüyor: önü bırakılan sayfa,
+        // arkası varılan sayfa
         function turn(step) {
             if (!book || book.flipping) return;
             var total = book.b.pages.length, shown = book.shown, wide = book.wide;
@@ -352,7 +352,7 @@
                 book.flipping = false;
                 renderBook();
             }
-            // Commit the start angle, then set the end angle: the transition runs
+            // başlangıç açısını sabitle, sonra bitiş açısını ver: geçiş çalışıyor
             leaf.getBoundingClientRect();
             leaf.classList.add('is-turning');
             leaf.style.transform = 'rotateY(' + to + 'deg)';
@@ -376,7 +376,7 @@
             };
             book.prev.addEventListener('click', function (e) { e.stopPropagation(); turn(-1); });
             book.next.addEventListener('click', function (e) { e.stopPropagation(); turn(1); });
-            // Click the right-hand page to go on, the left-hand one to go back
+            // ilerlemek için sağdaki sayfaya, geri dönmek için soldakine tıkla
             book.stage.addEventListener('click', function (e) {
                 e.stopPropagation();
                 if (book.swiped) { book.swiped = false; return; }
@@ -386,7 +386,7 @@
                 var onLeft = book.wide ? page === page.parentNode.firstElementChild : e.clientX < r.left + r.width / 2;
                 turn(onLeft ? -1 : 1);
             });
-            // Swipe sideways to turn
+            // çevirmek için yana kaydır
             var sx = null, sy = 0;
             book.stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
             book.stage.addEventListener('pointerup', function (e) {
@@ -421,7 +421,7 @@
             if (z.img) {
                 z.img.loading = 'eager';
                 z.img.draggable = false;
-                // Show the preview at once, then swap in the sharp file
+                // önizlemeyi hemen göster, sonra net dosyayla değiştir
                 if (b.full) {
                     var shown = z.img, hi = new Image();
                     box.classList.add('is-loading');
@@ -462,7 +462,7 @@
         }
         box.addEventListener('click', function (e) {
             if (e.target.closest('.pb-close')) { closeBoard(); return; }
-            // A plain click on the empty backdrop closes; one that ends a drag does not
+            // boş arka plana düz tık kapatıyor; sürüklemeyle biten tık kapatmıyor
             if (!moved && (e.target === box || e.target === body)) closeBoard();
         });
         box.addEventListener('keydown', function (e) {
@@ -484,7 +484,7 @@
             if (c) { setOpen(false); openBoard(+c.dataset.index); }
         });
 
-        // Fit the rails into the margins beside the main column
+        // rayları ana sütunun yanındaki kenarlara sığdır
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         var mode = '';
         function layout() {
@@ -499,7 +499,7 @@
             if (mode === 'rails') fitRail(rails[0], r.left);
         }
 
-        // Pick one or two columns, whichever gives the larger boards
+        // bir ya da iki sütun seç, hangisi paftaları daha büyük gösteriyorsa
         var GAP = 18;
         function fitRail(rail, gutter) {
             var n = boards.length;
@@ -520,7 +520,7 @@
             rail.el.style.left = Math.round((gutter - total) / 2) + 'px';
         }
 
-        // Follow with a slight lag behind the scroll
+        // scroll'u hafif gecikmeyle takip et
         var lastY = window.scrollY, raf = 0;
         function tick() {
             raf = 0;
@@ -538,12 +538,12 @@
         window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
         window.addEventListener('resize', layout);
         layout();
-        // Fonts and images can shift the column a little after load
+        // fontlar ve görseller yüklendikten sonra sütunu biraz kaydırabiliyor
         window.addEventListener('load', layout);
     }
 
-    // Build once both the page and the board styles are ready, so nothing
-    // shows unstyled for a moment
+    // sayfa ve pafta stilleri hazır olunca bir kere kur, bir an bile
+    // stilsiz bir şey görünmesin
     var cssReady = new Promise(function (res) {
         css.onload = res;
         css.onerror = res;

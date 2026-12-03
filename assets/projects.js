@@ -113,11 +113,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let isSwitching = false;
     let nodeTimer = null;
     
-    // UI Elements
+    // arayüz elemanları
     const linesContainer = document.getElementById('network-lines');
     const eyeSvg = document.querySelector('.sketch-eye-open');
     
-    // Create dedicated iris stage inside eye SVG so ONLY iris slides
+    // göz svg'sinin içine ayrı bir iris sahnesi, SADECE iris kaysın diye
     let irisStage = document.getElementById('iris-stage');
     if (!irisStage && eyeSvg) {
         const oldPupil = document.getElementById('eye-pupil');
@@ -128,8 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
         eyeSvg.appendChild(irisStage);
     }
     
-    // Inject Tabs
-    // Inject Mode Carousel (Arrows + Label)
+    // sekmeleri ekle
+    // mod karuselini ekle (oklar + etiket)
     const carouselContainer = document.createElement('div');
     carouselContainer.className = 'mode-carousel';
     
@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     network.appendChild(carouselContainer);
 
-    // Node container - starts with initial-load to appear smoothly 0.5s after connection lines
+    // düğüm kutusu - initial-load ile başlıyor, bağlantı çizgilerinden 0.5 sn sonra yumuşakça gelsin
     const nodesContainer = document.createElement('div');
     nodesContainer.className = 'nodes-container initial-load';
     network.appendChild(nodesContainer);
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
         nodesContainer.classList.remove('initial-load');
     }, 4000);
 
-    // Mouse tracking ONLY applies to dynamic-pupil inside irisStage
+    // fare takibi SADECE irisStage içindeki dynamic-pupil'e etki ediyor
     document.addEventListener('mousemove', (e) => {
         const pupilEl = document.getElementById('dynamic-pupil');
         if (pupilEl) {
@@ -252,8 +252,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const isInitial = (currentModeIndex === -1);
         
-        // If left arrow clicked, text slides towards left (1)
-        // If right arrow clicked, text slides towards right (-1)
+        // sol oka basılırsa yazı sola kayıyor (1)
+        // sağ oka basılırsa yazı sağa kayıyor (-1)
         let direction = 1;
         if (explicitDirection === 'left') direction = 1;
         else if (explicitDirection === 'right') direction = -1;
@@ -263,18 +263,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!isInitial) {
             isSwitching = true;
             
-            // Fade out the project buttons and lines when switching
+            // mod değişirken proje butonları ve çizgiler sönsün
             nodesContainer.style.transition = 'opacity 0.18s ease-out';
             nodesContainer.style.opacity = '0';
             linesContainer.style.transition = 'opacity 0.18s ease-out';
             linesContainer.style.opacity = '0';
 
-            // Slide out the mode label
+            // mod etiketini dışarı kaydır
             modeLabel.style.transition = 'opacity 0.2s ease-out, transform 0.2s ease-out';
             modeLabel.style.opacity = '0';
             modeLabel.style.transform = `translateX(${direction * -20}px)`;
 
-            // Slide out ONLY the iris
+            // SADECE irisi dışarı kaydır
             if (irisStage) {
                 irisStage.style.transition = 'opacity 0.2s ease-out, transform 0.2s ease-out';
                 irisStage.style.opacity = '0';
@@ -286,35 +286,35 @@ document.addEventListener("DOMContentLoaded", () => {
             currentModeIndex = idx;
             const mode = projectsData[idx];
 
-            // Update Label
+            // etiketi güncelle
             modeLabel.textContent = mode.tabLabel;
             if (!isInitial) {
                 modeLabel.style.transition = 'none';
                 modeLabel.style.transform = `translateX(${direction * 20}px)`;
-                void modeLabel.offsetWidth; // Force reflow
+                void modeLabel.offsetWidth; // reflow zorla
                 modeLabel.style.transition = 'opacity 0.2s ease-out, transform 0.2s ease-out';
                 modeLabel.style.opacity = '1';
                 modeLabel.style.transform = 'translateX(0)';
             }
 
-            // Update Theme Color dynamically
+            // tema rengini anlık güncelle
             document.documentElement.style.setProperty('--primary', mode.themeColor);
 
-            // Update Pupil inside irisStage and slide it in
+            // irisStage içindeki göz bebeğini güncelle ve içeri kaydır
             if (irisStage) {
                 irisStage.innerHTML = mode.eyeGraphic;
                 if (!isInitial) {
                     irisStage.style.transition = 'none';
                     irisStage.style.transform = `translateX(${direction * 40}px)`;
                     irisStage.style.opacity = '0';
-                    void irisStage.offsetWidth; // Force reflow
+                    void irisStage.offsetWidth; // reflow zorla
                     irisStage.style.transition = 'opacity 0.25s ease-out, transform 0.25s ease-out';
                     irisStage.style.opacity = '1';
                     irisStage.style.transform = 'translateX(0)';
                 }
             }
 
-            // Create new project nodes with initial coordinates pre-set to prevent sticking at top!
+            // yeni proje düğümleri, başlangıç konumları önceden veriliyor yoksa tepeye yapışıyorlar!
             nodesContainer.innerHTML = '';
             activeNodes = mode.projects.map((proj, i) => {
                 const a = document.createElement('a');
@@ -334,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
             start = performance.now();
             
             if (!isInitial) {
-                // Nodes wait 0.5s (500ms) after transition, then smoothly appear at their positions!
+                // düğümler geçişten sonra 0.5 sn (500ms) bekleyip yerlerinde yumuşakça beliriyor!
                 nodeTimer = setTimeout(() => {
                     nodesContainer.style.transition = 'opacity 0.35s ease-out';
                     nodesContainer.style.opacity = '1';
@@ -349,17 +349,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }, isInitial ? 0 : 200);
     }
 
-    // Clean up old static HTML nodes
+    // eski statik html düğümlerini temizle
     Array.from(network.querySelectorAll('.network-project')).forEach(el => el.remove());
 
-    // Initialize first mode
+    // ilk modu başlat
     switchMode(0);
 });
 
 
-// Tag Filtering Logic for Projects Page
+// projeler sayfası için etiket filtresi
 document.addEventListener("DOMContentLoaded", () => {
-    // Restore saved eye mode color globally
+    // kaydedilmiş göz modu rengini her yerde geri al
     const savedColor = localStorage.getItem('eyeModeColor');
     if (savedColor) {
         document.body.style.setProperty('--primary', savedColor);
@@ -369,17 +369,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const projectItems = document.querySelectorAll('.all-projects-section .year-projects li');
     const yearGroups = document.querySelectorAll('.all-projects-section .year-group');
     
-    if (!filterItems.length) return; // Only run on projects page
+    if (!filterItems.length) return; // sadece projeler sayfasında çalışsın
 
     filterItems.forEach(item => {
         item.addEventListener('click', () => {
             const selectedTag = item.getAttribute('data-tag');
             
-            // Update active state
+            // aktif durumu güncelle
             filterItems.forEach(f => f.classList.remove('active'));
             item.classList.add('active');
             
-            // Update heading text
+            // başlık yazısını güncelle
             const heading = document.querySelector('.all-projects-section .by-year-heading h2');
             if (heading) {
                 let enText = 'ALL PROJECTS.';
@@ -398,18 +398,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 const currentLang = document.documentElement.lang || 'en';
                 const textToSet = currentLang === 'en' ? enText : trText;
                 
-                // Colorize i, j, and .
+                // i, j ve . harflerini renklendir
                 heading.innerHTML = textToSet.replace(/([ij\.])/g, '<span class="dot-blue">$1</span>');
             }
             
-            // Filter projects
+            // projeleri filtrele
             projectItems.forEach(li => {
                 const projectId = li.getAttribute('data-id');
                 if (selectedTag === 'all') {
                     li.style.display = '';
                 } else {
                     const pTags = projectTags[projectId];
-                    // If project exists and has tags array containing the selected tag
+                    // proje varsa ve etiketlerinde seçilen etiket varsa
                     if (pTags && pTags.includes(selectedTag)) {
                         li.style.display = '';
                     } else {
@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             
-            // Hide empty year groups
+            // boş kalan yıl gruplarını gizle
             yearGroups.forEach(group => {
                 const visibleItems = group.querySelectorAll('.year-projects li[style=""]');
                 const anyVisible = Array.from(group.querySelectorAll('.year-projects li')).some(li => li.style.display !== 'none');

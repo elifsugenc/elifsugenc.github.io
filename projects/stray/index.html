@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./style.css?v=20261201-scale90">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
     <link rel="stylesheet" href="../project-narrative.css?v=20261129-views">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -36,13 +36,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #10b981; --proj-rgb: 16, 185, 129; --proj-accent2: #f43f5e; --proj-accent2-rgb: 244, 63, 94; --nr-accent: #2b7a57;">
-    <!-- Architectural Grid Background -->
+    <!-- mimari grid arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
 
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -74,13 +74,13 @@
 
         
         <!-- =========================================================
-             HERO SECTION
+             GİRİŞ BÖLÜMÜ
              ========================================================= -->
         <section id="overview" class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">STRAY</h1>
                         <div class="editorial-narrative-grid">
@@ -103,10 +103,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -149,7 +149,7 @@
             </div>
         </section>
 
-        <!-- 01 · MAPPING -->
+        <!-- 01 · HARİTALAMA -->
         <section id="mapping" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
@@ -176,7 +176,7 @@
             </div>
         </section>
 
-        <!-- 02 · THE WALK -->
+        <!-- 02 · YÜRÜYÜŞ -->
         <section id="psychogeography" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -189,7 +189,7 @@
             </figure>
         </section>
 
-        <!-- 03 · THE WORD -->
+        <!-- 03 · SÖZ -->
         <section id="concept" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -201,7 +201,7 @@
             </figure>
         </section>
 
-        <!-- 04 · THE RAMP -->
+        <!-- 04 · RAMPA -->
         <section id="ramp" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">04</span>
@@ -239,7 +239,7 @@
             </figure>
         </section>
 
-        <!-- 05 · TRACES AND WALLS -->
+        <!-- 05 · İZLER VE DUVARLAR -->
         <section id="tectonics" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">05</span>
@@ -288,7 +288,7 @@
             </figure>
         </section>
 
-        <!-- 06 · SEEING -->
+        <!-- 06 · GÖRMEK -->
         <section id="perspectives" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">06</span>
@@ -333,7 +333,7 @@
             </div>
         </section>
 
-        <!-- 07 · DRAWINGS -->
+        <!-- 07 · ÇİZİMLER -->
         <section id="drawings" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">07</span>
@@ -361,7 +361,7 @@
             </div>
         </section>
 
-        <!-- 08 · BOARDS -->
+        <!-- 08 · PAFTALAR -->
         <section id="boards" class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">08</span>
@@ -388,12 +388,12 @@
         </section>
     </main>
 
-    <!-- Scripts -->
+    <!-- scriptler -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>
     <script>
-        // Quicklinks active observer on scroll
+        // scroll'da kısa linklerin aktif olanını izle
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.section-quicklinks a');
 

@@ -1,7 +1,7 @@
 /* =========================================================
-   BAJO LA FRESCA — ARCHITECTURAL PROJECT DETAIL STYLES
-   Contextual Research & Mediterranean Microclimate Installation
-   Patio San Basilio 44 • Córdoba, Spain
+   BAJO LA FRESCA — MİMARİ PROJE DETAY STİLLERİ
+   bağlamsal araştırma & akdeniz mikroklima enstalasyonu
+   Patio San Basilio 44 • Córdoba, İspanya
    Elifsu Genç Portfolio
    ========================================================= */
 
@@ -11,11 +11,11 @@
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --accent-color: #ea580c; /* Andalusian Terracotta */
+    --accent-color: #ea580c; /* endülüs terakotası */
     --accent-dark: #c2410c;
-    --accent-rose: #f43f5e; /* Bougainvillea Crimson */
-    --accent-yellow: #fbbf24; /* Seville Citrus Ochre */
-    --accent-green: #22c55e; /* Courtyard Foliage */
+    --accent-rose: #f43f5e; /* begonvil kırmızısı */
+    --accent-yellow: #fbbf24; /* sevilla narenciye okrası */
+    --accent-green: #22c55e; /* avlu yeşilliği */
     --accent-light: rgba(234, 88, 12, 0.12);
     --accent-border: rgba(234, 88, 12, 0.35);
     --border-light: rgba(56, 189, 248, 0.18);
@@ -32,7 +32,7 @@
     cursor: none !important;
 }
 
-/* Custom Cursor */
+/* özel imleç */
 #cursor-wrapper {
     position: fixed;
     top: 0;
@@ -83,7 +83,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Blueprint Grid Background */
+/* çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -95,7 +95,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -178,7 +178,7 @@ body.project-detail-body {
     background: var(--accent-light);
 }
 
-/* Page Container */
+/* sayfa kutusu */
 .project-page-container {
     max-width: 880px;
     margin: 0 auto;
@@ -187,7 +187,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 70px;
 }
@@ -248,7 +248,7 @@ body.project-detail-body {
     max-width: 900px;
 }
 
-/* Highlights Banner */
+/* öne çıkanlar şeridi */
 .award-hero-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -280,7 +280,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Specs Grid */
+/* bilgi gridi */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -312,7 +312,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Hero Visual Card */
+/* giriş görsel kartı */
 .hero-visual-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -368,7 +368,7 @@ body.project-detail-body {
     color: var(--accent-color);
 }
 
-/* Sections */
+/* bölümler */
 .project-section {
     margin-bottom: 80px;
     padding-top: 20px;
@@ -408,7 +408,7 @@ body.project-detail-body {
     max-width: 980px;
 }
 
-/* Grid Layouts */
+/* grid düzenleri */
 .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -429,8 +429,8 @@ body.project-detail-body {
 }
 
 /* =========================================================
-   UNBOXED ARCHITECTURAL VISUAL PLATES & GRIDS
-   Pure canvas, uncropped natural aspect ratios, clean captions underneath
+   KUTUSUZ MİMARİ GÖRSEL PLAKALAR & GRIDLER
+   düz zemin, kırpılmamış doğal oranlar, altında temiz açıklama
    ========================================================= */
 .visual-plate-grid {
     display: grid;
@@ -524,7 +524,7 @@ body.project-detail-body {
     line-height: 1.55;
 }
 
-/* Feature full-width plate */
+/* tam genişlik öne çıkan plaka */
 .visual-feature-plate {
     margin-bottom: 40px;
     cursor: pointer;
@@ -559,7 +559,7 @@ body.project-detail-body {
     }
 }
 
-/* Content Cards Fallback */
+/* içerik kartları yedek stil */
 .content-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -614,7 +614,7 @@ body.project-detail-body {
     line-height: 1.55;
 }
 
-/* Historic Timeline Grid */
+/* tarihi zaman çizelgesi gridi */
 .timeline-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -646,7 +646,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Triad Refuge Cards */
+/* üçlü sığınak kartları */
 .triad-refuge-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -695,7 +695,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Process Comparison Steps */
+/* süreç karşılaştırma adımları */
 .process-step-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -746,7 +746,7 @@ body.project-detail-body {
     border: 1px solid var(--border-light);
 }
 
-/* Scent Palette Grid */
+/* koku paleti gridi */
 .scent-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -788,7 +788,7 @@ body.project-detail-body {
     color: #be123c;
 }
 
-/* Photo Gallery Strip */
+/* fotoğraf galerisi şeridi */
 .photo-gallery-masonry {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -840,7 +840,7 @@ body.project-detail-body {
     font-weight: 700;
 }
 
-/* Curatorial Statement Block */
+/* küratöryel metin bloğu */
 .statement-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -888,7 +888,7 @@ body.project-detail-body {
     margin-bottom: 16px;
 }
 
-/* PDF Document Strip */
+/* pdf belge şeridi */
 .document-dl-banner {
     display: flex;
     align-items: center;
@@ -940,7 +940,7 @@ body.project-detail-body {
     transform: translateY(-2px);
 }
 
-/* Project Footer Navigation */
+/* proje alt menüsü */
 .project-footer-nav {
     display: flex;
     align-items: center;
@@ -979,7 +979,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Lightbox Modal */
+/* lightbox modal */
 .image-lightbox {
     position: fixed;
     inset: 0;
@@ -1033,7 +1033,7 @@ body.project-detail-body {
     line-height: 1;
 }
 
-/* Responsive Styles */
+/* ekrana göre stiller */
 @media (max-width: 992px) {
     .two-col-grid,
     .three-col-grid,

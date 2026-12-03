@@ -1,6 +1,6 @@
 /* =========================================================
-   THE EARTHEN — ARCHITECTURAL PROJECT DETAIL STYLES
-   Soil & Clay Tectonics Theme
+   THE EARTHEN — MİMARİ PROJE DETAY STİLLERİ
+   toprak & kil tektoniği teması
    Elifsu Genç Portfolio
    ========================================================= */
 
@@ -27,7 +27,7 @@
     cursor: none !important;
 }
 
-/* Custom Cursor - Hardware 1:1 GPU Accelerated Transform */
+/* özel imleç - donanım hızlandırmalı 1:1 gpu transform */
 #cursor-wrapper {
     position: fixed;
     top: 0;
@@ -78,7 +78,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Subtle Architectural Blueprint Grid Background */
+/* hafif mimari çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -90,7 +90,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -184,7 +184,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Page Layout Container */
+/* sayfa düzeni kutusu */
 .project-page-container {
     position: relative;
     max-width: 880px;
@@ -193,7 +193,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 70px;
 }
@@ -253,7 +253,7 @@ body.project-detail-body {
     margin-bottom: 24px;
 }
 
-/* Award Highlights Banner */
+/* ödül şeridi */
 .award-hero-banner {
     display: flex;
     gap: 16px;
@@ -286,7 +286,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Architectural Specs Grid */
+/* mimari bilgi gridi */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -320,7 +320,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Hero Visual Card */
+/* giriş görsel kartı */
 .hero-visual-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -374,7 +374,7 @@ body.project-detail-body {
     font-weight: 600;
 }
 
-/* Sections */
+/* bölümler */
 .project-section {
     margin-bottom: 90px;
     padding-top: 40px;
@@ -406,7 +406,7 @@ body.project-detail-body {
     color: var(--text-primary);
 }
 
-/* Manifesto Grid */
+/* manifesto gridi */
 .manifesto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -445,7 +445,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Bilingual Statements */
+/* iki dilli metinler */
 .bilingual-container {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -502,7 +502,7 @@ body.project-detail-body {
     line-height: 1.6;
 }
 
-/* Feature 2-Column (Ritual & Sprouting Plate) */
+/* öne çıkan 2 sütun (ritüel & filizlenme plakası) */
 .feature-two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -622,7 +622,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Exploded Axonometric Layout */
+/* patlatılmış aksonometri düzeni */
 .axo-highlight-wrapper {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -700,7 +700,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Programs Dual Grid (Kitchen & Toilet) */
+/* programlar ikili grid (mutfak & tuvalet) */
 .programs-dual-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -756,7 +756,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Drawings Gallery */
+/* çizimler galerisi */
 .drawings-gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -819,7 +819,7 @@ body.project-detail-body {
     color: var(--text-secondary);
 }
 
-/* Physical Models Grid */
+/* maketler gridi */
 .models-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -865,7 +865,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Presentation Boards Section */
+/* sunum paftaları bölümü */
 .boards-intro {
     font-size: 1rem;
     color: var(--text-secondary);
@@ -939,7 +939,7 @@ body.project-detail-body {
     color: var(--text-secondary);
 }
 
-/* Booklet Action Box */
+/* kitapçık kutusu */
 .booklet-action-box {
     background: #ffffff;
     border: 1px solid var(--accent-blue);
@@ -984,7 +984,7 @@ body.project-detail-body {
     transform: translateY(-2px);
 }
 
-/* Bottom Navigation */
+/* alt menü */
 .project-bottom-nav {
     margin-top: 80px;
     border-top: 1px solid var(--border-light);
@@ -1047,7 +1047,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Lightbox Modal */
+/* lightbox modal */
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -1115,10 +1115,10 @@ body.project-detail-body {
 }
 
 /* =========================================================
-   THE EARTHEN SPECIFIC ARCHITECTURAL STYLES
+   THE EARTHEN'E ÖZEL MİMARİ STİLLER
    ========================================================= */
 
-/* Ritual Cards Row (5 Stage Biological Flow) */
+/* ritüel kartları satırı (5 aşamalı biyolojik akış) */
 .ritual-cards-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1161,7 +1161,7 @@ body.project-detail-body {
     margin: 0;
 }
 
-/* Systems Grid (Metabolic Triad) */
+/* sistemler gridi (metabolik üçlü) */
 .systems-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -1218,7 +1218,7 @@ body.project-detail-body {
     color: var(--accent-blue);
 }
 
-/* Drawings Dual Row */
+/* çizimler ikili satır */
 .drawings-dual-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1244,7 +1244,7 @@ body.project-detail-body {
     display: block;
 }
 
-/* Renders Quad Grid */
+/* renderlar dörtlü grid */
 .renders-quad-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1288,7 +1288,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Technical Drawings Grid */
+/* teknik çizimler gridi */
 .tech-drawings-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1347,7 +1347,7 @@ body.project-detail-body {
     margin: 0;
 }
 
-/* Master Presentation Boards - Compact Strip */
+/* ana sunum paftaları - sıkı şerit */
 .boards-compact-gallery {
     display: grid !important;
     grid-template-columns: repeat(5, 1fr) !important;
@@ -1556,7 +1556,7 @@ body.project-detail-body {
     border-color: #c2410c;
 }
 
-/* Minimalist Fullscreen Lightbox Overlay */
+/* sade tam ekran lightbox katmanı */
 .lightbox-overlay {
     position: fixed;
     inset: 0;
@@ -1609,7 +1609,7 @@ body.project-detail-body {
 }
 
 
-/* Responsive adjustments */
+/* ekran boyutuna göre ayarlar */
 @media (max-width: 992px) {
     .drawings-dual-row,
     .renders-quad-grid,
@@ -1619,9 +1619,9 @@ body.project-detail-body {
 }
 
 /* =========================================================
-   THE EARTHEN — narrative layout
-   Image size follows importance: the cycle and the body are
-   large, technical drawings are compact. No boxes, hairlines only.
+   THE EARTHEN — anlatı düzeni
+   görsel boyu önemine göre: döngü ve beden büyük,
+   teknik çizimler derli toplu. kutu yok, sadece ince çizgiler.
    ========================================================= */
 html body .project-page-container {
     --te-ink: #191d23;
@@ -1746,7 +1746,7 @@ html body .te-note {
     color: var(--te-muted);
 }
 
-/* ---------- Body / matter score ---------- */
+/* ---------- beden / madde partisyonu ---------- */
 html body .te-score {
     width: 100%;
     border-collapse: collapse;
@@ -1811,7 +1811,7 @@ html body .te-score tbody th {
     white-space: nowrap;
 }
 
-/* ---------- Tempos ---------- */
+/* ---------- tempolar ---------- */
 .te-tempo {
     border-top: 1px solid var(--te-rule);
     padding-top: 22px;
@@ -1866,7 +1866,7 @@ html body .te-tempo header p {
     color: var(--te-soft);
 }
 
-/* The resting body: text beside a tall image */
+/* dinlenen beden: uzun bir görselin yanında yazı */
 .te-tempo-side {
     display: grid;
     grid-template-columns: 180px minmax(0, 1fr);
@@ -1914,7 +1914,7 @@ html body .te-pull p {
     gap: 20px;
 }
 
-/* ---------- Systems ---------- */
+/* ---------- sistemler ---------- */
 .te-system {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1958,7 +1958,7 @@ html body .te-system h3 {
     border: 1px solid var(--te-rule);
 }
 
-/* ---------- Small screens ---------- */
+/* ---------- küçük ekranlar ---------- */
 @media (max-width: 760px) {
     .te-split,
     .te-system,
@@ -2020,7 +2020,7 @@ html body .te-system h3 {
     }
 }
 
-/* Text moved out of the section drawings: sits above each system, full width */
+/* kesit çizimlerinden çıkarılan yazı: her sistemin üstünde, tam genişlik */
 .te-system-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2054,7 +2054,7 @@ html body .te-system-intro p {
     margin-bottom: -24px;
 }
 
-/* Earthen: section titles in the page serif, larger System labels */
+/* earthen: bölüm başlıkları sayfanın serif fontuyla, system etiketleri daha büyük */
 html body .sec-index,
 html body .sec-title {
     font-family: var(--te-serif) !important;

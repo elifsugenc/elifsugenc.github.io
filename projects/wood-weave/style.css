@@ -1,5 +1,5 @@
 /* =========================================================
-   WOOD WEAVE — ARCHITECTURAL PROJECT DETAIL STYLES
+   WOOD WEAVE — MİMARİ PROJE DETAY STİLLERİ
    Elifsu Genç Portfolio
    ========================================================= */
 
@@ -38,7 +38,7 @@ body.project-detail-body {
     min-height: 100vh;
 }
 
-/* Subtle Architectural Blueprint Grid Background */
+/* hafif mimari çizim gridi arka plan */
 .blueprint-bg {
     position: fixed;
     inset: 0;
@@ -50,7 +50,7 @@ body.project-detail-body {
     z-index: 0;
 }
 
-/* Custom Cursor - Hardware 1:1 GPU Accelerated Transform */
+/* özel imleç - donanım hızlandırmalı 1:1 gpu transform */
 * {
     cursor: none !important;
 }
@@ -95,7 +95,7 @@ body.project-detail-body {
     box-shadow: 0 0 16px rgba(217, 119, 6, 0.55);
 }
 
-/* Top Sticky Navigation Bar */
+/* üstte yapışık menü çubuğu */
 .project-nav {
     position: sticky;
     top: 0;
@@ -185,7 +185,7 @@ body.project-detail-body {
     color: var(--accent-wood);
 }
 
-/* Page Layout Container */
+/* sayfa düzeni kutusu */
 .project-page-container {
     position: relative;
     max-width: 880px;
@@ -194,7 +194,7 @@ body.project-detail-body {
     z-index: 1;
 }
 
-/* Hero Section */
+/* giriş bölümü */
 .project-hero {
     margin-bottom: 70px;
 }
@@ -241,7 +241,7 @@ body.project-detail-body {
     max-width: 900px;
 }
 
-/* Key Specs Block */
+/* ana bilgiler bloğu */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -276,7 +276,7 @@ body.project-detail-body {
     line-height: 1.35;
 }
 
-/* Hero Showcase Image & Split Grid */
+/* giriş görseli & bölünmüş grid */
 .hero-dual-visual-grid {
     display: grid;
     grid-template-columns: 1fr 1.35fr;
@@ -341,7 +341,7 @@ body.project-detail-body {
     margin-top: 4px;
 }
 
-/* Project Sections */
+/* proje bölümleri */
 .project-section {
     margin-bottom: 80px;
     padding-top: 30px;
@@ -370,7 +370,7 @@ body.project-detail-body {
     text-transform: uppercase;
 }
 
-/* Manifesto Grid */
+/* manifesto gridi */
 .manifesto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -419,7 +419,7 @@ body.project-detail-body {
     line-height: 1.6;
 }
 
-/* Bilingual Tabs */
+/* iki dilli sekmeler */
 .bilingual-container {
     background: #ffffff;
     border: 1px solid var(--border-light);
@@ -488,7 +488,7 @@ body.project-detail-body {
     margin-bottom: 20px;
 }
 
-/* Feature 2-Column (Cycle & Ritual) */
+/* öne çıkan 2 sütun (döngü & ritüel) */
 .feature-two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -570,7 +570,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Visual Frame in Two-Column */
+/* iki sütunda görsel çerçeve */
 .feature-visual-side {
     display: flex;
     flex-direction: column;
@@ -616,7 +616,7 @@ body.project-detail-body {
     color: var(--accent-wood);
 }
 
-/* Secondary Diagrams Dual Grid (Demographics & Bubble) */
+/* ikincil diyagramlar ikili grid (demografi & balon) */
 .secondary-diagrams-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -676,7 +676,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Tectonic Highlight Layout */
+/* tektonik vurgu düzeni */
 .tectonic-highlight-wrapper {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
@@ -766,7 +766,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Architectural Drawings Gallery */
+/* mimari çizimler galerisi */
 .drawings-gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -836,7 +836,7 @@ body.project-detail-body {
     line-height: 1.45;
 }
 
-/* Full Jury Presentation Boards */
+/* tam jüri sunum paftaları */
 .boards-intro {
     font-size: 1rem;
     color: var(--text-secondary);
@@ -914,7 +914,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Booklet Action Box */
+/* kitapçık kutusu */
 .booklet-action-box {
     display: flex;
     align-items: center;
@@ -960,7 +960,7 @@ body.project-detail-body {
     box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);
 }
 
-/* Project Footer / Bottom Navigation */
+/* proje footer'ı / alt menü */
 .project-bottom-nav {
     margin-top: 90px;
     padding-top: 40px;
@@ -1031,7 +1031,7 @@ body.project-detail-body {
     transform: translateY(-2px);
 }
 
-/* Lightbox Modal */
+/* lightbox modal */
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -1103,7 +1103,7 @@ body.project-detail-body {
     line-height: 1.5;
 }
 
-/* Responsive Adjustments */
+/* ekrana göre ayarlar */
 @media (max-width: 1024px) {
     .hero-dual-visual-grid {
         grid-template-columns: 1fr;

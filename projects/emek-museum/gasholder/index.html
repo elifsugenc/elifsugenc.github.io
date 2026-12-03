@@ -22,11 +22,11 @@
 <body class="is-intro">
     <a class="gh-back" href="../" aria-label="Return to Emek Museum">&larr; EMEK MUSEUM</a>
 
-    <!-- The gasholder is drawn here -->
+    <!-- gazometre burada çiziliyor -->
     <div class="gh-stage" aria-hidden="true"></div>
     <div class="gh-tip" aria-hidden="true"></div>
 
-    <!-- Opening -->
+    <!-- açılış -->
     <section class="gh-intro" aria-labelledby="gh-title">
         <p class="gh-kicker">EMEK MUSEUM · THE GASHOLDER</p>
         <h1 id="gh-title">What light costs</h1>
@@ -39,7 +39,7 @@
         <button type="button" class="gh-enter">Enter</button>
     </section>
 
-    <!-- Narrow screens -->
+    <!-- dar ekranlar -->
     <section class="gh-narrow">
         <p class="gh-kicker">EMEK MUSEUM · THE GASHOLDER</p>
         <h1>What light costs</h1>
@@ -47,19 +47,19 @@
         <a class="gh-enter" href="../">&larr; Back to Emek Museum</a>
     </section>
 
-    <!-- Light readout -->
+    <!-- ışık göstergesi -->
     <p class="gh-readout" aria-live="polite"><span class="gh-r-year">1983–2026</span> · <span class="gh-r-lost">955</span> lives lost · light held back <span class="gh-r-pct">–</span>%<span class="gh-r-hint"> · scroll to move through the years</span></p>
 
     <button type="button" class="gh-view" aria-pressed="false">Step inside</button>
 
-    <!-- Legend -->
+    <!-- lejant -->
     <aside class="gh-legend" aria-label="Disasters">
         <p class="gh-legend-title">Disasters · click to highlight</p>
         <ul class="gh-legend-list"></ul>
         <p class="gh-legend-key">Perforated plate: a name in Morse. Plate without holes: name not yet in the archive.</p>
     </aside>
 
-    <!-- The record -->
+    <!-- kayıt -->
     <aside class="gh-record" hidden aria-live="polite">
         <button type="button" class="gh-close" aria-label="Close record">&times;</button>
         <p class="gh-rec-event"></p>
@@ -73,10 +73,10 @@
     <p class="gh-credit">Named people and sources from the Emek Museum archive (Kozlu, Soma, Ermenek, Amasra, Gelik); counts for the other major mine disasters, 1983–2022, from the What Light Costs catalogue. This interactive experience was designed and coded with AI (Claude), from the project's concept.</p>
 
     <script>
-        // Enter works at once, even while the 3D scene is still loading
+        // enter hemen çalışsın, 3d sahne hâlâ yüklenirken bile
         document.querySelector('.gh-intro .gh-enter').addEventListener('click', function () { document.body.classList.remove('is-intro'); });
     </script>
     <script src="../what-light-costs/records.js?v=20261203-1"></script>
-    <script type="module" src="./app.js?v=20261203-gh18"></script>
+    <script type="module" src="./app.js?v=20261203-gh19"></script>
 </body>
 </html>

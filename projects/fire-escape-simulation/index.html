@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../project-shared-theme.css?v=20261201-headings2">
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -34,13 +34,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #ef4444; --proj-rgb: 239, 68, 68; --proj-accent2: #f97316; --proj-accent2-rgb: 249, 115, 22;">
-    <!-- Architectural Grid Background -->
+    <!-- mimari grid arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
     
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -55,12 +55,12 @@
     </header>
     
     <main class="project-page-container">
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">FIRE ESCAPE SIMULATION</h1>
                         <div class="editorial-narrative-grid">
@@ -88,10 +88,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Authors</span>
@@ -130,7 +130,7 @@
             </div>
         </section>
 
-        <!-- MANIFESTO & STATEMENT SECTION (POLITICAL INQUIRY) -->
+        <!-- MANİFESTO & METİN BÖLÜMÜ (POLİTİK SORGU) -->
         <section id="statement" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">01</span>
@@ -143,7 +143,7 @@
                     <span class="manifesto-badge">SIMULATION INQUIRY &bull; 2026</span>
                 </div>
 
-                <!-- English Pane -->
+                <!-- ingilizce panel -->
                 <div id="pane-en" class="lang-pane active">
                     <div class="manifesto-lead-quote">
                         Disaster is never neutral. The common assumption that fire treats every body equally ignores the violent spatial politics of architecture. Egress bottlenecks, vertical circulation hierarchies, locked exit doors, flammable cladding materials, and delayed evacuation warnings are not sudden accidents; they are architectural and economic decisions enacted long before the fire begins.
@@ -162,7 +162,7 @@
             </div>
         </section>
 
-        <!-- CONCEPTUAL FRAMEWORK SECTION (HEADINGS & PILLARS) -->
+        <!-- KAVRAMSAL ÇERÇEVE BÖLÜMÜ (BAŞLIKLAR & SÜTUNLAR) -->
         <section id="framework" class="manifesto-section">
             <div class="section-head">
                 <span class="section-num">02</span>
@@ -195,7 +195,7 @@
             </div>
         </section>
 
-        <!-- COMPUTATIONAL MODEL & BLUEPRINT SECTION -->
+        <!-- HESAPLAMALI MODEL & ÇİZİM BÖLÜMÜ -->
         <section class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">03</span>
@@ -215,7 +215,7 @@
         
     </main>
 
-    <!-- Fullscreen Lightbox Modal -->
+    <!-- tam ekran lightbox modal -->
     <div id="image-lightbox" class="image-lightbox" onclick="closeLightbox(event)">
         <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close image">&times;</button>
         <div class="lightbox-content-box" onclick="event.stopPropagation()">
@@ -224,7 +224,7 @@
         </div>
     </div>
 
-    <!-- Custom Cursor & Interaction Scripts -->
+    <!-- özel imleç & etkileşim scriptleri -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script src="../project-boards.js?v=20261202-flip2" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>

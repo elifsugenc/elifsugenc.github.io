@@ -1,22 +1,21 @@
-// What Light Costs — The Gasholder.
-// A gasholder's steel guide frame, seen as a cylinder of time: 1983 at the
-// bottom, 2026 at the top. On its facade hangs one dark steel plate for every
-// life lost in Türkiye's major mine disasters, the person's name perforated in
-// Morse code, as in the museum's memorial pavilion. The plates cast real
-// shadows and the air between them holds the light: seen from outside, the
-// light burning within reaches the yard only between them and through the
-// perforated names, in beams; stepping inside, the daylight reaches you the
-// same way. Plates without holes are the people whose
-// names are not yet in the archive.
-// Named people come from the Emek Museum archive (records.js); for disasters
-// whose names are not yet in the archive, the catalogue's count is used.
+// What Light Costs — gazometre.
+// bir gazometrenin çelik kılavuz iskeleti, zaman silindiri olarak: en altta 1983,
+// en üstte 2026. cephesinde türkiye'nin büyük maden facialarında kaybedilen her
+// hayat için koyu bir çelik plaka asılı, kişinin adı mors alfabesiyle delinmiş,
+// müzenin anma pavyonundaki gibi. plakalar gerçek gölge düşürüyor ve aralarındaki
+// hava ışığı tutuyor: dışarıdan bakınca içeride yanan ışık avluya sadece
+// aralarından ve delinmiş isimlerden, hüzmeler halinde ulaşıyor; içeri girince
+// gün ışığı da sana aynı yoldan geliyor. deliksiz plakalar, isimleri
+// henüz arşivde olmayan insanlar.
+// isimli kişiler emek museum arşivinden geliyor (records.js); isimleri henüz
+// arşivde olmayan facialar için katalogdaki sayı kullanılıyor.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const narrow = window.matchMedia('(max-width: 759px)');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const CATALOGUE = 'What Light Costs catalogue, p. 22';
-// Disasters with counts only (What Light Costs, p. 22): years, no names.
+// sadece sayısı olan facialar (What Light Costs, s. 22): yıllar var, isim yok.
 const UNNAMED = [
     ['Armutçuk mine disaster', 1983, 103],
     ['Yeni Çeltek mine disaster', 1990, 68],
@@ -29,7 +28,7 @@ const UNNAMED = [
     ['Şırvan mine disaster', 2016, 16]
 ];
 
-// ---------- One list of losses, oldest first (same as the Skylight) ----------
+// ---------- tek kayıp listesi, eskiden yeniye (skylight'takiyle aynı) ----------
 const losses = (window.EMEK_RECORDS || []).map((r) => {
     const p = r.d.split('-');
     return { name: r.n, event: r.e, when: +p[0] + (+p[1] - 1) / 12 + (+p[2] - 1) / 365, date: r.d, time: r.t, age: r.a, home: r.h, src: r.src };
@@ -41,7 +40,7 @@ losses.sort((a, b) => a.when - b.when);
 const total = losses.length;
 const lightLeft = (n) => 1 - 0.94 * (n / total);
 
-// Disasters for the legend (Amasra's later losses join the 2022 entry)
+// lejanttaki facialar (amasra'nın sonraki kayıpları 2022'ye katılıyor)
 const PALETTE = ['#d9a441', '#e0663a', '#b8c46a', '#6fb3a8', '#8fa6d6', '#b48ad0', '#d686a8', '#c9b07a', '#7fc0e0', '#f0cf6a', '#5f9fd0', '#e39a6e', '#cf5873', '#9fd28a'];
 const events = [];
 const eventByName = {};
@@ -58,7 +57,7 @@ losses.forEach((l) => {
     l.ev = e;
 });
 
-// ---------- Morse: Turkish letters use their English equivalents, as on the plates ----------
+// ---------- mors: türkçe harfler plakalardaki gibi ingilizce karşılıklarıyla ----------
 const MORSE = {
     A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---',
     K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-',
@@ -89,7 +88,7 @@ if (!narrow.matches) build();
 else narrow.addEventListener('change', function once(e) { if (!e.matches) { narrow.removeEventListener('change', once); build(); } });
 
 function build() {
-    // ---------- Geometry of time ----------
+    // ---------- zamanın geometrisi ----------
     const R = 5, H = 14, T0 = 1983, T1 = 2027;
     const yOf = (when) => (when - T0) / (T1 - T0) * H - H / 2;
     const whenOf = (y) => T0 + (y + H / 2) / H * (T1 - T0);
@@ -104,7 +103,7 @@ function build() {
     renderer.setClearColor(0x0d0c0b, 1);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.shadowMap.autoUpdate = false; // nothing moves: draw the shadows once
+    renderer.shadowMap.autoUpdate = false; // hiçbir şey hareket etmiyor: gölgeleri bir kere çiz
     renderer.shadowMap.needsUpdate = true;
     stage.appendChild(renderer.domElement);
 
@@ -132,12 +131,12 @@ function build() {
         if (canAutoRotate) idleTimer = setTimeout(() => { controls.autoRotate = true; }, 5000);
     });
 
-    // ---------- The facade grid: rows of rails, each plate in its own bay ----------
+    // ---------- cephe gridi: ray sıraları, her plaka kendi aralığında ----------
     const ROWS = 12, ROW_H = H / ROWS, COLS = 150;
     const PLATE_W = 0.16, PLATE_MAX = ROW_H - 0.12;
     const railY = (k) => -H / 2 + (k + 1) * ROW_H;
 
-    // ---------- Steel frame: rails, posts, bracing ----------
+    // ---------- çelik iskelet: raylar, dikmeler, çaprazlar ----------
     const frameMat = new THREE.LineBasicMaterial({ color: 0x8a7f70, transparent: true, opacity: 0.16 });
     const railMat = new THREE.LineBasicMaterial({ color: 0xa99d8c, transparent: true, opacity: 0.4 });
     const ringGeo = (r) => {
@@ -171,7 +170,7 @@ function build() {
     frame.add(base);
     scene.add(frame);
 
-    // Year labels on one post
+    // yıl etiketleri tek dikmede
     function label(text, y) {
         const c = document.createElement('canvas');
         c.width = 128; c.height = 40;
@@ -186,7 +185,7 @@ function build() {
             tex.needsUpdate = true;
         };
         draw();
-        // redraw once the web font has arrived, so no digit is drawn half-loaded
+        // web fontu gelince yeniden çiz, rakamlar yarım yüklenmiş çıkmasın
         if (document.fonts) document.fonts.load('500 22px "IBM Plex Mono"', text).then(draw, () => {});
         const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, depthTest: false }));
         s.scale.set(1.6, 0.5, 1);
@@ -195,7 +194,7 @@ function build() {
     }
     [1983, 1990, 2000, 2010, 2020, 2026].forEach((yr) => frame.add(label(String(yr), yOf(yr === 2026 ? 2026.5 : yr))));
 
-    // ---------- Place every plate: its year's row, spread around; full rows spill upward ----------
+    // ---------- her plakayı yerleştir: kendi yılının sırası, etrafa yayılıyor; dolan sıra yukarı taşıyor ----------
     const used = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
     const plates = new Array(total);
     const groups = [];
@@ -214,7 +213,7 @@ function build() {
     }
     groups.forEach((g, gi) => {
         const n = g.items.length;
-        const offset = Math.round(gi * 0.382 * COLS); // golden ratio, so bands do not line up
+        const offset = Math.round(gi * 0.382 * COLS); // altın oran, şeritler üst üste denk gelmesin diye
         let row = Math.min(ROWS - 1, Math.floor((g.when - T0) / (T1 - T0) * ROWS));
         g.items.forEach((idx, j) => {
             const want = (offset + Math.round(j * COLS / Math.min(n, COLS))) % COLS;
@@ -225,7 +224,7 @@ function build() {
         });
     });
 
-    // ---------- Morse plates drawn into one atlas: white = steel, black = perforation ----------
+    // ---------- mors plakaları tek bir atlasa çiziliyor: beyaz = çelik, siyah = delik ----------
     const CELL_W = 32, CELL_H = 256, ATLAS_COLS = 128;
     const named = losses.map((l, i) => i).filter((i) => losses[i].name);
     const ATLAS_ROWS = Math.ceil((named.length + 1) / ATLAS_COLS);
@@ -236,12 +235,12 @@ function build() {
     ag.fillStyle = '#fff';
     ag.fillRect(0, 0, atlas.width, atlas.height);
     ag.fillStyle = '#000';
-    // Plate units: a dot is a round hole, a dash a slot along the column
+    // plaka birimleri: nokta yuvarlak delik, çizgi sütun boyunca yarık
     const DOT = 0.03, DASH = 0.08, GAP = 0.016, LETTER = 0.045, WORD = 0.1, MARGIN = 0.07, MAX_COL = PLATE_MAX - 2 * MARGIN;
     const symLen = (s) => (s === '.' ? DOT : DASH);
     const letterLen = (code) => Array.from(code).reduce((t, s) => t + symLen(s), 0) + (code.length - 1) * GAP;
     function layoutMorse(words) {
-        // a flat list of letters with the gap before each
+        // harflerin düz listesi, her birinin önündeki boşlukla
         const items = [];
         words.forEach((w, wi) => w.forEach((code, li) => items.push({ code, gap: items.length ? (li === 0 ? WORD : LETTER) : 0 })));
         const totalLen = items.reduce((t, it) => t + it.gap + letterLen(it.code), 0);
@@ -261,7 +260,7 @@ function build() {
     }
     function drawPlate(cell, lay) {
         const cx0 = (cell % ATLAS_COLS) * CELL_W, cy0 = Math.floor(cell / ATLAS_COLS) * CELL_H;
-        const px = CELL_W / PLATE_W, py = CELL_H / lay.h; // pixels per plate unit
+        const px = CELL_W / PLATE_W, py = CELL_H / lay.h; // plaka birimi başına piksel
         const xs = lay.columns.length === 2 ? [0.34, 0.66] : [0.5];
         lay.columns.forEach((col, ci) => {
             let y = MARGIN;
@@ -287,7 +286,7 @@ function build() {
             });
         });
     }
-    // open area of a plate's perforations: round holes and slots with round ends
+    // plakadaki deliklerin açık alanı: yuvarlak delikler ve uçları yuvarlak yarıklar
     function holeArea(lay) {
         let a = 0;
         lay.columns.forEach((col) => col.forEach((it) => Array.from(it.code).forEach((sym) => {
@@ -300,23 +299,23 @@ function build() {
     losses.forEach((l, i) => { plates[i].cell = 0; plates[i].h = BLANK_H; plates[i].steel = PLATE_W * BLANK_H; });
     named.forEach((i, k) => {
         const lay = layoutMorse(losses[i].morse);
-        plates[i].cell = k + 1; // cell 0 stays blank
+        plates[i].cell = k + 1; // 0. hücre boş kalıyor
         plates[i].h = lay.h;
         plates[i].steel = PLATE_W * lay.h - holeArea(lay);
         drawPlate(k + 1, lay);
     });
-    // How much of the facade the steel now covers: the share of light held back
+    // çeliğin cephenin ne kadarını kapladığı: engellenen ışığın payı
     const FACADE = 2 * Math.PI * R * H;
     const heldBack = [0];
     losses.forEach((l, i) => heldBack.push(heldBack[i] + plates[i].steel / FACADE));
     const atlasTex = new THREE.CanvasTexture(atlas);
     atlasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-    // ---------- The plates: steel with real perforations ----------
+    // ---------- plakalar: gerçek delikli çelik ----------
     const plateGeo = new THREE.PlaneGeometry(1, 1);
-    plateGeo.translate(0, -0.5, 0); // hang from the top edge
+    plateGeo.translate(0, -0.5, 0); // üst kenarından asılı
     const aCell = new Float32Array(total * 2), aEmit = new Float32Array(total * 3);
-    // every plate reads its own cell of the atlas
+    // her plaka atlasta kendi hücresini okuyor
     const atlasUv = (sh) => {
         sh.uniforms.uCells = { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) };
         sh.vertexShader = 'attribute vec2 aCell;\nuniform vec2 uCells;\n' + sh.vertexShader.replace('#include <uv_vertex>',
@@ -328,13 +327,13 @@ function build() {
         sh.vertexShader = 'attribute vec3 aEmit;\nvarying vec3 vEmit;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n    vEmit = aEmit;');
         sh.fragmentShader = 'varying vec3 vEmit;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n    totalEmissiveRadiance += vEmit;');
     };
-    // the shadow sees the same holes, so the light really passes through the names
+    // gölge de aynı delikleri görüyor, ışık gerçekten isimlerden geçiyor
     const plateShadow = new THREE.MeshDistanceMaterial({ alphaMap: atlasTex, alphaTest: 0.5, side: THREE.DoubleSide });
     plateShadow.onBeforeCompile = atlasUv;
     const plateMesh = new THREE.InstancedMesh(plateGeo, plateMat, total);
     plateMesh.customDistanceMaterial = plateShadow;
     plateMesh.castShadow = true;
-    plateMesh.receiveShadow = true; // the far plates sit in the shadow of the near ones
+    plateMesh.receiveShadow = true; // uzaktaki plakalar yakındakilerin gölgesinde kalıyor
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const col = new THREE.Color();
     const rodPts = [];
@@ -358,13 +357,13 @@ function build() {
     scene.add(plateMesh);
     scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(rodPts, 3)), frameMat));
 
-    // Disaster colour as a faint glow of the steel; stronger when chosen
+    // facia rengi çeliğin hafif parıltısı olarak; seçilince güçleniyor
     let hover = -1, picked = -1, focus = null, againstDay = false;
     const tint = new THREE.Color();
     function paint(i) {
         const l = losses[i];
         col.copy(l.ev.color).multiplyScalar(againstDay ? 0.006 : l.name ? 0.05 : 0.025);
-        // a chosen disaster burns in its colour; the rest of the facade sinks into the dark
+        // seçilen facia kendi renginde yanıyor; cephenin geri kalanı karanlığa gömülüyor
         const chosen = focus && l.ev === focus;
         if (focus) col.copy(l.ev.color).multiplyScalar(chosen ? 0.9 : 0);
         if (i === picked || i === hover) col.copy(l.ev.color).multiplyScalar(chosen ? 1.6 : 0.75);
@@ -379,7 +378,7 @@ function build() {
     }
     for (let i = 0; i < total; i++) paint(i);
 
-    // ---------- The light: a column inside, brightest where the story begins ----------
+    // ---------- ışık: içeride bir sütun, hikayenin başladığı yerde en parlak ----------
     const core = (() => {
         const g = new THREE.CylinderGeometry(0.2, 0.2, H, 24, 60, true);
         const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
@@ -414,7 +413,7 @@ function build() {
         s.material.opacity = 0.03 + 0.3 * Math.pow(lightAtY(y), 1.6);
         within.add(s);
     }
-    // Two lamps in the column cast the shadows; the lower one is brighter, as the light was before the losses
+    // sütundaki iki lamba gölgeleri düşürüyor; alttaki daha parlak, ışığın kayıplardan önceki hali gibi
     [-3.6, 2.4].forEach((y) => {
         const lamp = new THREE.PointLight(0xffd29a, LAMP * (0.12 + 0.88 * lightAtY(y)), 0, 1.4);
         lamp.position.set(0, y, 0);
@@ -426,7 +425,7 @@ function build() {
         within.add(lamp);
     });
 
-    // ---------- Seen from inside: daylight beyond the facade, held back by the plates ----------
+    // ---------- içeriden: cephenin ötesindeki gün ışığı, plakalar tarafından tutuluyor ----------
     const daylight = new THREE.Group();
     daylight.visible = false;
     const sky = (() => {
@@ -441,12 +440,12 @@ function build() {
         return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
     })();
     daylight.add(sky);
-    // a dark roof, so only the facade lets light in
+    // karanlık bir çatı, ışık sadece cepheden girsin
     const roof = new THREE.Mesh(new THREE.CircleGeometry(R + 3, 64), new THREE.MeshBasicMaterial({ color: 0x0d0c0b, side: THREE.DoubleSide }));
     roof.rotation.x = -Math.PI / 2;
     roof.position.y = H / 2 + 0.6;
     daylight.add(roof);
-    // Daylight falls in from above all around; each beam is cut by the plates and the names on them
+    // gün ışığı her yandan yukarıdan giriyor; her ışını plakalar ve üstlerindeki isimler kesiyor
     const SUNS = 6;
     for (let i = 0; i < SUNS; i++) {
         const a = (i + 0.5) / SUNS * Math.PI * 2;
@@ -461,17 +460,17 @@ function build() {
         daylight.add(sun, sun.target);
     }
     scene.add(daylight);
-    scene.add(new THREE.HemisphereLight(0x8a8070, 0x0d0c0b, 0.25)); // a faint night, so the steel reads from outside
-    // The yard: it receives whatever light gets through
+    scene.add(new THREE.HemisphereLight(0x8a8070, 0x0d0c0b, 0.25)); // hafif bir gece, çelik dışarıdan seçilebilsin
+    // avlu: içinden ne geçerse onu alıyor
     const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ color: 0x5a5048, roughness: 0.95, metalness: 0 }));
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = GROUND;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // ---------- Light in the air: beams through the gaps and the names ----------
-    // Every plate hangs on the cylinder r = R, so whether a ray of light gets
-    // through is read straight from the facade grid and the Morse atlas.
+    // ---------- havadaki ışık: aralıklardan ve isimlerden geçen hüzmeler ----------
+    // her plaka r = R silindirinde asılı, o yüzden bir ışının geçip geçmediği
+    // doğrudan cephe gridinden ve mors atlasından okunuyor.
     const gridData = new Float32Array(COLS * ROWS * 4);
     plates.forEach((p) => {
         const o = (p.row * COLS + p.col) * 4;
@@ -510,7 +509,7 @@ function build() {
             varying vec2 vUv;
             const float R = ${R.toFixed(3)}, H = ${H.toFixed(3)}, ROW_H = ${ROW_H.toFixed(5)}, PW = ${PLATE_W.toFixed(3)};
             const float COLS = ${COLS.toFixed(1)}, ROWS = ${ROWS.toFixed(1)}, GROUND = ${GROUND.toFixed(3)}, PI2 = 6.2831853;
-            // how much light passes the facade at a point X on the cylinder
+            // silindirdeki bir X noktasında cepheden ne kadar ışık geçiyor
             float facade(vec3 X) {
                 float a = atan(X.z, X.x);
                 if (a < 0.0) a += PI2;
@@ -526,7 +525,7 @@ function build() {
                 float steel = textureLod(tAtlas, vec2((cx + uv.x) / uCells.x, 1.0 - (cy + 1.0 - uv.y) / uCells.y), 0.5).g;
                 return 1.0 - smoothstep(0.25, 0.75, steel);
             }
-            // light from L reaching P, cut wherever the segment crosses the facade
+            // L'den P'ye giden ışık, çizgi cepheyi nerede keserse orada kesiliyor
             float reach(vec3 L, vec3 P) {
                 vec3 D = P - L;
                 float a = dot(D.xz, D.xz), b = 2.0 * dot(L.xz, D.xz), c = dot(L.xz, L.xz) - R * R;
@@ -546,14 +545,14 @@ function build() {
                 vec3 rd = wp - uCam;
                 float tEnd = depth >= 1.0 ? 90.0 : length(rd);
                 rd = normalize(rd);
-                // march only through the air that matters: the yard near the facade, or the room inside
+                // sadece önemli olan havada ilerle: cepheye yakın avlu ya da içerideki oda
                 float RO = uInside > 0.5 ? R : R + uShell;
                 float a = dot(rd.xz, rd.xz), b = 2.0 * dot(uCam.xz, rd.xz), c = dot(uCam.xz, uCam.xz) - RO * RO;
                 float disc = b * b - 4.0 * a * c;
                 if (disc <= 0.0 || a < 1e-6) { gl_FragColor = vec4(0.0); return; }
                 float q = sqrt(disc);
                 float t0 = max(0.0, (-b - q) / (2.0 * a)), t1 = min(tEnd, (-b + q) / (2.0 * a));
-                // and between the yard and the top of the frame
+                // bir de avluyla iskeletin tepesi arasında
                 if (abs(rd.y) > 1e-5) {
                     float ta = (GROUND - uCam.y) / rd.y, tb = (H * 0.5 + 0.8 - uCam.y) / rd.y;
                     t0 = max(t0, min(ta, tb)); t1 = min(t1, max(ta, tb));
@@ -566,13 +565,13 @@ function build() {
                 for (int i = 0; i < STEPS; i++) {
                     vec3 P = uCam + rd * (t0 + (float(i) + jitter) * dt);
                     float r = length(P.xz);
-                    float dens = uInside > 0.5 ? 1.0 : (r > R ? exp(-(r - R) * 0.55) : uInner); // the haze thins away from the facade
+                    float dens = uInside > 0.5 ? 1.0 : (r > R ? exp(-(r - R) * 0.55) : uInner); // pus cepheden uzaklaştıkça inceliyor
                     for (int j = 0; j < 6; j++) {
                         if (j >= uN) break;
                         vec3 toL = uL[j] - P;
                         float dl = length(toL);
                         float mu = dot(rd, toL / dl);
-                        float phase = uIso + uFwd * pow(max(mu, 0.0), 10.0); // haze glows most looking into the light
+                        float phase = uIso + uFwd * pow(max(mu, 0.0), 10.0); // pus en çok ışığa doğru bakınca parlıyor
                         acc += uLc[j] * reach(uL[j], P) * phase * dens / (1.0 + uFall * dl * dl);
                     }
                 }
@@ -597,7 +596,7 @@ function build() {
     });
     const compScene = new THREE.Scene();
     compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat));
-    // the haze is drawn at half size; on a slow machine it drops further, then stops
+    // pus yarı boyutta çiziliyor; yavaş bilgisayarda daha da düşüyor, en sonunda kapanıyor
     let volDiv = 2, hazeOn = true, slowSum = 0, slowN = 0, lastT = 0;
     function sizeVolume() {
         const w = Math.max(1, Math.floor(window.innerWidth / volDiv)), h = Math.max(1, Math.floor(window.innerHeight / volDiv));
@@ -615,7 +614,7 @@ function build() {
     }
     setAir(false);
 
-    // ---------- Dust and stars ----------
+    // ---------- toz ve yıldızlar ----------
     {
         const n = 1800, pos = new Float32Array(n * 3);
         let seed = 1864;
@@ -630,11 +629,11 @@ function build() {
         scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xa99d8c, size: 0.07, transparent: true, opacity: 0.55, depthWrite: false, fog: false })));
     }
 
-    // A ring of light that marks the row under the pointer
+    // imlecin altındaki sırayı gösteren ışık halkası
     const marker = new THREE.Line(ringGeo(RF + 0.03), new THREE.LineBasicMaterial({ color: 0xc2502f, transparent: true, opacity: 0 }));
     scene.add(marker);
 
-    // ---------- Readout ----------
+    // ---------- üstteki gösterge ----------
     let inside = false;
     function readoutAt(when, label) {
         const n = countAt(when);
@@ -662,7 +661,7 @@ function build() {
     }
     readout(-1);
 
-    // ---------- Legend ----------
+    // ---------- lejant ----------
     const list = $('.gh-legend-list');
     const items = events.map((e) => {
         const li = document.createElement('li');
@@ -697,7 +696,7 @@ function build() {
         repaint([]);
     }
 
-    // ---------- Hover and click: the first plate under the pointer ----------
+    // ---------- hover ve tık: imlecin altındaki ilk plaka ----------
     const tip = $('.gh-tip');
     const ray = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
@@ -736,13 +735,13 @@ function build() {
     canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
     canvas.addEventListener('click', (e) => {
         if (flying) return;
-        if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return; // a drag, not a click
+        if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return; // sürükleme, tık değil
         const i = pick(e.clientX, e.clientY);
         if (i >= 0) openRecord(i);
         else closeRecord();
     });
 
-    // ---------- The record ----------
+    // ---------- kayıt paneli ----------
     const rec = $('.gh-record');
     function openRecord(i) {
         const old = picked;
@@ -790,7 +789,7 @@ function build() {
         if (e.key === 'Escape') { closeRecord(); setFocus(null); }
     });
 
-    // ---------- Step inside / outside ----------
+    // ---------- içeri gir / dışarı çık ----------
     const viewBtn = $('.gh-view');
     const EYE_MIN = -H / 2 + 0.4, EYE_MAX = H / 2 - 0.4;
     function fly(toTarget, toCamera, toFov, done) {
@@ -809,7 +808,7 @@ function build() {
         viewBtn.setAttribute('aria-pressed', String(on));
         setHover(-1);
         if (on) {
-            const eye = yOf(2014.4); // the year of Soma, where the facade is fullest
+            const eye = yOf(2014.4); // soma'nın yılı, cephenin en dolu olduğu yer
             const dir = camera.position.clone().setY(0).normalize();
             const target = new THREE.Vector3(0, eye, 0);
             controls.minDistance = 0.01;
@@ -833,7 +832,7 @@ function build() {
         }
     }
     viewBtn.addEventListener('click', () => { if (!flying) setInside(!inside); });
-    // Inside, the wheel moves you up and down through the years
+    // içerideyken tekerlek seni yıllar arasında yukarı aşağı götürüyor
     canvas.addEventListener('wheel', (e) => {
         if (!inside || flying) return;
         e.preventDefault();
@@ -844,7 +843,7 @@ function build() {
         if (hover < 0) readout(picked);
     }, { passive: false });
 
-    // ---------- Loop ----------
+    // ---------- döngü ----------
     window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
@@ -864,14 +863,14 @@ function build() {
         } else {
             controls.update();
         }
-        // never below the yard
+        // asla avlunun altına inme
         if (camera.position.y < GROUND + 0.3) camera.position.y = GROUND + 0.3;
-        // what lights the plates depends on where you stand
+        // plakaları neyin aydınlattığı nerede durduğuna bağlı
         const isIn = Math.hypot(camera.position.x, camera.position.z) < R - 0.2 && Math.abs(camera.position.y) < H / 2;
         if (isIn !== daylight.visible) {
             daylight.visible = isIn;
             within.visible = !isIn;
-            plateMat.color.setHex(isIn ? 0x14110f : 0x403a34); // against the day, the steel is a silhouette
+            plateMat.color.setHex(isIn ? 0x14110f : 0x403a34); // gündüze karşı çelik siluet oluyor
             againstDay = isIn;
             for (let i = 0; i < total; i++) paint(i);
             repaint([]);
@@ -890,7 +889,7 @@ function build() {
                 slowSum = 0; slowN = 0;
             }
         }
-        // the haze: depth at reduced size, beams marched against it, added over the scene
+        // pus: küçük boyutta derinlik, hüzmeler ona karşı ilerletiliyor, sahnenin üstüne ekleniyor
         if (hazeOn) {
             renderer.setRenderTarget(depthRT);
             renderer.render(scene, camera);

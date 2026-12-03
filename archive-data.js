@@ -1,21 +1,21 @@
 /**
- * ARCHIVE DATA — INTERNAL MONOLOGUE & EVERYDAY QUESTIONS
- * 
- * Arranged chronologically (newest to oldest), with project questions
- * aligned to their respective project realization years (2024 – 2026).
- * 
- * Fields:
- * - id: unique identifier string (e.g. "q-2026-01")
- * - date: display date or year string (e.g. "2026" or "19 October 2026")
- * - time: 24h time string if known, otherwise empty string ""
- * - question: the main question or thought (required)
- * - reflection: optional observation (kept clean/empty per design preference)
- * - tags: array of tag strings (max 3 tags per question from general taxonomy)
- * - relatedProject: null or { id: string, title: string, url: string }
+ * ARŞİV VERİSİ — İÇ SES & GÜNLÜK SORULAR
+ *
+ * yeniden eskiye sıralı, proje soruları da projenin yapıldığı yıla
+ * göre yerleştirildi (2024 – 2026).
+ *
+ * alanlar:
+ * - id: tekil kimlik (ör. "q-2026-01")
+ * - date: görünen tarih ya da yıl (ör. "2026" ya da "19 October 2026")
+ * - time: biliniyorsa 24 saat formatında saat, yoksa boş ""
+ * - question: asıl soru ya da düşünce (zorunlu)
+ * - reflection: isteğe bağlı not (tasarım gereği boş bırakıyorum)
+ * - tags: etiketler (soru başına en fazla 3, genel listeden)
+ * - relatedProject: null ya da { id: string, title: string, url: string }
  */
 
 window.ARCHIVE_QUESTIONS = [
-    // --- 2026: CONTEMPORARY PRACTICE & EVERYDAY INQUIRIES ---
+    // --- 2026: GÜNCEL PRATİK & GÜNLÜK SORULAR ---
     {
         id: "q-2026-11-23-01",
         date: "23 November 2026",
@@ -198,7 +198,7 @@ window.ARCHIVE_QUESTIONS = [
         relatedProject: null
     },
 
-    // --- 2025: MATERIAL TRANSFORMATION & CITIZEN PRESENCE ---
+    // --- 2025: MALZEME DÖNÜŞÜMÜ & YURTTAŞ VARLIĞI ---
     {
         id: "q-2025-01",
         date: "2025",
@@ -239,7 +239,7 @@ window.ARCHIVE_QUESTIONS = [
         }
     },
 
-    // --- 2024: 1ST YEAR DESIGN-BUILD & BIOMATERIAL ROOTS ---
+    // --- 2024: 1. SINIF TASARLA-YAP & BİYOMALZEME KÖKLERİ ---
     {
         id: "q-2024-01",
         date: "2024",

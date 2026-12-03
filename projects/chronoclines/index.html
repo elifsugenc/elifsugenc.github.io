@@ -79,7 +79,7 @@
             border-radius: 0 !important;
         }
     </style>
-    <!-- Immediate Return Handler to preserve originating tab (Constellation, About, etc.) -->
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -102,13 +102,13 @@
     </script>
 </head>
 <body class="project-detail-body" style="--proj-color: #ea580c; --proj-rgb: 234, 88, 12; --proj-accent2: #f59e0b; --proj-accent2-rgb: 245, 158, 11;">
-    <!-- Architectural Grid Background -->
+    <!-- mimari grid arka plan -->
     <div class="blueprint-bg"></div>
 
-    <!-- Custom Cursor -->
+    <!-- özel imleç -->
     <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
     
-    <!-- Top Sticky Architectural Navigation Bar -->
+    <!-- üstte yapışık mimari menü çubuğu -->
     <header class="project-nav">
         <div class="nav-container">
             <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
@@ -123,12 +123,12 @@
     </header>
     
     <main class="project-page-container">
-        <!-- HERO SECTION -->
+        <!-- GİRİŞ BÖLÜMÜ -->
         <section class="project-hero">
-            <!-- Architectural Monograph Header -->
+            <!-- mimari monografi başlığı -->
             <div class="project-editorial-header">
                 <div class="editorial-header-grid">
-                    <!-- Left: Title and Description -->
+                    <!-- sol: başlık ve açıklama -->
                     <div class="editorial-main-col">
                         <h1 class="editorial-project-title">CHRONOCLINES</h1>
                         <div class="editorial-narrative-grid">
@@ -150,10 +150,10 @@
                         </div>
                     </div>
 
-                    <!-- Vertical Hairline Divider -->
+                    <!-- dikey ince ayırıcı çizgi -->
                     <div class="editorial-divider" aria-hidden="true"></div>
 
-                    <!-- Right: Structured Metadata Grid -->
+                    <!-- sağ: düzenli bilgi gridi -->
                     <div class="editorial-meta-col">
                         <div class="meta-item">
                             <span class="meta-label">Author</span>
@@ -187,13 +187,13 @@
                 </div>
             </div>
 
-            <!-- Hero Showcase Image -->
+            <!-- giriş görseli -->
             <div class="hero-visual-card" style="margin-top: 28px; overflow: hidden;">
                 <img src="./assets/chronoclines-hero-render.jpg" alt="Chronoclines Museum Exterior Render over Historic Balat Walls" class="hero-visual-img" style="width: 100%; height: auto; display: block;" loading="eager" decoding="async">
             </div>
         </section>
 
-        <!-- Concept Section -->
+        <!-- konsept bölümü -->
         <section class="project-section">
             <div class="section-badge-header">
                 <span class="sec-index">01</span>
@@ -206,7 +206,7 @@
             </div>
         </section>
 
-        <!-- Master Presentation Sheets Section -->
+        <!-- ana sunum paftaları bölümü -->
         <section class="project-section" id="boards">
             <div class="section-badge-header">
                 <span class="sec-index">02</span>
@@ -324,7 +324,7 @@
                     closing: false
                 };
 
-                // Force layout flush then animate smoothly to screen center
+                // önce layout'u zorla, sonra ekranın ortasına yumuşakça kaydır
                 flying.getBoundingClientRect();
                 requestAnimationFrame(function() {
                     backdrop.classList.add('is-open');
