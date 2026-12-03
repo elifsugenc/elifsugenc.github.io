@@ -287,14 +287,28 @@ function build() {
             });
         });
     }
+    // open area of a plate's perforations: round holes and slots with round ends
+    function holeArea(lay) {
+        let a = 0;
+        lay.columns.forEach((col) => col.forEach((it) => Array.from(it.code).forEach((sym) => {
+            const r = DOT * lay.s / 2, len = symLen(sym) * lay.s;
+            a += Math.PI * r * r + (sym === '.' ? 0 : (len - 2 * r) * 2 * r);
+        })));
+        return a;
+    }
     const BLANK_H = 0.6;
-    losses.forEach((l, i) => { plates[i].cell = 0; plates[i].h = BLANK_H; });
+    losses.forEach((l, i) => { plates[i].cell = 0; plates[i].h = BLANK_H; plates[i].steel = PLATE_W * BLANK_H; });
     named.forEach((i, k) => {
         const lay = layoutMorse(losses[i].morse);
         plates[i].cell = k + 1; // cell 0 stays blank
         plates[i].h = lay.h;
+        plates[i].steel = PLATE_W * lay.h - holeArea(lay);
         drawPlate(k + 1, lay);
     });
+    // How much of the facade the steel now covers: the share of light held back
+    const FACADE = 2 * Math.PI * R * H;
+    const heldBack = [0];
+    losses.forEach((l, i) => heldBack.push(heldBack[i] + plates[i].steel / FACADE));
     const atlasTex = new THREE.CanvasTexture(atlas);
     atlasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
@@ -626,7 +640,7 @@ function build() {
         const n = countAt(when);
         $('.gh-r-year').textContent = label;
         $('.gh-r-lost').textContent = n;
-        $('.gh-r-pct').textContent = (lightLeft(n) * 100).toFixed(1);
+        $('.gh-r-pct').textContent = (heldBack[n] * 100).toFixed(1);
     }
     function readout(i) {
         if (i >= 0) {
@@ -643,7 +657,7 @@ function build() {
         } else {
             $('.gh-r-year').textContent = '1983–2026';
             $('.gh-r-lost').textContent = total;
-            $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
+            $('.gh-r-pct').textContent = (heldBack[total] * 100).toFixed(1);
         }
     }
     readout(-1);
