@@ -126,6 +126,27 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
     pointer-events: none;
 }
 
+/* ---------- Step inside ---------- */
+.gh-view {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 6;
+    font: 500 0.68rem/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--day);
+    background: rgba(13, 12, 11, 0.55);
+    border: 1px solid rgba(246, 231, 200, 0.5);
+    padding: 9px 12px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.gh-view:hover, .gh-view:focus-visible { color: #fff; border-color: var(--day); background: rgba(194, 80, 47, 0.25); outline: none; }
+body.is-intro .gh-view { opacity: 0; pointer-events: none; }
+.gh-readout .gh-r-hint { display: none; }
+body.is-inside .gh-readout .gh-r-hint { display: inline; color: var(--soft); }
+
 /* ---------- Legend ---------- */
 .gh-legend {
     position: fixed;
@@ -235,6 +256,13 @@ body:not(.is-intro) .gh-intro { opacity: 0; pointer-events: none; }
     line-height: 1.08;
 }
 .gh-rec-name.is-unnamed { font-style: italic; font-size: 1.35rem; color: var(--soft); }
+.gh-rec-morse {
+    margin: 10px 0 0;
+    font: 500 0.78rem/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--day);
+    word-break: break-word;
+}
 .gh-rec-life { margin: 8px 0 6px; font-size: 1.05rem; }
 .gh-rec-life:empty { display: none; }
 .gh-rec-src { margin: 10px 0 0; font: 400 0.64rem/1.4 var(--mono); letter-spacing: 0.08em; color: rgba(169, 157, 140, 0.8); }
@@ -246,7 +274,7 @@ body.is-intro .gh-legend, body.is-intro .gh-readout, body.is-intro .gh-record { 
 /* ---------- Narrow screens: 2D fallback ---------- */
 @media (max-width: 759px) {
     .gh-narrow { display: flex; }
-    .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip { display: none !important; }
+    .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip, .gh-view { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
     .gh-intro, .gh-record { transition: none; animation: none; }

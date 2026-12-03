@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=20261203-gh1">
+    <link rel="stylesheet" href="./style.css?v=20261203-gh2">
     <script type="importmap">
     {
         "imports": {
@@ -30,8 +30,8 @@
     <section class="gh-intro" aria-labelledby="gh-title">
         <p class="gh-kicker">EMEK MUSEUM · THE GASHOLDER</p>
         <h1 id="gh-title">What light costs</h1>
-        <p class="gh-lede">The gasworks once made the light of this city. Inside this gasholder every point is a life lost in Türkiye's major mine disasters, 1983 at the bottom, 2026 at the top, and the light inside fades as the losses rise.</p>
-        <p class="gh-how">Drag to turn, scroll to come closer, click a point to read the record.</p>
+        <p class="gh-lede">The gasworks once made the light of this city. On the facade of this gasholder hangs a steel plate for every life lost in Türkiye's major mine disasters, 1983 at the bottom, 2026 at the top, each name perforated in Morse. The plates hold back the light; it only passes through the names.</p>
+        <p class="gh-how">Drag to turn, scroll to come closer, click a plate to read the record. Then step inside.</p>
         <button type="button" class="gh-enter">Enter</button>
     </section>
 
@@ -44,13 +44,15 @@
     </section>
 
     <!-- Light readout -->
-    <p class="gh-readout" aria-live="polite"><span class="gh-r-year">1983–2026</span> · <span class="gh-r-lost">955</span> lives lost · light left <span class="gh-r-pct">6</span>%</p>
+    <p class="gh-readout" aria-live="polite"><span class="gh-r-year">1983–2026</span> · <span class="gh-r-lost">955</span> lives lost · light left <span class="gh-r-pct">6</span>%<span class="gh-r-hint"> · scroll to move through the years</span></p>
+
+    <button type="button" class="gh-view" aria-pressed="false">Step inside</button>
 
     <!-- Legend -->
     <aside class="gh-legend" aria-label="Disasters">
         <p class="gh-legend-title">Disasters · click to highlight</p>
         <ul class="gh-legend-list"></ul>
-        <p class="gh-legend-key"><span class="gh-dot gh-dot-on"></span> named <span class="gh-dot"></span> name not yet in the archive</p>
+        <p class="gh-legend-key">Perforated plate: a name in Morse. Plate without holes: name not yet in the archive.</p>
     </aside>
 
     <!-- The record -->
@@ -58,6 +60,7 @@
         <button type="button" class="gh-close" aria-label="Close record">&times;</button>
         <p class="gh-rec-event"></p>
         <h2 class="gh-rec-name"></h2>
+        <p class="gh-rec-morse"></p>
         <p class="gh-rec-life"></p>
         <p class="gh-rec-when"></p>
         <p class="gh-rec-src"></p>
@@ -65,7 +68,11 @@
 
     <p class="gh-credit">Named people and sources from the Emek Museum archive (Kozlu, Soma, Ermenek, Amasra, Gelik); counts for the other major mine disasters, 1983–2022, from the What Light Costs catalogue. This interactive experience was designed and coded with AI (Claude), from the project's concept.</p>
 
+    <script>
+        // Enter works at once, even while the 3D scene is still loading
+        document.querySelector('.gh-intro .gh-enter').addEventListener('click', function () { document.body.classList.remove('is-intro'); });
+    </script>
     <script src="../what-light-costs/records.js?v=20261203-1"></script>
-    <script type="module" src="./app.js?v=20261203-gh1"></script>
+    <script type="module" src="./app.js?v=20261203-gh3"></script>
 </body>
 </html>
