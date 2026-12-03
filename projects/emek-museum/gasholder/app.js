@@ -3,9 +3,10 @@
 // bottom, 2026 at the top. On its facade hangs one dark steel plate for every
 // life lost in Türkiye's major mine disasters, the person's name perforated in
 // Morse code, as in the museum's memorial pavilion. The plates cast real
-// shadows: seen from outside, the light burning within reaches the yard only
-// between them and through the perforated names; stepping inside, the daylight
-// outside reaches you the same way. Plates without holes are the people whose
+// shadows and the air between them holds the light: seen from outside, the
+// light burning within reaches the yard only between them and through the
+// perforated names, in beams; stepping inside, the daylight reaches you the
+// same way. Plates without holes are the people whose
 // names are not yet in the archive.
 // Named people come from the Emek Museum archive (records.js); for disasters
 // whose names are not yet in the archive, the catalogue's count is used.
@@ -448,6 +449,152 @@ function build() {
     ground.receiveShadow = true;
     scene.add(ground);
 
+    // ---------- Light in the air: beams through the gaps and the names ----------
+    // Every plate hangs on the cylinder r = R, so whether a ray of light gets
+    // through is read straight from the facade grid and the Morse atlas.
+    const gridData = new Float32Array(COLS * ROWS * 4);
+    plates.forEach((p) => {
+        const o = (p.row * COLS + p.col) * 4;
+        gridData[o] = p.cell; gridData[o + 1] = p.h; gridData[o + 2] = railY(p.row) - 0.07; gridData[o + 3] = 1;
+    });
+    const gridTex = new THREE.DataTexture(gridData, COLS, ROWS, THREE.RGBAFormat, THREE.FloatType);
+    gridTex.needsUpdate = true;
+    const depthRT = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1) });
+    const volRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
+    const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const fsVert = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const lampPos = [-3.6, 2.4].map((y) => new THREE.Vector3(0, y, 0));
+    const lampCol = [-3.6, 2.4].map((y) => WARM.clone().multiplyScalar(0.12 + 0.88 * lightAtY(y)));
+    const sunPos = [], sunCol = [];
+    for (let i = 0; i < 6; i++) {
+        const a = (i + 0.5) / 6 * Math.PI * 2;
+        sunPos.push(new THREE.Vector3(Math.cos(a) * (R + 2.6), H / 2 + 0.4, Math.sin(a) * (R + 2.6)));
+        sunCol.push(new THREE.Color(0xf6e7c8));
+    }
+    const volMat = new THREE.ShaderMaterial({
+        uniforms: {
+            tDepth: { value: depthRT.depthTexture }, tAtlas: { value: atlasTex }, tGrid: { value: gridTex },
+            uProjInv: { value: camera.projectionMatrixInverse }, uCamWorld: { value: camera.matrixWorld }, uCam: { value: camera.position },
+            uCells: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
+            uInside: { value: 0 }, uL: { value: sunPos }, uLc: { value: sunCol }, uN: { value: 2 },
+            uDensity: { value: 1.0 }, uInner: { value: 0.02 }, uShell: { value: 6.0 }, uIso: { value: 0.1 }, uFwd: { value: 4.0 }, uFall: { value: 0.08 }
+        },
+        vertexShader: fsVert,
+        fragmentShader: `
+            precision highp float;
+            uniform sampler2D tDepth, tAtlas, tGrid;
+            uniform mat4 uProjInv, uCamWorld;
+            uniform vec3 uCam; uniform vec2 uCells;
+            uniform float uInside, uDensity, uInner, uShell, uFall, uIso, uFwd;
+            uniform vec3 uL[6]; uniform vec3 uLc[6]; uniform int uN;
+            varying vec2 vUv;
+            const float R = ${R.toFixed(3)}, H = ${H.toFixed(3)}, ROW_H = ${ROW_H.toFixed(5)}, PW = ${PLATE_W.toFixed(3)};
+            const float COLS = ${COLS.toFixed(1)}, ROWS = ${ROWS.toFixed(1)}, GROUND = ${GROUND.toFixed(3)}, PI2 = 6.2831853;
+            // how much light passes the facade at a point X on the cylinder
+            float facade(vec3 X) {
+                float a = atan(X.z, X.x);
+                if (a < 0.0) a += PI2;
+                float col = floor(a / PI2 * COLS);
+                float d = (a - (col + 0.5) / COLS * PI2) * R;
+                if (abs(d) > PW * 0.5) return 1.0;
+                float k = floor((X.y + H * 0.5) / ROW_H);
+                if (k < 0.0 || k >= ROWS) return 1.0;
+                vec4 g = texture2D(tGrid, vec2((col + 0.5) / COLS, (k + 0.5) / ROWS));
+                if (g.a < 0.5 || X.y > g.b || X.y < g.b - g.g) return 1.0;
+                vec2 uv = vec2(d / PW + 0.5, 1.0 - (g.b - X.y) / g.g);
+                float cx = mod(g.r, uCells.x), cy = floor(g.r / uCells.x);
+                float steel = textureLod(tAtlas, vec2((cx + uv.x) / uCells.x, 1.0 - (cy + 1.0 - uv.y) / uCells.y), 0.5).g;
+                return 1.0 - smoothstep(0.25, 0.75, steel);
+            }
+            // light from L reaching P, cut wherever the segment crosses the facade
+            float reach(vec3 L, vec3 P) {
+                vec3 D = P - L;
+                float a = dot(D.xz, D.xz), b = 2.0 * dot(L.xz, D.xz), c = dot(L.xz, L.xz) - R * R;
+                float disc = b * b - 4.0 * a * c;
+                if (disc <= 0.0) return 1.0;
+                float q = sqrt(disc), T = 1.0;
+                float s0 = (-b - q) / (2.0 * a), s1 = (-b + q) / (2.0 * a);
+                if (s0 > 0.0 && s0 < 1.0) T *= facade(L + D * s0);
+                if (s1 > 0.0 && s1 < 1.0 && T > 0.0) T *= facade(L + D * s1);
+                return T;
+            }
+            void main() {
+                float depth = texture2D(tDepth, vUv).x;
+                vec4 vp = uProjInv * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+                vp /= vp.w;
+                vec3 wp = (uCamWorld * vp).xyz;
+                vec3 rd = wp - uCam;
+                float tEnd = depth >= 1.0 ? 90.0 : length(rd);
+                rd = normalize(rd);
+                // march only through the air that matters: the yard near the facade, or the room inside
+                float RO = uInside > 0.5 ? R : R + uShell;
+                float a = dot(rd.xz, rd.xz), b = 2.0 * dot(uCam.xz, rd.xz), c = dot(uCam.xz, uCam.xz) - RO * RO;
+                float disc = b * b - 4.0 * a * c;
+                if (disc <= 0.0 || a < 1e-6) { gl_FragColor = vec4(0.0); return; }
+                float q = sqrt(disc);
+                float t0 = max(0.0, (-b - q) / (2.0 * a)), t1 = min(tEnd, (-b + q) / (2.0 * a));
+                // and between the yard and the top of the frame
+                if (abs(rd.y) > 1e-5) {
+                    float ta = (GROUND - uCam.y) / rd.y, tb = (H * 0.5 + 0.8 - uCam.y) / rd.y;
+                    t0 = max(t0, min(ta, tb)); t1 = min(t1, max(ta, tb));
+                }
+                if (t1 <= t0) { gl_FragColor = vec4(0.0); return; }
+                const int STEPS = 72;
+                float dt = (t1 - t0) / float(STEPS);
+                float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+                vec3 acc = vec3(0.0);
+                for (int i = 0; i < STEPS; i++) {
+                    vec3 P = uCam + rd * (t0 + (float(i) + jitter) * dt);
+                    float r = length(P.xz);
+                    float dens = uInside > 0.5 ? 1.0 : (r > R ? exp(-(r - R) * 0.55) : uInner); // the haze thins away from the facade
+                    for (int j = 0; j < 6; j++) {
+                        if (j >= uN) break;
+                        vec3 toL = uL[j] - P;
+                        float dl = length(toL);
+                        float mu = dot(rd, toL / dl);
+                        float phase = uIso + uFwd * pow(max(mu, 0.0), 10.0); // haze glows most looking into the light
+                        acc += uLc[j] * reach(uL[j], P) * phase * dens / (1.0 + uFall * dl * dl);
+                    }
+                }
+                gl_FragColor = vec4(acc * dt * uDensity, 1.0);
+            }`,
+        depthTest: false, depthWrite: false
+    });
+    const volScene = new THREE.Scene();
+    volScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), volMat));
+    const compMat = new THREE.ShaderMaterial({
+        uniforms: { tVol: { value: volRT.texture }, uTexel: { value: new THREE.Vector2(1, 1) } },
+        vertexShader: fsVert,
+        fragmentShader: `
+            uniform sampler2D tVol; uniform vec2 uTexel; varying vec2 vUv;
+            void main() {
+                vec3 c = texture2D(tVol, vUv).rgb * 0.4;
+                c += (texture2D(tVol, vUv + vec2(uTexel.x, 0.0)).rgb + texture2D(tVol, vUv - vec2(uTexel.x, 0.0)).rgb
+                    + texture2D(tVol, vUv + vec2(0.0, uTexel.y)).rgb + texture2D(tVol, vUv - vec2(0.0, uTexel.y)).rgb) * 0.15;
+                gl_FragColor = vec4(c, 1.0);
+            }`,
+        blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false
+    });
+    const compScene = new THREE.Scene();
+    compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat));
+    // the haze is drawn at half size; on a slow machine it drops further, then stops
+    let volDiv = 2, hazeOn = true, slowSum = 0, slowN = 0, lastT = 0;
+    function sizeVolume() {
+        const w = Math.max(1, Math.floor(window.innerWidth / volDiv)), h = Math.max(1, Math.floor(window.innerHeight / volDiv));
+        depthRT.setSize(w, h);
+        volRT.setSize(w, h);
+        compMat.uniforms.uTexel.value.set(1 / w, 1 / h);
+    }
+    sizeVolume();
+    function setAir(inside) {
+        volMat.uniforms.uInside.value = inside ? 1 : 0;
+        volMat.uniforms.uL.value = inside ? sunPos : lampPos.concat([0, 0, 0, 0].map(() => new THREE.Vector3()));
+        volMat.uniforms.uLc.value = inside ? sunCol : lampCol.concat([0, 0, 0, 0].map(() => new THREE.Color(0)));
+        volMat.uniforms.uN.value = inside ? 6 : 2;
+        volMat.uniforms.uDensity.value = inside ? 0.08 : 1.0;
+    }
+    setAir(false);
+
     // ---------- Dust and stars ----------
     {
         const n = 1800, pos = new Float32Array(n * 3);
@@ -683,6 +830,7 @@ function build() {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        sizeVolume();
     });
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     function frameLoop(now) {
@@ -709,9 +857,34 @@ function build() {
             for (let i = 0; i < total; i++) paint(i);
             emitAttr.needsUpdate = true;
             renderer.shadowMap.needsUpdate = true;
+            setAir(isIn);
         }
         if (pointerDirty && px >= 0 && !flying) { pointerDirty = false; setHover(pick(px, py)); }
+        const dt = now - lastT;
+        lastT = now;
+        if (hazeOn && dt > 0 && dt < 200) {
+            slowSum += dt;
+            if (++slowN === 90) {
+                if (slowSum / slowN > 30) {
+                    if (volDiv < 4) { volDiv++; sizeVolume(); } else hazeOn = false;
+                }
+                slowSum = 0; slowN = 0;
+            }
+        }
+        // the haze: depth at reduced size, beams marched against it, added over the scene
+        if (hazeOn) {
+            renderer.setRenderTarget(depthRT);
+            renderer.render(scene, camera);
+            renderer.setRenderTarget(volRT);
+            renderer.render(volScene, fsCam);
+            renderer.setRenderTarget(null);
+        }
         renderer.render(scene, camera);
+        if (hazeOn) {
+            renderer.autoClear = false;
+            renderer.render(compScene, fsCam);
+            renderer.autoClear = true;
+        }
         requestAnimationFrame(frameLoop);
     }
     requestAnimationFrame(frameLoop);
