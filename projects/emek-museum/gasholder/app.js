@@ -1,9 +1,10 @@
 // What Light Costs — The Gasholder.
 // A gasholder's steel guide frame, seen as a cylinder of time: 1983 at the
-// bottom, 2026 at the top. Each point on its surface is one life lost in
-// Türkiye's major mine disasters. The warm light inside is brightest where the
-// story begins and fades with height, as the losses add up: the gasworks made
-// the city's light; here the light goes out as the deaths rise.
+// bottom, 2026 at the top. On its facade hangs one dark steel plate for every
+// life lost in Türkiye's major mine disasters, the person's name perforated in
+// Morse code, as in the museum's memorial pavilion. The plates hold back the
+// light; it only passes between them and through the names. Plates without
+// holes are the people whose names are not yet in the archive.
 // Named people come from the Emek Museum archive (records.js); for disasters
 // whose names are not yet in the archive, the catalogue's count is used.
 import * as THREE from 'three';
@@ -54,6 +55,20 @@ losses.forEach((l) => {
     l.ev = e;
 });
 
+// ---------- Morse: Turkish letters use their English equivalents, as on the plates ----------
+const MORSE = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---',
+    K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-',
+    U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..'
+};
+const TR = { 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' };
+function morseWords(name) {
+    return name.toLocaleUpperCase('tr').split(/\s+/).map((w) =>
+        Array.from(w).map((ch) => MORSE[TR[ch] || ch]).filter(Boolean)
+    ).filter((w) => w.length);
+}
+losses.forEach((l) => { if (l.name) l.morse = morseWords(l.name); });
+
 function dateText(d, tm) {
     const p = d.split('-');
     return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0] + (tm ? ', ' + tm : '');
@@ -66,7 +81,6 @@ function countAt(when) {
 
 const $ = (s) => document.querySelector(s);
 const body = document.body;
-$('.gh-enter').addEventListener('click', () => body.classList.remove('is-intro'));
 
 if (!narrow.matches) build();
 else narrow.addEventListener('change', function once(e) { if (!e.matches) { narrow.removeEventListener('change', once); build(); } });
@@ -75,6 +89,9 @@ function build() {
     // ---------- Geometry of time ----------
     const R = 5, H = 14, T0 = 1983, T1 = 2027;
     const yOf = (when) => (when - T0) / (T1 - T0) * H - H / 2;
+    const whenOf = (y) => T0 + (y + H / 2) / H * (T1 - T0);
+    const lightAtY = (y) => lightLeft(countAt(whenOf(y)));
+    const WARM = new THREE.Color(0xffd29a);
 
     const stage = $('.gh-stage');
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -85,8 +102,9 @@ function build() {
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x0d0c0b, 26, 70);
-    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(18, 3.5, 26);
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.01, 200);
+    const OUTSIDE = new THREE.Vector3(18, 3.5, 26);
+    camera.position.copy(OUTSIDE);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -104,39 +122,42 @@ function build() {
         if (canAutoRotate) idleTimer = setTimeout(() => { controls.autoRotate = true; }, 5000);
     });
 
-    // ---------- Steel frame: rings and posts ----------
+    // ---------- The facade grid: rows of rails, each plate in its own bay ----------
+    const ROWS = 12, ROW_H = H / ROWS, COLS = 150;
+    const PLATE_W = 0.16, PLATE_MAX = ROW_H - 0.12;
+    const railY = (k) => -H / 2 + (k + 1) * ROW_H;
+
+    // ---------- Steel frame: rails, posts, bracing ----------
     const frameMat = new THREE.LineBasicMaterial({ color: 0x8a7f70, transparent: true, opacity: 0.16 });
-    const decadeMat = new THREE.LineBasicMaterial({ color: 0xa99d8c, transparent: true, opacity: 0.42 });
+    const railMat = new THREE.LineBasicMaterial({ color: 0xa99d8c, transparent: true, opacity: 0.4 });
     const ringGeo = (r) => {
         const pts = [];
-        for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+        for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
         return new THREE.BufferGeometry().setFromPoints(pts);
     };
-    const ring = ringGeo(R + 0.08);
     const frame = new THREE.Group();
-    for (let yr = T0; yr <= T1; yr++) {
-        const l = new THREE.Line(ring, yr % 10 === 0 || yr === T0 || yr === T1 ? decadeMat : frameMat);
-        l.position.y = yOf(yr);
+    const RF = R + 0.1;
+    const rail = ringGeo(RF);
+    for (let k = -1; k < ROWS; k++) {
+        const l = new THREE.Line(rail, railMat);
+        l.position.y = railY(k);
         frame.add(l);
     }
     const POSTS = 24, postPts = [];
     for (let i = 0; i < POSTS; i++) {
-        const a = i / POSTS * Math.PI * 2, x = Math.cos(a) * (R + 0.08), z = Math.sin(a) * (R + 0.08);
-        postPts.push(x, yOf(T0) - 0.6, z, x, yOf(T1) + 0.6, z);
-        // lattice bracing between posts, every second bay
+        const a = i / POSTS * Math.PI * 2, x = Math.cos(a) * RF, z = Math.sin(a) * RF;
+        postPts.push(x, -H / 2 - 0.6, z, x, H / 2 + 0.6, z);
         if (i % 2 === 0) {
-            const b = (i + 1) / POSTS * Math.PI * 2, x2 = Math.cos(b) * (R + 0.08), z2 = Math.sin(b) * (R + 0.08);
+            const b = (i + 1) / POSTS * Math.PI * 2, x2 = Math.cos(b) * RF, z2 = Math.sin(b) * RF;
             for (let k = 0; k < 4; k++) {
-                const y0 = yOf(T0) + k * H / 4, y1 = y0 + H / 4;
+                const y0 = -H / 2 + k * H / 4, y1 = y0 + H / 4;
                 postPts.push(x, y0, z, x2, y1, z2, x2, y0, z2, x, y1, z);
             }
         }
     }
-    const posts = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(postPts, 3)), frameMat);
-    frame.add(posts);
-    // foundation ring
-    const base = new THREE.Line(ringGeo(R + 0.6), decadeMat);
-    base.position.y = yOf(T0) - 0.6;
+    frame.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(postPts, 3)), frameMat));
+    const base = new THREE.Line(ringGeo(R + 0.6), railMat);
+    base.position.y = -H / 2 - 0.6;
     frame.add(base);
     scene.add(frame);
 
@@ -145,18 +166,216 @@ function build() {
         const c = document.createElement('canvas');
         c.width = 128; c.height = 40;
         const g = c.getContext('2d');
-        g.font = '500 22px "IBM Plex Mono", monospace';
-        g.fillStyle = '#a99d8c';
-        g.textBaseline = 'middle';
-        g.fillText(text, 4, 20);
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.75, depthWrite: false }));
+        const tex = new THREE.CanvasTexture(c);
+        const draw = () => {
+            g.clearRect(0, 0, c.width, c.height);
+            g.font = '500 22px "IBM Plex Mono", monospace';
+            g.fillStyle = '#a99d8c';
+            g.textBaseline = 'middle';
+            g.fillText(text, 4, 20);
+            tex.needsUpdate = true;
+        };
+        draw();
+        // redraw once the web font has arrived, so no digit is drawn half-loaded
+        if (document.fonts) document.fonts.load('500 22px "IBM Plex Mono"', text).then(draw, () => {});
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, depthTest: false }));
         s.scale.set(1.6, 0.5, 1);
-        s.position.set(R + 1.3, y, 0);
+        s.position.set(R + 1.9, y, 0);
         return s;
     }
     [1983, 1990, 2000, 2010, 2020, 2026].forEach((yr) => frame.add(label(String(yr), yOf(yr === 2026 ? 2026.5 : yr))));
 
-    // ---------- Light inside: bright at the start, fading with the losses ----------
+    // ---------- Place every plate: its year's row, spread around; full rows spill upward ----------
+    const used = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+    const plates = new Array(total);
+    const groups = [];
+    losses.forEach((l, i) => {
+        const g = groups[groups.length - 1];
+        if (g && g.event === l.event && g.when === l.when) g.items.push(i);
+        else groups.push({ event: l.event, when: l.when, items: [i] });
+    });
+    function freeCol(row, want) {
+        for (let d = 0; d < COLS / 2 + 1; d++) {
+            const a = (want + d) % COLS, b = (want - d + COLS) % COLS;
+            if (!used[row][a]) return a;
+            if (!used[row][b]) return b;
+        }
+        return -1;
+    }
+    groups.forEach((g, gi) => {
+        const n = g.items.length;
+        const offset = Math.round(gi * 0.382 * COLS); // golden ratio, so bands do not line up
+        let row = Math.min(ROWS - 1, Math.floor((g.when - T0) / (T1 - T0) * ROWS));
+        g.items.forEach((idx, j) => {
+            const want = (offset + Math.round(j * COLS / Math.min(n, COLS))) % COLS;
+            let col = freeCol(row, want);
+            while (col < 0) { row = row + 1 < ROWS ? row + 1 : 0; col = freeCol(row, want); }
+            used[row][col] = 1;
+            plates[idx] = { row, col };
+        });
+    });
+
+    // ---------- Morse plates drawn into one atlas: white = perforation ----------
+    const CELL_W = 32, CELL_H = 256, ATLAS_COLS = 128;
+    const named = losses.map((l, i) => i).filter((i) => losses[i].name);
+    const ATLAS_ROWS = Math.ceil((named.length + 1) / ATLAS_COLS);
+    const atlas = document.createElement('canvas');
+    atlas.width = CELL_W * ATLAS_COLS;
+    atlas.height = CELL_H * ATLAS_ROWS;
+    const ag = atlas.getContext('2d');
+    ag.fillStyle = '#000';
+    ag.fillRect(0, 0, atlas.width, atlas.height);
+    ag.fillStyle = '#fff';
+    // Plate units: a dot is a round hole, a dash a slot along the column
+    const DOT = 0.03, DASH = 0.08, GAP = 0.016, LETTER = 0.045, WORD = 0.1, MARGIN = 0.07, MAX_COL = PLATE_MAX - 2 * MARGIN;
+    const symLen = (s) => (s === '.' ? DOT : DASH);
+    const letterLen = (code) => Array.from(code).reduce((t, s) => t + symLen(s), 0) + (code.length - 1) * GAP;
+    function layoutMorse(words) {
+        // a flat list of letters with the gap before each
+        const items = [];
+        words.forEach((w, wi) => w.forEach((code, li) => items.push({ code, gap: items.length ? (li === 0 ? WORD : LETTER) : 0 })));
+        const totalLen = items.reduce((t, it) => t + it.gap + letterLen(it.code), 0);
+        const cols = totalLen > MAX_COL ? 2 : 1;
+        const columns = [[]];
+        let acc = 0;
+        items.forEach((it) => {
+            const len = letterLen(it.code);
+            if (cols === 2 && columns.length === 1 && acc + it.gap + len > totalLen / 2 + 0.02 && acc > 0) { columns.push([]); acc = 0; it = { code: it.code, gap: 0 }; }
+            columns[columns.length - 1].push(it);
+            acc += it.gap + len;
+        });
+        const colLens = columns.map((c) => c.reduce((t, it) => t + it.gap + letterLen(it.code), 0));
+        const longest = Math.max.apply(null, colLens);
+        const s = Math.min(1, MAX_COL / longest);
+        return { columns, s, h: Math.max(0.42, longest * s + 2 * MARGIN) };
+    }
+    function drawPlate(cell, lay) {
+        const cx0 = (cell % ATLAS_COLS) * CELL_W, cy0 = Math.floor(cell / ATLAS_COLS) * CELL_H;
+        const px = CELL_W / PLATE_W, py = CELL_H / lay.h; // pixels per plate unit
+        const xs = lay.columns.length === 2 ? [0.34, 0.66] : [0.5];
+        lay.columns.forEach((col, ci) => {
+            let y = MARGIN;
+            const x = cx0 + xs[ci] * CELL_W;
+            col.forEach((it) => {
+                y += it.gap * lay.s;
+                Array.from(it.code).forEach((sym, k) => {
+                    if (k) y += GAP * lay.s;
+                    const len = symLen(sym) * lay.s, r = DOT * lay.s / 2;
+                    ag.beginPath();
+                    if (sym === '.') {
+                        ag.ellipse(x, cy0 + (y + r) * py, r * px, r * py, 0, 0, Math.PI * 2);
+                    } else {
+                        const top = cy0 + (y + r) * py, bot = cy0 + (y + len - r) * py;
+                        ag.ellipse(x, top, r * px, r * py, 0, Math.PI, 0);
+                        ag.lineTo(x + r * px, bot);
+                        ag.ellipse(x, bot, r * px, r * py, 0, 0, Math.PI);
+                        ag.closePath();
+                    }
+                    ag.fill();
+                    y += len;
+                });
+            });
+        });
+    }
+    const BLANK_H = 0.6;
+    losses.forEach((l, i) => { plates[i].cell = 0; plates[i].h = BLANK_H; });
+    named.forEach((i, k) => {
+        const lay = layoutMorse(losses[i].morse);
+        plates[i].cell = k + 1; // cell 0 stays blank
+        plates[i].h = lay.h;
+        drawPlate(k + 1, lay);
+    });
+    const atlasTex = new THREE.CanvasTexture(atlas);
+    atlasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    // ---------- The plates: one instanced mesh, a small shader for steel and light ----------
+    const plateGeo = new THREE.PlaneGeometry(1, 1);
+    plateGeo.translate(0, -0.5, 0); // hang from the top edge
+    const aCell = new Float32Array(total * 2), aColor = new Float32Array(total * 3), aLight = new Float32Array(total), aTone = new Float32Array(total);
+    const plateMat = new THREE.ShaderMaterial({
+        uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
+            uCells: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
+            uWarm: { value: WARM.clone() },
+            uInside: { value: 0 }
+        }]),
+        vertexShader: `
+            #include <common>
+            #include <fog_pars_vertex>
+            attribute vec2 aCell; attribute vec3 aColor; attribute float aLight; attribute float aTone;
+            uniform vec2 uCells;
+            varying vec2 vUv; varying vec3 vColor; varying float vLight; varying float vTone;
+            void main() {
+                vUv = vec2((aCell.x + uv.x) / uCells.x, 1.0 - (aCell.y + 1.0 - uv.y) / uCells.y);
+                vColor = aColor; vLight = aLight; vTone = aTone;
+                vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+                gl_Position = projectionMatrix * mvPosition;
+                #include <fog_vertex>
+            }`,
+        fragmentShader: `
+            #include <common>
+            #include <fog_pars_fragment>
+            uniform sampler2D uAtlas; uniform vec3 uWarm; uniform float uInside;
+            varying vec2 vUv; varying vec3 vColor; varying float vLight; varying float vTone;
+            void main() {
+                float hole = smoothstep(0.15, 0.6, texture2D(uAtlas, vUv).r);
+                vec3 plate = vColor;
+                // seen from outside, the inner faces of the far plates catch the light within
+                if (!gl_FrontFacing && uInside < 0.5) plate += uWarm * vLight * 0.1;
+                vec3 glow = uWarm * (uInside > 0.5 ? 0.95 + 0.5 * vLight : 0.5 + 0.7 * vLight) * vTone;
+                gl_FragColor = vec4(mix(plate, glow, hole), 1.0);
+                #include <fog_fragment>
+            }`,
+        side: THREE.DoubleSide,
+        fog: true
+    });
+    plateMat.uniforms.uAtlas = { value: atlasTex };
+    const plateMesh = new THREE.InstancedMesh(plateGeo, plateMat, total);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    const STEEL = new THREE.Color(0x151311), col = new THREE.Color();
+    const rodPts = [];
+    plates.forEach((p, i) => {
+        const a = (p.col + 0.5) / COLS * Math.PI * 2;
+        const top = railY(p.row) - 0.07;
+        p.top = new THREE.Vector3(Math.cos(a) * R, top, Math.sin(a) * R);
+        p.center = new THREE.Vector3(Math.cos(a) * R, top - p.h / 2, Math.sin(a) * R);
+        p.angle = a;
+        q.setFromAxisAngle(up, Math.PI / 2 - a);
+        sc.set(PLATE_W, p.h, 1);
+        m4.compose(p.top, q, sc);
+        plateMesh.setMatrixAt(i, m4);
+        aCell[i * 2] = p.cell % ATLAS_COLS;
+        aCell[i * 2 + 1] = Math.floor(p.cell / ATLAS_COLS);
+        aLight[i] = lightAtY(p.center.y);
+        rodPts.push(p.top.x * RF / R, railY(p.row), p.top.z * RF / R, p.top.x, top, p.top.z);
+    });
+    plateGeo.setAttribute('aCell', new THREE.InstancedBufferAttribute(aCell, 2));
+    const colorAttr = new THREE.InstancedBufferAttribute(aColor, 3);
+    const toneAttr = new THREE.InstancedBufferAttribute(aTone, 1);
+    plateGeo.setAttribute('aColor', colorAttr);
+    plateGeo.setAttribute('aLight', new THREE.InstancedBufferAttribute(aLight, 1));
+    plateGeo.setAttribute('aTone', toneAttr);
+    plateMesh.instanceMatrix.needsUpdate = true;
+    scene.add(plateMesh);
+    scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(rodPts, 3)), frameMat));
+
+    let hover = -1, picked = -1, focus = null;
+    function paint(i) {
+        const l = losses[i];
+        col.copy(STEEL).lerp(l.ev.color, l.name ? 0.16 : 0.07);
+        let tone = 1.25;
+        if (focus && l.ev !== focus) { col.multiplyScalar(0.35); tone = 0.12; }
+        if (i === picked || i === hover) { col.lerp(l.ev.color, 0.55); tone = 1.9; }
+        col.toArray(aColor, i * 3);
+        aTone[i] = tone;
+    }
+    function repaint(list) {
+        list.forEach((i) => { if (i >= 0) paint(i); });
+        colorAttr.needsUpdate = true;
+        toneAttr.needsUpdate = true;
+    }
+    for (let i = 0; i < total; i++) paint(i);
+
+    // ---------- Light: within the gasholder seen from outside; daylight beyond it seen from inside ----------
     const glowTex = (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 128;
@@ -169,21 +388,43 @@ function build() {
         g.fillRect(0, 0, 128, 128);
         return new THREE.CanvasTexture(c);
     })();
-    const glow = [];
+    const glow = new THREE.Group();
     const GLOWS = 30;
     for (let i = 0; i < GLOWS; i++) {
-        const when = T0 + (i + 0.5) / GLOWS * (T1 - T0);
+        const y = -H / 2 + (i + 0.5) / GLOWS * H;
         const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, color: 0xf6c890 }));
-        s.position.y = yOf(when);
+        s.position.y = y;
         s.scale.set(7.5, 4.2, 1);
-        s.userData.level = lightLeft(countAt(when));
-        glow.push(s);
-        scene.add(s);
+        s.material.opacity = 0.05 + 0.42 * Math.pow(lightAtY(y), 1.6);
+        glow.add(s);
     }
-    function setGlow(boost) {
-        glow.forEach((s) => { s.material.opacity = 0.05 + 0.42 * Math.pow(s.userData.level, 1.6) * boost; });
-    }
-    setGlow(1);
+    scene.add(glow);
+
+    // Daylight around the gasholder, brighter where the story begins
+    const sky = (() => {
+        const g = new THREE.CylinderGeometry(R + 3, R + 3, H + 6, 64, 40, true);
+        const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
+        for (let i = 0; i < pos.count; i++) {
+            const y = Math.max(-H / 2, Math.min(H / 2, pos.getY(i)));
+            c.set(0xf6e7c8).multiplyScalar(0.012 + 0.12 * lightAtY(y));
+            c.toArray(cols, i * 3);
+        }
+        g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
+        m.visible = false;
+        return m;
+    })();
+    scene.add(sky);
+    // Floor and roof of the room, so the inside is dark
+    const caps = new THREE.Group();
+    [-H / 2 - 0.6, H / 2 + 0.6].forEach((y) => {
+        const d = new THREE.Mesh(new THREE.CircleGeometry(R + 0.2, 64), new THREE.MeshBasicMaterial({ color: 0x0d0c0b, side: THREE.DoubleSide }));
+        d.rotation.x = -Math.PI / 2;
+        d.position.y = y;
+        caps.add(d);
+    });
+    caps.visible = false;
+    scene.add(caps);
 
     // ---------- Dust and stars ----------
     {
@@ -200,73 +441,35 @@ function build() {
         scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xa99d8c, size: 0.07, transparent: true, opacity: 0.55, depthWrite: false, fog: false })));
     }
 
-    // ---------- One point per loss ----------
-    // Losses of one disaster (and one day) share a band of the ring; when a
-    // band is crowded it rises in rows.
-    const PER_ROW = 110, ROW_H = 0.1;
-    const groups = [];
-    losses.forEach((l, i) => {
-        const g = groups[groups.length - 1];
-        if (g && g.event === l.event && g.when === l.when) g.items.push(i);
-        else groups.push({ event: l.event, when: l.when, items: [i] });
-    });
-    const positions = new Array(total);
-    groups.forEach((g, gi) => {
-        const n = g.items.length, per = Math.min(n, PER_ROW);
-        const offset = gi * 2.399; // golden angle, so neighbouring bands do not line up
-        g.items.forEach((idx, j) => {
-            const row = Math.floor(j / per);
-            const a = offset + (j % per) / per * Math.PI * 2 + row * Math.PI / per;
-            positions[idx] = new THREE.Vector3(Math.cos(a) * R, yOf(g.when) + row * ROW_H, Math.sin(a) * R);
-        });
-    });
-
-    const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ toneMapped: false }), total);
-    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), col = new THREE.Color();
-    const NAMED_SIZE = 1, UNNAMED_SIZE = 0.75;
-    let hover = -1, picked = -1, focus = null;
-
-    function place(i) {
-        let s = losses[i].name ? NAMED_SIZE : UNNAMED_SIZE;
-        if (i === picked) s *= 2.4; else if (i === hover) s *= 1.9;
-        sc.setScalar(s);
-        m4.compose(positions[i], q, sc);
-        dots.setMatrixAt(i, m4);
-    }
-    function paint(i) {
-        const l = losses[i];
-        col.copy(l.ev.color);
-        if (!l.name) col.multiplyScalar(0.42);
-        if (focus && l.ev !== focus) col.multiplyScalar(0.12);
-        if (i === picked || i === hover) col.lerp(new THREE.Color(0xffffff), 0.35);
-        dots.setColorAt(i, col);
-    }
-    for (let i = 0; i < total; i++) { place(i); paint(i); }
-    dots.instanceMatrix.needsUpdate = true;
-    dots.instanceColor.needsUpdate = true;
-    scene.add(dots);
-
-    // A ring of light that marks the year under the pointer
-    const marker = new THREE.Line(ringGeo(R + 0.12), new THREE.LineBasicMaterial({ color: 0xc2502f, transparent: true, opacity: 0 }));
+    // A ring of light that marks the row under the pointer
+    const marker = new THREE.Line(ringGeo(RF + 0.03), new THREE.LineBasicMaterial({ color: 0xc2502f, transparent: true, opacity: 0 }));
     scene.add(marker);
 
     // ---------- Readout ----------
+    let inside = false;
+    function readoutAt(when, label) {
+        const n = countAt(when);
+        $('.gh-r-year').textContent = label;
+        $('.gh-r-lost').textContent = n;
+        $('.gh-r-pct').textContent = (lightLeft(n) * 100).toFixed(1);
+    }
     function readout(i) {
-        if (i < 0) {
+        if (i >= 0) {
+            const l = losses[i];
+            readoutAt(l.when, l.date ? l.date.slice(0, 4) : l.year);
+            marker.position.y = railY(plates[i].row);
+            marker.material.opacity = 0.8;
+            return;
+        }
+        marker.material.opacity = 0;
+        if (inside) {
+            const w = Math.min(2026.99, Math.max(T0, whenOf(controls.target.y)));
+            readoutAt(w, 'at ' + Math.floor(w));
+        } else {
             $('.gh-r-year').textContent = '1983–2026';
             $('.gh-r-lost').textContent = total;
             $('.gh-r-pct').textContent = Math.round(lightLeft(total) * 100);
-            marker.material.opacity = 0;
-            setGlow(1);
-            return;
         }
-        const l = losses[i];
-        const n = countAt(l.when);
-        $('.gh-r-year').textContent = l.date ? l.date.slice(0, 4) : l.year;
-        $('.gh-r-lost').textContent = n;
-        $('.gh-r-pct').textContent = (lightLeft(n) * 100).toFixed(1);
-        marker.position.y = positions[i].y;
-        marker.material.opacity = 0.8;
     }
     readout(-1);
 
@@ -302,39 +505,29 @@ function build() {
             it.b.setAttribute('aria-pressed', String(it.e === e));
         });
         for (let i = 0; i < total; i++) paint(i);
-        dots.instanceColor.needsUpdate = true;
+        colorAttr.needsUpdate = true;
+        toneAttr.needsUpdate = true;
     }
 
-    // ---------- Hover and click: nearest point on screen ----------
+    // ---------- Hover and click: the first plate under the pointer ----------
     const tip = $('.gh-tip');
-    const proj = new THREE.Vector3();
-    let px = -1, py = -1, pointerDirty = false, downAt = null;
+    const ray = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    let px = -1, py = -1, pointerDirty = false, downAt = null, flying = null;
     function pick(x, y) {
-        const w = window.innerWidth, h = window.innerHeight;
-        let best = -1, bestD = Infinity;
-        for (let i = 0; i < total; i++) {
-            if (focus && losses[i].ev !== focus) continue;
-            proj.copy(positions[i]).project(camera);
-            if (proj.z > 1) continue;
-            const sx = (proj.x + 1) / 2 * w, sy = (1 - proj.y) / 2 * h;
-            const d2 = (sx - x) * (sx - x) + (sy - y) * (sy - y);
-            if (d2 > 100) continue;
-            // prefer the side of the cylinder that faces the camera
-            const p = positions[i];
-            const facing = p.x * (camera.position.x - p.x) + p.z * (camera.position.z - p.z) > 0;
-            const d = d2 + (facing ? 0 : 1000);
-            if (d < bestD) { bestD = d; best = i; }
+        ndc.set(x / window.innerWidth * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+        ray.setFromCamera(ndc, camera);
+        const hits = ray.intersectObject(plateMesh, false);
+        for (const h of hits) {
+            if (!focus || losses[h.instanceId].ev === focus) return h.instanceId;
         }
-        return best;
+        return -1;
     }
     function setHover(i) {
         if (i === hover) return;
         const old = hover;
         hover = i;
-        if (old >= 0) { place(old); paint(old); }
-        if (i >= 0) { place(i); paint(i); }
-        dots.instanceMatrix.needsUpdate = true;
-        dots.instanceColor.needsUpdate = true;
+        repaint([old, i]);
         stage.classList.toggle('is-pointing', i >= 0);
         if (i >= 0) {
             tip.textContent = losses[i].name || 'name not yet in the archive';
@@ -354,6 +547,7 @@ function build() {
     canvas.addEventListener('pointerleave', () => { px = -1; setHover(-1); });
     canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
     canvas.addEventListener('click', (e) => {
+        if (flying) return;
         if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return; // a drag, not a click
         const i = pick(e.clientX, e.clientY);
         if (i >= 0) openRecord(i);
@@ -365,16 +559,16 @@ function build() {
     function openRecord(i) {
         const old = picked;
         picked = i;
-        if (old >= 0) { place(old); paint(old); }
-        place(i); paint(i);
-        dots.instanceMatrix.needsUpdate = true;
-        dots.instanceColor.needsUpdate = true;
+        repaint([old, i]);
         const l = losses[i];
         rec.style.setProperty('--rec', '#' + l.ev.color.getHexString());
         $('.gh-rec-event').textContent = l.event;
         const nm = $('.gh-rec-name');
         nm.textContent = l.name || 'Name not yet in the archive';
         nm.classList.toggle('is-unnamed', !l.name);
+        $('.gh-rec-morse').textContent = l.morse
+            ? l.morse.map((w) => w.join(' ')).join('   /   ').replace(/\./g, '·').replace(/-/g, '–')
+            : 'a plate without holes, until the name is found';
         const life = [];
         if (l.age) life.push(l.age + ' years old');
         if (l.home) life.push('from ' + l.home);
@@ -399,9 +593,7 @@ function build() {
         if (picked < 0) return;
         const old = picked;
         picked = -1;
-        place(old); paint(old);
-        dots.instanceMatrix.needsUpdate = true;
-        dots.instanceColor.needsUpdate = true;
+        repaint([old]);
         rec.hidden = true;
         readout(hover);
     }
@@ -410,17 +602,87 @@ function build() {
         if (e.key === 'Escape') { closeRecord(); setFocus(null); }
     });
 
+    // ---------- Step inside / outside ----------
+    const viewBtn = $('.gh-view');
+    const EYE_MIN = -H / 2 + 0.4, EYE_MAX = H / 2 - 0.4;
+    function fly(toTarget, toCamera, toFov, done) {
+        flying = {
+            t0: performance.now(), dur: 1600,
+            fromT: controls.target.clone(), toT: toTarget,
+            fromC: camera.position.clone(), toC: toCamera,
+            fromF: camera.fov, toF: toFov, done
+        };
+        controls.enabled = false;
+    }
+    function setInside(on) {
+        inside = on;
+        body.classList.toggle('is-inside', on);
+        viewBtn.textContent = on ? 'Step outside' : 'Step inside';
+        viewBtn.setAttribute('aria-pressed', String(on));
+        setHover(-1);
+        if (on) {
+            const eye = yOf(2014.4); // the year of Soma, where the facade is fullest
+            const dir = camera.position.clone().setY(0).normalize();
+            const target = new THREE.Vector3(0, eye, 0);
+            controls.minDistance = 0.01;
+            controls.maxDistance = 0.2;
+            fly(target, target.clone().addScaledVector(dir, 0.05), 62, () => {
+                controls.enableZoom = false;
+                controls.rotateSpeed = -0.35;
+                controls.autoRotateSpeed = -0.25;
+            });
+        } else {
+            controls.enableZoom = true;
+            controls.rotateSpeed = 1;
+            controls.autoRotateSpeed = 0.45;
+            const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
+            fly(new THREE.Vector3(0, 0, 0), dir.multiplyScalar(31).setY(3.5), 40, () => {
+                controls.minDistance = 8;
+                controls.maxDistance = 45;
+            });
+        }
+    }
+    viewBtn.addEventListener('click', () => { if (!flying) setInside(!inside); });
+    // Inside, the wheel moves you up and down through the years
+    canvas.addEventListener('wheel', (e) => {
+        if (!inside || flying) return;
+        e.preventDefault();
+        const dy = -e.deltaY * 0.004;
+        const y = Math.max(EYE_MIN, Math.min(EYE_MAX, controls.target.y + dy));
+        camera.position.y += y - controls.target.y;
+        controls.target.y = y;
+        if (hover < 0) readout(picked);
+    }, { passive: false });
+
     // ---------- Loop ----------
     window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
     });
-    function frameLoop() {
-        controls.update();
-        if (pointerDirty && px >= 0) { pointerDirty = false; setHover(pick(px, py)); }
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    function frameLoop(now) {
+        if (flying) {
+            const t = Math.min(1, (now - flying.t0) / flying.dur), k = ease(t);
+            controls.target.lerpVectors(flying.fromT, flying.toT, k);
+            camera.position.lerpVectors(flying.fromC, flying.toC, k);
+            camera.fov = flying.fromF + (flying.toF - flying.fromF) * k;
+            camera.updateProjectionMatrix();
+            camera.lookAt(controls.target);
+            if (t >= 1) { const f = flying; flying = null; controls.enabled = true; if (f.done) f.done(); readout(picked); }
+        } else {
+            controls.update();
+        }
+        // what you see depends on where you stand
+        const r = Math.hypot(camera.position.x, camera.position.z);
+        const isIn = r < R - 0.2 && Math.abs(camera.position.y) < H / 2;
+        sky.visible = isIn;
+        caps.visible = isIn;
+        glow.visible = !isIn;
+        plateMat.uniforms.uInside.value = isIn ? 1 : 0;
+        if (pointerDirty && px >= 0 && !flying) { pointerDirty = false; setHover(pick(px, py)); }
         renderer.render(scene, camera);
         requestAnimationFrame(frameLoop);
     }
-    frameLoop();
+    requestAnimationFrame(frameLoop);
 }
