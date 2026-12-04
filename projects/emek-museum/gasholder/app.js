@@ -414,6 +414,7 @@ function build() {
         within.add(s);
     }
     // sütundaki iki lamba gölgeleri düşürüyor; alttaki daha parlak, ışığın kayıplardan önceki hali gibi
+    const lamps = [], suns = [];
     [-3.6, 2.4].forEach((y) => {
         const lamp = new THREE.PointLight(0xffd29a, LAMP * (0.12 + 0.88 * lightAtY(y)), 0, 1.4);
         lamp.position.set(0, y, 0);
@@ -423,6 +424,7 @@ function build() {
         lamp.shadow.camera.near = 0.25;
         lamp.shadow.camera.far = 80;
         within.add(lamp);
+        lamps.push(lamp);
     });
 
     // ---------- içeriden: cephenin ötesindeki gün ışığı, plakalar tarafından tutuluyor ----------
@@ -458,6 +460,7 @@ function build() {
         sun.shadow.camera.near = 0.5;
         sun.shadow.camera.far = 30;
         daylight.add(sun, sun.target);
+        suns.push(sun);
     }
     scene.add(daylight);
     scene.add(new THREE.HemisphereLight(0x8a8070, 0x0d0c0b, 0.25)); // hafif bir gece, çelik dışarıdan seçilebilsin
@@ -605,6 +608,37 @@ function build() {
         compMat.uniforms.uTexel.value.set(1 / w, 1 / h);
     }
     sizeVolume();
+    // ---------- render kalitesi: düşük / orta / yüksek ----------
+    // düşük: pus yok, keskinlik 1x, küçük gölgeler. yüksek: her şey tam.
+    const QUALITY = {
+        low: { pr: 1, haze: 0, lamp: 512, sun: 512 },
+        medium: { pr: 1.25, haze: 3, lamp: 1024, sun: 512 },
+        high: { pr: 2, haze: 2, lamp: 2048, sun: 1024 }
+    };
+    let quality = 'medium';
+    try { const q = localStorage.getItem('gh-quality'); if (QUALITY[q]) quality = q; } catch (e) {}
+    function shadowSize(list, size) {
+        list.forEach((l) => {
+            l.shadow.mapSize.set(size, size);
+            if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; }
+        });
+    }
+    function setQuality(q) {
+        quality = q;
+        const Q = QUALITY[q];
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, Q.pr));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        hazeOn = Q.haze > 0;
+        if (hazeOn) { volDiv = Q.haze; sizeVolume(); }
+        slowSum = 0; slowN = 0;
+        shadowSize(lamps, Q.lamp);
+        shadowSize(suns, Q.sun);
+        renderer.shadowMap.needsUpdate = true;
+        document.querySelectorAll('.gh-q button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === q)));
+        try { localStorage.setItem('gh-quality', q); } catch (e) {}
+    }
+    document.querySelectorAll('.gh-q button').forEach((b) => b.addEventListener('click', () => setQuality(b.dataset.q)));
+    setQuality(quality);
     function setAir(inside) {
         volMat.uniforms.uInside.value = inside ? 1 : 0;
         volMat.uniforms.uL.value = inside ? sunPos : lampPos.concat([0, 0, 0, 0].map(() => new THREE.Vector3()));

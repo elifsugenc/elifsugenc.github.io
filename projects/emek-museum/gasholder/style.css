@@ -170,6 +170,34 @@ body.is-inside .gh-readout .gh-r-hint { display: inline; color: var(--soft); }
 }
 .gh-view:hover, .gh-view:focus-visible { color: #fff; border-color: var(--day); background: rgba(194, 80, 47, 0.25); outline: none; }
 body.is-intro .gh-view { opacity: 0; pointer-events: none; }
+/* render kalitesi, içeri gir butonunun altında */
+.gh-q {
+    position: fixed;
+    top: 56px;
+    right: 20px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font: 500 0.6rem/1 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+.gh-q span { margin-right: 6px; }
+.gh-q button {
+    border: 1px solid rgba(169, 157, 140, 0.3);
+    background: rgba(13, 12, 11, 0.55);
+    padding: 6px 7px;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--soft);
+    cursor: pointer;
+}
+.gh-q button:hover, .gh-q button:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+.gh-q button[aria-pressed="true"] { color: var(--day); border-color: rgba(246, 231, 200, 0.6); }
+body.is-intro .gh-q { opacity: 0; pointer-events: none; }
 
 /* ---------- lejant ---------- */
 .gh-legend {
@@ -298,7 +326,7 @@ body.is-intro .gh-legend, body.is-intro .gh-readout, body.is-intro .gh-record { 
 /* ---------- dar ekranlar: 2d yedek ---------- */
 @media (max-width: 759px) {
     .gh-narrow { display: flex; }
-    .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip, .gh-view { display: none !important; }
+    .gh-intro, .gh-stage, .gh-legend, .gh-readout, .gh-record, .gh-tip, .gh-view, .gh-q { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
     .gh-intro, .gh-record { transition: none; animation: none; }

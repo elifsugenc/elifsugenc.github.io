@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=20261203-gh4">
+    <link rel="stylesheet" href="./style.css?v=20261204-gh5">
     <script type="importmap">
     {
         "imports": {
@@ -52,6 +52,14 @@
 
     <button type="button" class="gh-view" aria-pressed="false">Step inside</button>
 
+    <!-- render kalitesi -->
+    <div class="gh-q" role="group" aria-label="Render quality">
+        <span>Quality</span>
+        <button type="button" data-q="low" aria-pressed="false">Low</button>
+        <button type="button" data-q="medium" aria-pressed="true">Med</button>
+        <button type="button" data-q="high" aria-pressed="false">High</button>
+    </div>
+
     <!-- lejant -->
     <aside class="gh-legend" aria-label="Disasters">
         <p class="gh-legend-title">Disasters · click to highlight</p>
@@ -77,6 +85,6 @@
         document.querySelector('.gh-intro .gh-enter').addEventListener('click', function () { document.body.classList.remove('is-intro'); });
     </script>
     <script src="../what-light-costs/records.js?v=20261203-1"></script>
-    <script type="module" src="./app.js?v=20261203-gh19"></script>
+    <script type="module" src="./app.js?v=20261204-gh20"></script>
 </body>
 </html>
