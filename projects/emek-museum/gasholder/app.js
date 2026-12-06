@@ -499,7 +499,7 @@ function build() {
             uProjInv: { value: camera.projectionMatrixInverse }, uCamWorld: { value: camera.matrixWorld }, uCam: { value: camera.position },
             uCells: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
             uInside: { value: 0 }, uL: { value: sunPos }, uLc: { value: sunCol }, uN: { value: 2 },
-            uDensity: { value: 0.6 }, uInner: { value: 0.02 }, uShell: { value: 6.0 }, uIso: { value: 0.1 }, uFwd: { value: 4.0 }, uFall: { value: 0.08 }
+            uDensity: { value: 0.6 }, uInner: { value: 0.02 }, uShell: { value: 6.0 }, uIso: { value: 0.1 }, uFwd: { value: 4.0 }, uFall: { value: 0.08 }, uSteps: { value: 72 }
         },
         vertexShader: fsVert,
         fragmentShader: `
@@ -508,6 +508,7 @@ function build() {
             uniform mat4 uProjInv, uCamWorld;
             uniform vec3 uCam; uniform vec2 uCells;
             uniform float uInside, uDensity, uInner, uShell, uFall, uIso, uFwd;
+            uniform int uSteps;
             uniform vec3 uL[6]; uniform vec3 uLc[6]; uniform int uN;
             varying vec2 vUv;
             const float R = ${R.toFixed(3)}, H = ${H.toFixed(3)}, ROW_H = ${ROW_H.toFixed(5)}, PW = ${PLATE_W.toFixed(3)};
@@ -561,11 +562,11 @@ function build() {
                     t0 = max(t0, min(ta, tb)); t1 = min(t1, max(ta, tb));
                 }
                 if (t1 <= t0) { gl_FragColor = vec4(0.0); return; }
-                const int STEPS = 72;
-                float dt = (t1 - t0) / float(STEPS);
+                float dt = (t1 - t0) / float(uSteps);
                 float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
                 vec3 acc = vec3(0.0);
-                for (int i = 0; i < STEPS; i++) {
+                for (int i = 0; i < 128; i++) {
+                    if (i >= uSteps) break;
                     vec3 P = uCam + rd * (t0 + (float(i) + jitter) * dt);
                     float r = length(P.xz);
                     float dens = uInside > 0.5 ? 1.0 : (r > R ? exp(-(r - R) * 0.55) : uInner); // pus cepheden uzaklaştıkça inceliyor
@@ -609,11 +610,11 @@ function build() {
     }
     sizeVolume();
     // ---------- render kalitesi: düşük / orta / yüksek ----------
-    // düşük: pus yok, keskinlik 1x, küçük gölgeler. yüksek: her şey tam.
+    // düşük: pus yok, ekran 0.75x, küçük gölgeler. orta: pus kaba, 1x. yüksek: pus ince ve keskin, retina, büyük gölgeler.
     const QUALITY = {
-        low: { pr: 1, haze: 0, lamp: 512, sun: 512 },
-        medium: { pr: 1.25, haze: 3, lamp: 1024, sun: 512 },
-        high: { pr: 2, haze: 2, lamp: 2048, sun: 1024 }
+        low: { pr: 0.75, haze: 0, steps: 0, lamp: 512, sun: 512 },
+        medium: { pr: 1, haze: 3, steps: 40, lamp: 1024, sun: 512 },
+        high: { pr: 2, haze: 1.5, steps: 96, lamp: 2048, sun: 1024 }
     };
     let quality = 'medium';
     try { const q = localStorage.getItem('gh-quality'); if (QUALITY[q]) quality = q; } catch (e) {}
@@ -629,7 +630,7 @@ function build() {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, Q.pr));
         renderer.setSize(window.innerWidth, window.innerHeight);
         hazeOn = Q.haze > 0;
-        if (hazeOn) { volDiv = Q.haze; sizeVolume(); }
+        if (hazeOn) { volDiv = Q.haze; sizeVolume(); volMat.uniforms.uSteps.value = Q.steps; }
         slowSum = 0; slowN = 0;
         shadowSize(lamps, Q.lamp);
         shadowSize(suns, Q.sun);
@@ -918,7 +919,7 @@ function build() {
             slowSum += dt;
             if (++slowN === 90) {
                 if (slowSum / slowN > 30) {
-                    if (volDiv < 4) { volDiv++; sizeVolume(); } else hazeOn = false;
+                    if (volDiv < 4) { volDiv = Math.min(4, volDiv + 1); sizeVolume(); } else hazeOn = false;
                 }
                 slowSum = 0; slowN = 0;
             }

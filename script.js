@@ -2848,13 +2848,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 }).join(' ');
                 const timeHtml = item.time ? `<span class="a-time-sep">&bull;</span><span class="a-time-clock">${item.time}</span>` : '';
 
+                // karttaki proje etiketi doğrudan proje sayfasına gider
                 const projectPillHtml = item.relatedProject
-                    ? `<button type="button" class="a-project-pill ${activeProjects.has(item.relatedProject.id) ? 'active' : ''}" data-project-filter="${item.relatedProject.id}">PROJ: ${item.relatedProject.title}</button>`
+                    ? (item.relatedProject.url
+                        ? `<a href="${item.relatedProject.url}" class="a-project-pill ${activeProjects.has(item.relatedProject.id) ? 'active' : ''}" data-project-id="${item.relatedProject.id}" style="text-decoration: none;">PROJ: ${item.relatedProject.title}</a>`
+                        : `<button type="button" class="a-project-pill ${activeProjects.has(item.relatedProject.id) ? 'active' : ''}" data-project-filter="${item.relatedProject.id}">PROJ: ${item.relatedProject.title}</button>`)
                     : '';
 
+                // proje bağlantısı varsa projeye, dış yazı linki varsa yeni sekmede o yazıya gider
                 const questionHtml = item.relatedProject && item.relatedProject.url
                     ? `<a href="${item.relatedProject.url}" class="archive-entry-question is-linked" data-cursor="question" data-project-id="${item.relatedProject.id}">&ldquo;${item.question}&rdquo;</a>`
-                    : `<p class="archive-entry-question">&ldquo;${item.question}&rdquo;</p>`;
+                    : item.link
+                        ? `<a href="${item.link}" class="archive-entry-question is-linked is-external" target="_blank" rel="noopener noreferrer" data-cursor="question">&ldquo;${item.question}&rdquo; <span aria-hidden="true">&#8599;</span></a>`
+                        : `<p class="archive-entry-question">&ldquo;${item.question}&rdquo;</p>`;
 
                 return `
                     <article class="archive-entry-card" data-archive-id="${item.id}">
@@ -2875,8 +2881,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }).join('');
 
-            // tıklanabilir sorular animasyonsuz direkt gidiyor, arşive dönüş durumu korunuyor
-            feedContainer.querySelectorAll('.archive-entry-question.is-linked').forEach(linkEl => {
+            // tıklanabilir sorular ve proje etiketleri animasyonsuz direkt gidiyor, arşive dönüş durumu korunuyor
+            feedContainer.querySelectorAll('.archive-entry-question.is-linked:not(.is-external), a.a-project-pill').forEach(linkEl => {
                 linkEl.addEventListener('click', (e) => {
                     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
                     const href = linkEl.getAttribute('href');
@@ -2891,8 +2897,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            // karttaki proje hapı o projeye göre filtreliyor
-            feedContainer.querySelectorAll('.a-project-pill').forEach(btn => {
+            // url olmayan proje hapları varsa filtre olarak çalışmaya devam eder
+            feedContainer.querySelectorAll('button.a-project-pill').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const pid = btn.getAttribute('data-project-filter');

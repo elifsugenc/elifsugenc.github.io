@@ -17,6 +17,15 @@
 window.ARCHIVE_QUESTIONS = [
     // --- 2026: GÜNCEL PRATİK & GÜNLÜK SORULAR ---
     {
+        id: "q-2026-12-04-01",
+        date: "4 December 2026",
+        time: "17:02",
+        question: "AI kullanabilmek bile neden politik ve sınıfsal? (Why is even being able to use AI political and class-based?)",
+        reflection: "",
+        tags: ["ai", "daily-life"],
+        relatedProject: null
+    },
+    {
         id: "q-2026-11-23-01",
         date: "23 November 2026",
         time: "10:00",
@@ -50,7 +59,8 @@ window.ARCHIVE_QUESTIONS = [
         question: "Hiç savaşta ölmüş bir soylunun mezarını gördün mü? (Have you ever seen the grave of a noble who died in war?)",
         reflection: "",
         tags: ["memory", "traces", "space"],
-        relatedProject: null
+        relatedProject: null,
+        link: "https://medium.com/@sivendly/have-you-ever-seen-the-grave-of-a-noble-who-died-in-war-0fec0b6b6d34"
     },
     {
         id: "q-2026-10-24-01",
