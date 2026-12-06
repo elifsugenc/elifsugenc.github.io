@@ -1202,6 +1202,60 @@ body,
     color: var(--folio-ink) !important;
 }
 
+/* dış yazıya bağlı sorular ilk bakışta ince alt çizgiyle tıklanabilir olduğunu belli eder */
+.archive-entry-question.is-linked.is-external {
+    text-decoration: underline !important;
+    text-decoration-color: rgba(25, 29, 35, 0.24) !important;
+    text-underline-offset: 4px !important;
+    text-decoration-thickness: 1px !important;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease !important;
+}
+
+.archive-entry-question.is-linked.is-external:hover,
+.archive-entry-question.is-linked.is-external:focus-visible {
+    color: var(--folio-indigo) !important;
+    text-decoration-color: var(--folio-indigo) !important;
+}
+
+.archive-entry-question.is-linked.is-external .a-ext-arrow {
+    display: inline-block;
+    font-family: var(--font-mono) !important;
+    font-size: 0.78em;
+    color: var(--folio-indigo);
+    opacity: 0.72;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.archive-entry-question.is-linked.is-external:hover .a-ext-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+/* imleç yanında beliren küçük medium ipucu kutusu */
+.archive-cursor-hint {
+    position: fixed;
+    z-index: 100001;
+    pointer-events: none;
+    padding: 6px 11px;
+    background: var(--folio-ivory, #fbfaf7);
+    border: 1px solid var(--folio-indigo, #23395d);
+    color: var(--folio-indigo, #23395d);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(25, 29, 35, 0.12);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.archive-cursor-hint.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .archive-entry-reflection {
     font-family: var(--font-sans) !important;
     color: var(--folio-ink-soft) !important;

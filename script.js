@@ -2848,18 +2848,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }).join(' ');
                 const timeHtml = item.time ? `<span class="a-time-sep">&bull;</span><span class="a-time-clock">${item.time}</span>` : '';
 
-                // karttaki proje etiketi doğrudan proje sayfasına gider
+                // karttaki proje etiketi doğrudan proje sayfasına, dış yazı varsa Medium etiketi o yazıya gider
                 const projectPillHtml = item.relatedProject
                     ? (item.relatedProject.url
                         ? `<a href="${item.relatedProject.url}" class="a-project-pill ${activeProjects.has(item.relatedProject.id) ? 'active' : ''}" data-project-id="${item.relatedProject.id}" style="text-decoration: none;">PROJ: ${item.relatedProject.title}</a>`
                         : `<button type="button" class="a-project-pill ${activeProjects.has(item.relatedProject.id) ? 'active' : ''}" data-project-filter="${item.relatedProject.id}">PROJ: ${item.relatedProject.title}</button>`)
-                    : '';
+                    : (item.link
+                        ? `<a href="${item.link}" class="a-project-pill a-external-pill" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">${item.linkLabel || 'MEDIUM'} &#8599;</a>`
+                        : '');
 
                 // proje bağlantısı varsa projeye, dış yazı linki varsa yeni sekmede o yazıya gider
                 const questionHtml = item.relatedProject && item.relatedProject.url
                     ? `<a href="${item.relatedProject.url}" class="archive-entry-question is-linked" data-cursor="question" data-project-id="${item.relatedProject.id}">&ldquo;${item.question}&rdquo;</a>`
                     : item.link
-                        ? `<a href="${item.link}" class="archive-entry-question is-linked is-external" target="_blank" rel="noopener noreferrer" data-cursor="question">&ldquo;${item.question}&rdquo; <span aria-hidden="true">&#8599;</span></a>`
+                        ? `<a href="${item.link}" class="archive-entry-question is-linked is-external" target="_blank" rel="noopener noreferrer" data-cursor="question" data-hover-hint="${item.hoverHint || 'See this question on Medium ↗'}">&ldquo;${item.question}&rdquo; <span class="a-ext-arrow" aria-hidden="true">&#8599;</span></a>`
                         : `<p class="archive-entry-question">&ldquo;${item.question}&rdquo;</p>`;
 
                 return `
@@ -2880,6 +2882,36 @@ document.addEventListener('DOMContentLoaded', () => {
                     </article>
                 `;
             }).join('');
+
+            // dış yazı linkli soruların üstüne gelince imleç yanında küçük ipucu kutusu çıkar
+            let hoverHintEl = document.getElementById('archive-cursor-hint');
+            if (!hoverHintEl) {
+                hoverHintEl = document.createElement('div');
+                hoverHintEl.id = 'archive-cursor-hint';
+                hoverHintEl.className = 'archive-cursor-hint';
+                hoverHintEl.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(hoverHintEl);
+            }
+            const placeHoverHint = (e) => {
+                const pad = 14;
+                const w = hoverHintEl.offsetWidth || 220;
+                const h = hoverHintEl.offsetHeight || 32;
+                const left = Math.min(window.innerWidth - w - pad, e.clientX + 24);
+                const top = Math.min(window.innerHeight - h - pad, e.clientY + 20);
+                hoverHintEl.style.left = `${Math.max(pad, left)}px`;
+                hoverHintEl.style.top = `${Math.max(pad, top)}px`;
+            };
+            feedContainer.querySelectorAll('.archive-entry-question.is-external[data-hover-hint]').forEach(extEl => {
+                extEl.addEventListener('mouseenter', (e) => {
+                    hoverHintEl.textContent = extEl.getAttribute('data-hover-hint') || '';
+                    hoverHintEl.classList.add('is-visible');
+                    placeHoverHint(e);
+                });
+                extEl.addEventListener('mousemove', placeHoverHint);
+                extEl.addEventListener('mouseleave', () => {
+                    hoverHintEl.classList.remove('is-visible');
+                });
+            });
 
             // tıklanabilir sorular ve proje etiketleri animasyonsuz direkt gidiyor, arşive dönüş durumu korunuyor
             feedContainer.querySelectorAll('.archive-entry-question.is-linked:not(.is-external), a.a-project-pill').forEach(linkEl => {
