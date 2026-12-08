@@ -21,16 +21,15 @@
         'millieu':                { num: '05', title: 'Millieu',                year: '2026', question: 'How does a culinary ritual shape a social atmosphere?',        img: './assets/millieu-cover.png',              url: './projects/millieu/',                selected: false }
     };
 
+    // kümeler = sitedeki disiplin türleri (filtrelerdeki: Spatial, Exhibition, Interactive & Simulation, Bio-Material & Ecology)
     const THEMES = {
-        presence: { name: 'Presence & Participation',      q: 'What do people leave behind in a space?', projects: ['you-were-here', 'ara-sira'], open: 1 },
-        labor:    { name: 'Labor & Disaster',              q: 'Who pays for the spaces we use?',          projects: ['emek-museum', 'fire-escape-simulation'], open: 1 },
-        memory:   { name: 'Urban Memory',                  q: 'Can a city keep and show its own time?',   projects: ['chronoclines'], open: 1 },
-        ritual:   { name: 'Ritual & Social Atmosphere',    q: 'How do shared habits shape a room?',       projects: ['millieu'], open: 2 },
-        care:     { name: 'Care & Nonhuman Agency',        q: 'Who else lives in the spaces we design?',  projects: ['stray', 'bajo-la-fresca'], open: 1 },
-        earth:    { name: 'Earth Cycles & Material Decay', q: 'What do materials become after us?',       projects: ['the-earthen', 'bio-decay'], open: 0 },
-        unseen:   { name: 'Unseen Yet',                    q: 'Open questions from the archive',          projects: [], open: 3, link: '#archive' }
+        interactive: { name: 'Interactive & Simulation', q: '', projects: ['you-were-here', 'fire-escape-simulation'], open: 1 },
+        exhibition:  { name: 'Exhibition',               q: '', projects: ['emek-museum', 'chronoclines', 'bajo-la-fresca'], open: 0 },
+        spatial:     { name: 'Spatial',                  q: '', projects: ['stray', 'millieu', 'ara-sira'], open: 0 },
+        bio:         { name: 'Bio-Material & Ecology',   q: '', projects: ['the-earthen', 'bio-decay'], open: 0 },
+        unseen:      { name: 'Unseen Yet',               q: 'Open questions from the archive', projects: [], open: 3, link: '#archive' }
     };
-    const THEME_ORDER = ['presence', 'labor', 'memory', 'ritual', 'care', 'earth', 'unseen'];
+    const THEME_ORDER = ['interactive', 'exhibition', 'spatial', 'bio', 'unseen'];
 
     const METHOD = [
         ['01', 'Question the brief', 'Who is left out?'],
@@ -57,13 +56,11 @@
             maia: [5.5, 5], alcyone: [6, 4.5], atlas: [8, 4], pleione: [8.5, 3.5]
         },
         clusters: {
-            presence: { from: 'celaeno',  label: [0, 0, 3], tiles: [[0, 1], [2, 1]], open: [[2, 2]] },
-            labor:    { from: 'merope',   label: [4, 0, 3], tiles: [[4, 1], [6, 1]], open: [[6, 2]] },
-            memory:   { from: 'celaeno',  label: [0, 3, 3], tiles: [[0, 4]], open: [[1, 4]] },
-            ritual:   { from: 'taygeta',  label: [0, 5, 3], tiles: [[0, 6]], open: [[1, 6], [2, 7]] },
-            care:     { from: 'taygeta',  label: [3, 5, 3], tiles: [[3, 6], [5, 6]], open: [[5, 7]] },
-            earth:    { from: 'alcyone',  label: [6, 5, 3], tiles: [[6, 6], [8, 6]], open: [] },
-            unseen:   { from: null,       label: [11, 5, 3], tiles: [], open: [[11, 6], [13, 6], [12, 7]] }
+            interactive: { from: 'celaeno', label: [0, 0, 3], tiles: [[0, 1], [2, 1]], open: [[2, 2]] },
+            exhibition:  { from: 'merope',  label: [4, 0, 3], tiles: [[4, 1], [6, 1], [6, 2]], open: [] },
+            spatial:     { from: 'taygeta', label: [3, 5, 3], tiles: [[3, 6], [5, 6], [5, 7]], open: [] },
+            bio:         { from: 'alcyone', label: [6, 5, 3], tiles: [[6, 6], [8, 6]], open: [] },
+            unseen:      { from: null,      label: [11, 5, 3], tiles: [], open: [[11, 6], [13, 6], [12, 7]] }
         }
     };
 
@@ -207,7 +204,7 @@
             <header class="uk-cell uk-intro" style="${place(L.intro)}">
                 <span class="uk-kicker">M45 &middot; &Uuml;lker (the Pleiades)</span>
                 <h1 class="uk-title">&Uuml;lker shows a few stars at first glance. Look longer and hundreds appear.</h1>
-                <p class="uk-lead">The visible stars are the given: briefs, data, what everyone assumes. My projects are the unseen stars around them, grouped by line of inquiry. A dashed trace shows which given each cluster departs from.</p>
+                <p class="uk-lead">The visible stars are the given: briefs, data, what everyone assumes. My projects are the unseen stars around them, grouped by discipline. A dashed trace shows which given each cluster departs from.</p>
             </header>`);
 
         // lejant + seçili/tümü
