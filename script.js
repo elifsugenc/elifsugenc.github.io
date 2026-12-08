@@ -1744,8 +1744,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- SAYFA GEZİNME: her bölüm ayrı tam ekran sayfa ---
     function switchTab(targetTabId, updateHash = true, isBack = false) {
-        if (targetTabId === 'constellation') {
-            targetTabId = 'projects';
+        // all projects artık ana sayfadaki ülker haritasında, eski linkler oraya gitsin
+        // methodology de artık ana sayfada (yöntem hücreleri)
+        if (targetTabId === 'constellation' || targetTabId === 'projects' || targetTabId === 'design-approach') {
+            targetTabId = 'main';
         }
 
         const target = document.getElementById(`tab-${targetTabId}`);
@@ -2861,7 +2863,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const questionHtml = item.relatedProject && item.relatedProject.url
                     ? `<a href="${item.relatedProject.url}" class="archive-entry-question is-linked" data-cursor="question" data-project-id="${item.relatedProject.id}">&ldquo;${item.question}&rdquo;</a>`
                     : item.link
-                        ? `<a href="${item.link}" class="archive-entry-question is-linked is-external" target="_blank" rel="noopener noreferrer" data-cursor="question" data-hover-hint="${item.hoverHint || 'See this question on Medium ↗'}">&ldquo;${item.question}&rdquo; <span class="a-ext-arrow" aria-hidden="true">&#8599;</span></a>`
+                        ? `<a href="${item.link}" class="archive-entry-question is-linked is-external" target="_blank" rel="noopener noreferrer" data-cursor="question" data-hover-hint="${item.hoverHint || 'See this question on Medium ↗'}"><span class="a-ext-arrow" aria-hidden="true">&#8599;</span>&ldquo;${item.question}&rdquo;</a>`
                         : `<p class="archive-entry-question">&ldquo;${item.question}&rdquo;</p>`;
 
                 return `

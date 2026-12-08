@@ -32,7 +32,9 @@
 
     <link rel="stylesheet" href="./style.css?v=20261114-nav-blue-v1">
 
-    <link rel="stylesheet" href="./folio-theme.css?v=20261206-q3">
+    <link rel="stylesheet" href="./folio-theme.css?v=20261208-uk1">
+
+    <link rel="stylesheet" href="./ulker-map.css?v=20261208-8">
 
 </head>
 
@@ -75,18 +77,6 @@
                 <button type="button" class="tab-button active" data-tab="main" data-cursor="dot">
 
                     <span class="nav-text"><span class="ulker-nav-star" aria-hidden="true">&#x2726;</span><span>&Uuml;LKER</span></span>
-
-                </button>
-
-                <button type="button" class="tab-button" data-tab="projects" data-cursor="dot">
-
-                    <span class="nav-text">ALL PROJECTS</span>
-
-                </button>
-
-                <button type="button" class="tab-button" data-tab="design-approach" data-cursor="dot">
-
-                    <span class="nav-text">METHODOLOGY</span>
 
                 </button>
 
@@ -144,59 +134,8 @@
 
             <section class="tab-content active" id="tab-main">
 
-                <div class="matrix-stage-wrap" id="ulker-matrix-stage">
-
-                    <div class="ulker-nebula-bg" aria-hidden="true"></div>
-
-
-
-                    <!-- arka plandaki ambiyans svg katmanı (kartların arkasında) -->
-
-                    <svg class="matrix-svg-layer matrix-svg-bg" id="ulker-cluster-svg-bg" aria-hidden="true"></svg>
-
-
-
-                    <div class="matrix-inner">
-
-                        <header class="matrix-topbar">
-
-                            <div class="matrix-topbar-left"></div>
-
-                            <div class="matrix-topbar-right">
-
-                                <button type="button" class="matrix-ghost-btn" id="ulker-story-trigger" data-cursor="dot">
-
-                                    Why &Uuml;lker?
-
-                                </button>
-
-                                <button type="button" class="matrix-primary-btn" id="ulker-see-all-top-btn">
-
-                                    <span>SEE ALL 12 UNSEEN STARS</span>
-
-                                    <span>&rarr;</span>
-
-                                </button>
-
-                            </div>
-
-                        </header>
-
-
-
-                        <!-- 4x2 MEKANSAL KARE GRİD (5 ana ülker projesi + 1 sakin giriş + 2 tamamen boş alan) -->
-
-                        <div class="spatial-square-grid cluster-square-grid" id="ulker-cluster-grid"></div>
-
-                    </div>
-
-
-
-                    <!-- öndeki aktif svg katmanı (hep kartların önünde, bağlantı çizgileri & etiketler tam okunsun) -->
-
-                    <svg class="matrix-svg-layer matrix-svg-fg" id="ulker-cluster-svg-fg" aria-hidden="true"></svg>
-
-                </div>
+                <!-- ana sayfa: sayfanın kendisi grid. içerik ulker-map.js ile hücrelere yerleşir -->
+                <div id="ulker-map" class="uk-home" data-view="all"></div>
 
             </section>
 
@@ -2445,7 +2384,9 @@
 
     <script src="./archive-data.js?v=20261206-q2"></script>
 
-    <script src="./script.js?v=20261206-q3"></script>
+    <script src="./script.js?v=20261208-uk2"></script>
+
+    <script src="./ulker-map.js?v=20261208-8"></script>
 
     <script src="./assets/traces-tracker.js?v=20261129-v3" defer></script>
 

@@ -1204,6 +1204,8 @@ body,
 
 /* dış yazıya bağlı sorular ilk bakışta ince alt çizgiyle tıklanabilir olduğunu belli eder */
 .archive-entry-question.is-linked.is-external {
+    position: relative;
+    display: inline-block;
     text-decoration: underline !important;
     text-decoration-color: rgba(25, 29, 35, 0.24) !important;
     text-underline-offset: 4px !important;
@@ -1217,18 +1219,31 @@ body,
     text-decoration-color: var(--folio-indigo) !important;
 }
 
+/* ok sol kenar boşluğuna dışarı taşar, liste hizası bozulmadan ilk bakışta dikkat çeker */
 .archive-entry-question.is-linked.is-external .a-ext-arrow {
-    display: inline-block;
+    position: absolute;
+    left: -1.45em;
+    top: 0.14em;
     font-family: var(--font-mono) !important;
-    font-size: 0.78em;
+    font-size: 0.85em;
+    line-height: 1;
     color: var(--folio-indigo);
-    opacity: 0.72;
+    opacity: 0.82;
+    text-decoration: none !important;
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .archive-entry-question.is-linked.is-external:hover .a-ext-arrow {
     opacity: 1;
     transform: translate(2px, -2px);
+}
+
+@media (max-width: 768px) {
+    .archive-entry-question.is-linked.is-external .a-ext-arrow {
+        position: static;
+        display: inline-block;
+        margin-right: 0.35em;
+    }
 }
 
 /* imleç yanında beliren küçük medium ipucu kutusu */

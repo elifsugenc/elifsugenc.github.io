@@ -1,92 +1,75 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
-chcp 65001 >nul 2>&1
-title Elifsu Genc Portfolio — YENI LAYOUT 01 (Yerel Sunucu)
+title Elifsu Genc Portfolio - MAIN (yerel sunucu)
 color 0B
 
-:: Always run inside the folder where this .bat file is located
+:: her zaman bu .bat dosyasinin bulundugu klasorde calis
 cd /d "%~dp0"
 
 echo ===============================================================================
-echo   ELIFSU GENC — PORTFOLIO [BRANCH: yeni-layout01]
-echo   Project-Focused Editorial Layout (Yerel Onizleme Sunucusu)
+echo   ELIFSU GENC - PORTFOLIO [MAIN]
+echo   Yerel onizleme sunucusu
 echo ===============================================================================
 echo.
 
 if not exist "index.html" (
     color 0C
-    echo [HATA / ERROR] Bu klasorde index.html bulunamadi:
+    echo [HATA] Bu klasorde index.html bulunamadi:
     echo   %CD%
     echo.
     pause
     exit /b 1
 )
 
-:: Use port 8001 by default so it can run side-by-side with main (port 8000)
-set "PORT=8001"
-for %%P in (8001 8080 3000 5500) do (
-    netstat -ano 2>nul | findstr /R /C:":%%P .*LISTENING" >nul 2>&1
-    if !errorlevel! neq 0 (
-        set "PORT=%%P"
-        goto :port_ready
+:: bos bir port bul (eski surum 8026'da, ikisi yan yana acilabilir)
+set "PORT="
+for %%P in (8001 8002 8003 8080 5500) do (
+    if not defined PORT (
+        netstat -ano 2>nul | findstr /R /C:":%%P .*LISTENING" >nul 2>&1
+        if errorlevel 1 set "PORT=%%P"
     )
 )
+if not defined PORT set "PORT=8090"
 
-:port_ready
-set "URL=http://localhost:%PORT%/"
+:: tarayici eski sayfayi hafizadan gostermesin diye adrese zaman damgasi ekle
+set "STAMP=%RANDOM%%RANDOM%"
+set "URL=http://localhost:%PORT%/?v=%STAMP%"
 
-:: 1) Check Python (python)
-where python >nul 2>&1
-if %errorlevel% equ 0 (
-    python --version >nul 2>&1
-    if !errorlevel! equ 0 (
-        echo [OK] Python bulundu. Yeni tasarim sunucusu baslatiliyor: %URL%
-        echo [BILGI] Main branch ^(port 8000^) ile ayni anda yan yana calisabilir.
-        echo [BILGI] Tarayiciniz otomatik olarak aciliyor...
-        echo [BILGI] Durdurmak icin bu pencereyi kapatabilir veya CTRL+C yapabilirsiniz.
-        echo.
-        start "" "%URL%"
-        python -m http.server %PORT% --bind 127.0.0.1
-        goto :eof
-    )
+set "PYCMD="
+where python >nul 2>&1 && python --version >nul 2>&1 && set "PYCMD=python"
+if not defined PYCMD (
+    where py >nul 2>&1 && py -3 --version >nul 2>&1 && set "PYCMD=py -3"
 )
 
-:: 2) Check Python Launcher (py)
-where py >nul 2>&1
-if %errorlevel% equ 0 (
-    py -3 --version >nul 2>&1
-    if !errorlevel! equ 0 (
-        echo [OK] Python Launcher ^(py^) bulundu. Yeni tasarim sunucusu baslatiliyor: %URL%
-        echo [BILGI] Main branch ^(port 8000^) ile ayni anda yan yana calisabilir.
-        echo [BILGI] Tarayiciniz otomatik olarak aciliyor...
-        echo.
-        start "" "%URL%"
-        py -3 -m http.server %PORT% --bind 127.0.0.1
-        goto :eof
+if defined PYCMD (
+    echo [OK] Sunucu baslatiliyor: http://localhost:%PORT%/
+    echo [BILGI] Tarayici otomatik aciliyor...
+    echo [BILGI] Durdurmak icin bu pencereyi kapat.
+    echo.
+    start "" "%URL%"
+    if exist "serve.py" (
+        %PYCMD% serve.py %PORT%
+    ) else (
+        %PYCMD% -m http.server %PORT% --bind 127.0.0.1
     )
+    goto :end
 )
 
-:: 3) Check Node.js (npx)
 where npx >nul 2>&1
-if %errorlevel% equ 0 (
-    echo [OK] Node.js ^(npx^) bulundu. Yeni tasarim sunucusu baslatiliyor: %URL%
-    echo [BILGI] Main branch ^(port 8000^) ile ayni anda yan yana calisabilir.
-    echo [BILGI] Tarayiciniz otomatik olarak aciliyor...
+if not errorlevel 1 (
+    echo [OK] Node.js ile sunucu baslatiliyor: http://localhost:%PORT%/
     echo.
     start "" "%URL%"
     call npx --yes serve -l %PORT% .
-    goto :eof
+    goto :end
 )
 
 color 0C
-echo ===============================================================================
-echo   [HATA / MISSING DEPENDENCY] Yerel sunucu baslatilamadi
-echo ===============================================================================
+echo [HATA] Python veya Node.js bulunamadi.
+echo   Python 3: https://www.python.org/downloads/
 echo.
-echo   Bilgisayarinizda Python veya Node.js bulunamadi.
-echo   Lutfen asagidakilerden birini yukleyin:
-echo     - Python 3: https://www.python.org/downloads/
-echo     - Node.js : https://nodejs.org/
+
+:end
 echo.
+echo Sunucu durdu.
 pause
-exit /b 1
