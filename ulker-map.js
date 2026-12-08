@@ -21,15 +21,24 @@
         'millieu':                { num: '05', title: 'Millieu',                year: '2026', question: 'How does a culinary ritual shape a social atmosphere?',        img: './assets/millieu-cover.png',              url: './projects/millieu/',                selected: false }
     };
 
-    // kümeler = sitedeki disiplin türleri (filtrelerdeki: Spatial, Exhibition, Interactive & Simulation, Bio-Material & Ecology)
+    // gruplar = projenin haritada durduğu yer; alanlar = disiplinler (bir proje birden çok alanda olabilir)
     const THEMES = {
         interactive: { name: 'Interactive & Simulation', q: '', projects: ['you-were-here', 'fire-escape-simulation'], open: 1 },
+        editorial:   { name: 'Editorial',                q: '', projects: ['ara-sira'], open: 0 },
+        spatial:     { name: 'Spatial',                  q: 'Every project is spatial', projects: ['stray', 'millieu'], open: 0 },
         exhibition:  { name: 'Exhibition',               q: '', projects: ['emek-museum', 'chronoclines', 'bajo-la-fresca'], open: 0 },
-        spatial:     { name: 'Spatial',                  q: '', projects: ['stray', 'millieu', 'ara-sira'], open: 0 },
         bio:         { name: 'Bio-Material & Ecology',   q: '', projects: ['the-earthen', 'bio-decay'], open: 0 },
-        unseen:      { name: 'Unseen Yet',               q: 'Open questions from the archive', projects: [], open: 3, link: '#archive' }
+        unseen:      { name: 'Open Questions',           q: 'From the archive', projects: [], open: 3, link: '#archive' }
     };
-    const THEME_ORDER = ['interactive', 'exhibition', 'spatial', 'bio', 'unseen'];
+    const THEME_ORDER = ['interactive', 'editorial', 'spatial', 'exhibition', 'bio', 'unseen'];
+    // disiplin alanları, sitedeki proje verisinden (Spatial hepsini kapsar, Bajo la Fresca iki alanda)
+    const AREAS = {
+        spatial:     { all: true },
+        interactive: { projects: ['you-were-here', 'fire-escape-simulation'] },
+        editorial:   { projects: ['ara-sira'] },
+        exhibition:  { projects: ['emek-museum', 'chronoclines', 'bajo-la-fresca'] },
+        bio:         { projects: ['bajo-la-fresca', 'the-earthen', 'bio-decay'] }
+    };
 
     const METHOD = [
         ['01', 'Question the brief', 'Who is left out?'],
@@ -56,11 +65,14 @@
             maia: [5.5, 5], alcyone: [6, 4.5], atlas: [8, 4], pleione: [8.5, 3.5]
         },
         clusters: {
-            interactive: { from: 'celaeno', label: [0, 0, 3], tiles: [[0, 1], [2, 1]], open: [[2, 2]] },
-            exhibition:  { from: 'merope',  label: [4, 0, 3], tiles: [[4, 1], [6, 1], [6, 2]], open: [] },
-            spatial:     { from: 'taygeta', label: [3, 5, 3], tiles: [[3, 6], [5, 6], [5, 7]], open: [] },
-            bio:         { from: 'alcyone', label: [6, 5, 3], tiles: [[6, 6], [8, 6]], open: [] },
-            unseen:      { from: null,      label: [11, 5, 3], tiles: [], open: [[11, 6], [13, 6], [12, 7]] }
+            // başlıklar tek hücre, kümenin sol üstünde; projeler hemen yanında
+            // üst şerit: exhibition ∩ bio (Bajo kesişimde) — alt şerit: interactive | editorial | spatial
+            interactive: { from: null, label: [0, 6, 1], tiles: [[1, 6], [0, 7]], open: [] },
+            editorial:   { from: null, label: [4, 6, 1], tiles: [[4, 7]], open: [] },
+            spatial:     { from: null, label: [6, 6, 1], tiles: [[7, 6], [6, 7]], open: [] },
+            exhibition:  { from: null, label: [0, 0, 1], tiles: [[1, 0], [3, 0], [4, 0]], open: [] },
+            bio:         { from: null, label: [5, 0, 1], tiles: [[6, 0], [8, 0]], open: [] },
+            unseen:      { from: null, label: [10, 5, 1], tiles: [], open: [[10, 6], [12, 6], [11, 7]] }
         }
     };
 
@@ -68,14 +80,28 @@
     function offsetLayout(base, cols, rows) {
         const ox = Math.floor((cols - base.cols) / 2), oy = Math.floor((rows - base.rows) / 2);
         const mv = (a) => a ? [a[0] + ox, a[1] + oy].concat(a.slice(2)) : a;
+        // sağ sütun (giriş, yöntem, lejant, unseen) sayfanın sağ kenarına yaslanır; kenarda bir boş hücre kalır.
+        // böylece ortada projelere daha çok yer açılır.
+        const rx = Math.max(ox, cols - base.cols - 1);
+        const mvR = (a) => a ? [a[0] + rx, a[1] + oy].concat(a.slice(2)) : a;
         const L = {
             cols, rows, isDesktop: true,
-            intro: mv(base.intro), methodHead: mv(base.methodHead), method: base.method.map(mv),
-            legend: mv(base.legend), givenLabel: mv(base.givenLabel), stars: {}, clusters: {}
+            intro: mvR(base.intro), methodHead: mvR(base.methodHead), method: base.method.map(mvR),
+            legend: mvR(base.legend), givenLabel: mv(base.givenLabel), stars: {}, clusters: {}
         };
-        Object.entries(base.stars).forEach(([n, [x, y]]) => { L.stars[n] = [x + ox, y + oy]; });
+        // sağ blok kayınca açılan boşluğa kümeler yayılır (aralar açılır); yıldızlar ortada kalır
+        const extra = rx - ox;
+        const spread = { interactive: 0, editorial: Math.round(extra * 0.45), spatial: Math.max(0, extra - 1),
+                         exhibition: 0, bio: Math.max(0, Math.min(Math.round(extra * 0.55), extra - 1)) }; // bio sağ bloğa bir hücre kala durur
+        const sh = (a, k) => a ? [a[0] + k].concat(a.slice(1)) : a;
+        const starShift = 0; // yıldızlar kümelerin arasındaki boşlukta, ortada kalır
+        const left = ox >= 1 ? -1 : 0; // projeler ve ülker bir hücre sola
+        L.givenLabel = sh(L.givenLabel, starShift + left);
+        Object.entries(base.stars).forEach(([n, [x, y]]) => { L.stars[n] = [x + ox + starShift + left, y + oy]; });
         Object.entries(base.clusters).forEach(([id, c]) => {
-            L.clusters[id] = { from: c.from, label: mv(c.label), tiles: c.tiles.map(mv), open: c.open.map(mv) };
+            const k = spread[id] || 0;
+            const m = id === 'unseen' ? mvR : (a) => sh(mv(a), k + left);
+            L.clusters[id] = { from: c.from, label: m(c.label), tiles: c.tiles.map(m), open: c.open.map(m) };
         });
         return L;
     }
@@ -138,42 +164,6 @@
     const place = ([c, r, w = 1, h = 1]) => `grid-column:${c + 1} / span ${w};grid-row:${r + 1} / span ${h}`;
 
     // iz: yıldızdan kümeye, yarım hücre adımlı çizgiler üzerinden L biçiminde, başka kutunun içinden geçmeden
-    function routeTrace(L, id, blockers) {
-        const c = L.clusters[id];
-        if (!c.from) return '';
-        const order = [c.from].concat(Object.keys(L.stars).filter(n => n !== c.from));
-        for (const star of order) {
-            const r = routeFrom(L.stars[star]);
-            if (r) return r;
-        }
-        return '';
-        function routeFrom([sx, sy]) {
-        const rects = blockers.find(b => b.id === id).rects;
-        const hits = (a, b, [rx, ry, rw, rh]) => {
-            const x1 = Math.min(a[0], b[0]), x2 = Math.max(a[0], b[0]);
-            const y1 = Math.min(a[1], b[1]), y2 = Math.max(a[1], b[1]);
-            if (x1 === x2) return x1 > rx && x1 < rx + rw && y2 > ry && y1 < ry + rh;
-            return y1 > ry && y1 < ry + rh && x2 > rx && x1 < rx + rw;
-        };
-        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-        const all = blockers.flatMap(b => b.rects);
-        let best = null;
-        rects.forEach(([rx, ry, rw, rh]) => {
-            const cands = [];
-            [rx, rx + rw].forEach(ex => { const ey = clamp(sy, ry + 0.5, ry + rh - 0.5); if (ex !== sx) cands.push([[sx, sy], [sx, ey], [ex, ey]]); });
-            [ry, ry + rh].forEach(ey => { const ex = clamp(sx, rx + 0.5, rx + rw - 0.5); if (ey !== sy) cands.push([[sx, sy], [ex, sy], [ex, ey]]); });
-            cands.forEach(pts => {
-                if (!pts.every((p, i) => !i || all.every(r => !hits(pts[i - 1], p, r)))) return;
-                const len = pts.reduce((s, p, i) => i ? s + Math.abs(p[0] - pts[i - 1][0]) + Math.abs(p[1] - pts[i - 1][1]) : 0, 0);
-                if (!best || len < best.len) best = { pts, len };
-            });
-        });
-        if (!best) return '';
-        const pts = best.pts.filter((p, i) => !i || p[0] !== best.pts[i - 1][0] || p[1] !== best.pts[i - 1][1]);
-        return pts.map(p => p.join(',')).join(' ');
-        }
-    }
-
     function render() {
         const pageW = document.documentElement.clientWidth;
         const availH = window.innerHeight - (mount.getBoundingClientRect().top + window.scrollY);
@@ -191,6 +181,8 @@
         }
 
         mount.style.setProperty('--cell', cell + 'px');
+        const dash = cell / 6;
+        mount.style.setProperty('--uk-dash', (dash * 0.6).toFixed(2) + ' ' + (dash * 0.4).toFixed(2));
         mount.style.setProperty('--cols', L.cols);
         mount.style.setProperty('--rows', L.rows);
         mount.classList.toggle('is-compact', !L.isDesktop);
@@ -204,7 +196,7 @@
             <header class="uk-cell uk-intro" style="${place(L.intro)}">
                 <span class="uk-kicker">M45 &middot; &Uuml;lker (the Pleiades)</span>
                 <h1 class="uk-title">&Uuml;lker shows a few stars at first glance. Look longer and hundreds appear.</h1>
-                <p class="uk-lead">The visible stars are the given: briefs, data, what everyone assumes. My projects are the unseen stars around them, grouped by discipline. A dashed trace shows which given each cluster departs from.</p>
+                <p class="uk-lead">The visible stars are the given: briefs, data, what everyone assumes. My projects are the unseen stars around them, grouped by discipline. A dashed boundary holds the projects that belong together.</p>
             </header>`);
 
         // lejant + seçili/tümü
@@ -213,7 +205,7 @@
             <div class="uk-cell uk-legend-cell" style="${place(L.legend)}">
                 <div class="uk-legend">
                     <span><i class="uk-key uk-key-given"></i>The given</span>
-                    <span><i class="uk-key uk-key-trace"></i>Departure</span>
+                    <span><i class="uk-key uk-key-area"></i>Same discipline</span>
                     <span><i class="uk-key uk-key-selected"></i>Selected</span>
                     <span><i class="uk-key uk-key-other"></i>Other</span>
                     <span><i class="uk-key uk-key-open"></i>Open question</span>
@@ -247,11 +239,13 @@
 
         // kümeler
         const blockers = [];
+        const tileAt = {}, labelAt = {};
         THEME_ORDER.forEach((id, n) => {
             const t = THEMES[id], c = L.clusters[id];
-            const rects = [[c.label[0], c.label[1], c.label[2], 1]];
+            const rects = [[c.label[0], c.label[1], c.label[2] || 1, 1]];
+            labelAt[id] = rects[0];
             blocks.push(`
-                <div class="uk-cell uk-label" data-theme="${id}" style="${place([c.label[0], c.label[1], c.label[2], 1])}">
+                <div class="uk-cell uk-label" data-theme="${id}" style="${place([c.label[0], c.label[1], c.label[2] || 1, 1])}">
                     <span class="uk-label-num">${String(n + 1).padStart(2, '0')}</span>
                     <span class="uk-label-name">${esc(t.name)}</span>
                     <span class="uk-label-q">${esc(t.q)}</span>
@@ -261,9 +255,10 @@
                 const s = p.selected ? 2 : 1;
                 const [x, y] = c.tiles[i];
                 rects.push([x, y, s, s]);
+                tileAt[pid] = [x, y, s, s];
                 blocks.push(`
                     <a class="uk-cell uk-tile ${p.selected ? 'uk-selected' : 'uk-other'}" href="${p.url}" style="${place([x, y, s, s])}"
-                       data-theme="${id}" data-uk-project="${pid}" data-origin-nav="main" data-cursor="dot"
+                       data-theme="${id}" data-uk-project="${pid}" data-origin-nav="main" data-cursor="question"
                        aria-label="${esc(p.title)}: ${esc(p.question)}">
                         <img src="${p.img}" alt="" loading="eager" decoding="async">
                         <span class="uk-tile-cap">${p.num} &middot; ${esc(p.title)}</span>
@@ -272,7 +267,7 @@
             c.open.forEach(([x, y]) => {
                 rects.push([x, y, 1, 1]);
                 blocks.push(t.link
-                    ? `<a class="uk-cell uk-tile uk-open" href="${t.link}" data-theme="${id}" style="${place([x, y])}" aria-label="Open questions in the archive" data-cursor="dot"></a>`
+                    ? `<a class="uk-cell uk-tile uk-open" href="${t.link}" data-theme="${id}" style="${place([x, y])}" aria-label="Open questions in the archive" data-cursor="question"></a>`
                     : `<span class="uk-cell uk-tile uk-open" data-theme="${id}" style="${place([x, y])}" aria-hidden="true"></span>`);
             });
             blockers.push({ id, rects });
@@ -283,13 +278,30 @@
             const [x1, y1] = L.stars[a], [x2, y2] = L.stars[b];
             return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
         }).join('');
-        const givenStars = Object.values(L.stars).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${(4.5 / cell).toFixed(4)}" />`).join('');
+        // yıldız: yana yatmış kare (45° dönmüş), imleçle aynı dil
+        const u = 1 / cell;
+        const star = (x, y) => {
+            const h = 7 * u;
+            return `<path class="uk-star" d="M${x},${y - h} L${x + h},${y} L${x},${y + h} L${x - h},${y}Z" />`;
+        };
+        const givenStars = Object.values(L.stars).map(([x, y]) => star(x, y)).join('');
         // ülker çekirdeğinin kutusu ve merkezi (aşama katmanları buna göre çizilir)
         const sv = Object.values(L.stars);
         const minX = Math.min(...sv.map(p => p[0])), maxX = Math.max(...sv.map(p => p[0]));
         const minY = Math.min(...sv.map(p => p[1])), maxY = Math.max(...sv.map(p => p[1]));
         const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
         const rx = (maxX - minX) / 2 + 0.6, ry = (maxY - minY) / 2 + 0.6;
+        // 03 imagine otherwise: yıldızlardan projelere dağılan çizgiler (yalnızca bu adımda görünür).
+        // her proje en yakın yıldızdan bir çizgi alır; çizgi projenin kenarında durur.
+        const starList = Object.values(L.stars);
+        const rays = Object.values(tileAt).map(([tx, ty, tw, th], n) => {
+            const cxT = tx + tw / 2, cyT = ty + th / 2;
+            let best = starList[0], bd = Infinity;
+            starList.forEach(([sx, sy]) => { const d = (sx - cxT) ** 2 + (sy - cyT) ** 2; if (d < bd) { bd = d; best = [sx, sy]; } });
+            const [sx, sy] = best;
+            const ex = Math.max(tx, Math.min(tx + tw, sx)), ey = Math.max(ty, Math.min(ty + th, sy));
+            return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" pathLength="1" stroke-width="${(1.4 / cell).toFixed(4)}" style="--n:${n}" />`;
+        }).join('');
         const stageLayers = `
             <g class="uk-st uk-st-question"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" /></g>
             <g class="uk-st uk-st-listen">
@@ -298,17 +310,62 @@
                 <line x1="0" y1="${cy}" x2="${L.cols}" y2="${cy}" />
                 <line x1="${cx}" y1="0" x2="${cx}" y2="${L.rows}" />
             </g>`;
-        const traces = L.isDesktop ? THEME_ORDER.map((id, i) => {
-            const pts = routeTrace(L, id, blockers);
-            return pts ? `<polyline points="${pts}" data-theme="${id}" style="--i:${i}" />` : '';
-        }).join('') : '';
+        // alanlar: masaüstünde disiplin alanları üst üste binebilir (Venn gibi); dar ekranda her grup kendi kutusu
+        const box = (rects, pad, id, i) => {
+            const x1 = Math.min(...rects.map(r => r[0])), y1 = Math.min(...rects.map(r => r[1]));
+            const x2 = Math.max(...rects.map(r => r[0] + r[2])), y2 = Math.max(...rects.map(r => r[1] + r[3]));
+            // grid çizgileri hücrenin sol/üst 1px'i: çerçeve yarım piksel kayarak tam çizginin üstüne oturur
+            const hp = 0.5 / cell;
+            return `<rect class="uk-area-${id}" x="${x1 - pad + hp}" y="${y1 - pad + hp}" width="${x2 - x1 + 2 * pad}" height="${y2 - y1 + 2 * pad}" data-theme="${id}" style="--i:${i}" />`;
+        };
+        const areas = L.isDesktop
+            ? Object.entries(AREAS).map(([id, ar], i) => {
+                // çerçeveler hücre kenarlarına oturur (boşluk yok); Spatial her projeyi ve etiketini kapsar
+                const pids = ar.all ? Object.keys(tileAt) : ar.projects;
+                const labels = ar.all
+                    ? Object.keys(AREAS).filter(a => a !== 'unseen').map(a => labelAt[a])
+                    : [labelAt[id]];
+                const rects = pids.map(p => tileAt[p]).concat(labels).filter(Boolean);
+                // projelerden biraz geri çekilir (eskisinin yarısı); Spatial hepsini sardığı için bir tık daha dışarıda
+                return rects.length ? box(rects, ar.all ? 0.14 : 0.07, id, i) : '';
+            }).join('')
+            : blockers.filter(b => THEMES[b.id].projects.length).map((b, i) => box(b.rects, 0.07, b.id, i)).join('');
+
+        // çevreye dağılmış boş kesikli kareler: açık sorular, yıldız gibi. sabit tohumla seçilir (her yüklemede aynı),
+        // hiçbir alanın, yazının, projenin ya da yıldızın üstüne gelmez.
+        if (L.isDesktop) {
+            const taken = [];
+            const take = (r) => { if (r) taken.push([r[0], r[1], r[2] || 1, r[3] || 1]); };
+            [L.intro, L.methodHead, L.legend, L.givenLabel].forEach(take);
+            L.method.forEach(take);
+            blockers.forEach(b => b.rects.forEach(take));
+            const all = Object.values(tileAt).concat(Object.values(labelAt)).filter(Boolean);
+            if (all.length) {
+                const x1 = Math.min(...all.map(r => r[0])), y1 = Math.min(...all.map(r => r[1]));
+                const x2 = Math.max(...all.map(r => r[0] + r[2])), y2 = Math.max(...all.map(r => r[1] + r[3]));
+                take([x1, y1, x2 - x1, y2 - y1]); // the Spatial area holds every project
+            }
+            Object.values(L.stars).forEach(([x, y]) => take([Math.floor(x - 0.5), Math.floor(y - 0.5), 2, 2]));
+            const free = (x, y) => !taken.some(([rx, ry, rw, rh]) => x >= rx && x < rx + rw && y >= ry && y < ry + rh);
+            let seed = 45; // M45
+            const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+            const want = Math.round(L.cols * L.rows * 0.035);
+            const placed = [];
+            for (let tries = 0; tries < 400 && placed.length < want; tries++) {
+                const x = Math.floor(rnd() * L.cols), y = Math.floor(rnd() * L.rows);
+                if (!free(x, y) || placed.some(([px, py]) => Math.abs(px - x) <= 1 && Math.abs(py - y) <= 1)) continue;
+                placed.push([x, y]);
+            }
+            placed.forEach(([x, y]) => blocks.push(`<span class="uk-cell uk-tile uk-open uk-scatter" style="${place([x, y])}" aria-hidden="true"></span>`));
+        }
 
         mount.innerHTML = `
             <div class="uk-grid">
                 <svg class="uk-lines" viewBox="0 0 ${L.cols} ${L.rows}" preserveAspectRatio="none" aria-hidden="true">
                     ${stageLayers}
                     <g class="uk-given">${givenLines}${givenStars}</g>
-                    <g class="uk-traces">${traces}</g>
+                    <g class="uk-areas">${areas}</g>
+                    <g class="uk-st uk-st-diverge">${rays}</g>
                 </svg>
                 ${blocks.join('')}
                 <div class="uk-preview" aria-hidden="true">

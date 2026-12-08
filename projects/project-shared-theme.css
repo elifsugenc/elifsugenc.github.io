@@ -3395,3 +3395,29 @@ body.project-detail-body > .project-page-container {
 .sec-index {
     color: var(--folio-terracotta, #a4573a) !important;
 }
+
+/* Square cursor, in every state; on hover it turns 45° as it grows.
+   Doubled id: the cursor can live outside <body>, so no ancestor selectors. */
+#custom-cursor#custom-cursor,
+#custom-cursor#custom-cursor::before,
+#custom-cursor#custom-cursor::after { border-radius: 0 !important; }
+#custom-cursor#custom-cursor {
+    transition: width 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+                height 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease !important;
+}
+#custom-cursor#custom-cursor.cursor-hover,
+#custom-cursor#custom-cursor.cursor-project,
+#custom-cursor#custom-cursor.cursor-question,
+#custom-cursor#custom-cursor.cursor-img-hover,
+#cursor-wrapper.cursor-spatial #custom-cursor#custom-cursor {
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+/* the "?" inside stays upright */
+#custom-cursor#custom-cursor.cursor-hover::after,
+#custom-cursor#custom-cursor.cursor-project::after,
+#custom-cursor#custom-cursor.cursor-question::after,
+#cursor-wrapper.cursor-spatial #custom-cursor#custom-cursor::after {
+    transform: translateY(-1px) rotate(-45deg) !important;
+}
