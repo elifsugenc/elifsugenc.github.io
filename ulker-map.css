@@ -299,7 +299,7 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 .uk-given .uk-star { fill: #7f786d; transition: fill 0.3s ease; }
 .uk-given .uk-star-box { fill: none; stroke: #7f786d; stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-.uk-areas rect {
+.uk-areas :is(rect, path) {
     fill: none;
     stroke: var(--folio-indigo);
     stroke-width: 1.6;
@@ -311,8 +311,8 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
     transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
 }
 
-.has-focus .uk-areas rect:not(.is-focus) { stroke-opacity: 0.15; }
-.has-focus .uk-areas rect.is-focus { stroke-width: 2.4; }
+.has-focus .uk-areas :is(rect, path):not(.is-focus) { stroke-opacity: 0.15; }
+.has-focus .uk-areas :is(rect, path).is-focus { stroke-width: 2.4; }
 
 @keyframes uk-trace-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -332,7 +332,9 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 [data-stage="02"] .uk-st-listen { opacity: 1; }
 
 /* 03 diverge: verilenden sapan izler öne çıkar */
-[data-stage="03"] .uk-areas rect { stroke-width: 2.6; }
+/* only step 03 shows the group outlines; the others fade them */
+[data-stage]:not([data-stage="03"]) .uk-areas :is(rect, path) { stroke-opacity: 0.15; stroke-width: 1; }
+[data-stage="03"] .uk-areas :is(rect, path) { stroke-width: 2.6; }
 [data-stage="03"] .uk-given { opacity: 0.45; }
 
 /* 04 reveal: görünmeyen yıldızlar (bütün projeler ve açık sorular) görünür olur, verilen söner */
@@ -415,7 +417,7 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 .is-small .uk-label-q { font-size: 0.56rem; }
 
 @media (prefers-reduced-motion: reduce) {
-    .uk-areas rect { animation: none; }
+    .uk-areas :is(rect, path) { animation: none; }
     .uk-preview, .uk-tile, .uk-tile img { transition: none; }
 }
 
@@ -432,7 +434,7 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 [data-stage]:not([data-stage="04"]) .uk-selected { background: #e9e8e4; transition: background 0.25s ease; }
 
 /* Discipline areas overlap like a Venn diagram: faint fill, so overlaps read darker */
-.uk-areas rect { fill: rgba(30, 58, 95, 0.035); }
+.uk-areas :is(rect, path) { fill: rgba(30, 58, 95, 0.035); }
 
 /* Group headings fit one cell: number on top, name below, small */
 .uk-label {
@@ -462,3 +464,31 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 @media (prefers-reduced-motion: reduce) {
     [data-stage="03"] .uk-st-diverge line { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Pairs: each project is tied to one other by a shared question */
+.uk-link path { fill: none; stroke: #2865eb; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.4; transition: opacity 0.25s ease; }
+#ulker-map .uk-link text {
+    font-family: var(--font-sans);
+    text-anchor: middle;
+    fill: #1d4fc4;
+    stroke: #f7f9fb;
+    stroke-width: 0.045;
+    stroke-linejoin: round;
+    paint-order: stroke; opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.has-focus .uk-link path, [data-stage] .uk-link path { opacity: 0; }
+#ulker-map.has-focus .uk-link text, #ulker-map[data-stage] .uk-link text { opacity: 0; }
+.has-focus .uk-link.is-lit path { opacity: 1; stroke-width: 1.5; }
+#ulker-map.has-focus .uk-link.is-lit text { opacity: 1; }
+.uk-preview-pair { font-family: var(--font-sans); font-size: 0.8rem; line-height: 1.4; color: #1d4fc4; margin: 0 0 0.6rem; }
+.uk-preview-pair[hidden] { display: none; }
+.uk-preview-pair span, .uk-preview-pair strong { display: block; }
+.uk-preview-pair strong { font-weight: 600; }
+
+.uk-words { display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; padding: 0 calc(var(--cell) * 0.1); }
+.uk-words-label, .uk-words button { font-family: var(--font-mono); font-size: max(0.56rem, calc(var(--cell) * 0.085)); letter-spacing: 0.06em; }
+.uk-words-label { color: var(--folio-muted); text-transform: uppercase; }
+.uk-words-list { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; }
+.uk-words button { background: none; border: 0; padding: 0; color: #2865eb; cursor: pointer; }
+.uk-words button:hover, .uk-words button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }

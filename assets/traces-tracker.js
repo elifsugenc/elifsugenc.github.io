@@ -667,17 +667,36 @@
             <button type="button" id="wwh-btn-close" class="wwh-popup-close-btn" aria-label="Minimize prompt" title="Küçült / Minimize">&times;</button>
             <div class="wwh-consent-inner">
                 <div class="wwh-consent-text-col">
-                    <span class="wwh-consent-tag">LIVE RESEARCH EXPERIMENT &bull; SPATIALIZING THE ATTENTION ECONOMY</span>
-                    <h4 id="wwh-consent-title" class="wwh-consent-title">Can a digital portfolio register physical presence?</h4>
-                    <p class="wwh-consent-desc">
-                        This website functions as the live experimental testbed for <strong>YOU WERE HERE.</strong>, an architectural research project investigating the attention economy and digital dwell time. With your consent, anonymous cursor velocities and hesitation pauses are recorded as spatial vectors in our open collective archive.
-                    </p>
+                    <h4 id="wwh-consent-title" class="wwh-consent-title">${recording ? 'Keep leaving a trace?' : 'Leave a trace?'}</h4>
+                    <p class="wwh-consent-desc">If you agree, your cursor movements, pauses and clicks become a drawing in the public archive of <strong>YOU WERE HERE.</strong> No name, nothing you type.</p>
+                    <button type="button" class="wwh-privacy-toggle" aria-expanded="false" aria-controls="wwh-privacy">Privacy notice (KVKK)</button>
+                </div>
+                <div id="wwh-privacy" class="wwh-privacy" hidden>
+                    <div class="wwh-privacy-lang" role="group" aria-label="Language">
+                        <button type="button" data-wwh-lang="en" aria-pressed="true">English</button>
+                        <button type="button" data-wwh-lang="tr" aria-pressed="false">T&uuml;rk&ccedil;e</button>
+                    </div>
+                    <div data-wwh-text="en" lang="en">
+                        <p><strong>Who is responsible?</strong> Elifsu Gen&ccedil;, the owner of this site. <a href="mailto:elifsugenc44@gmail.com">elifsugenc44@gmail.com</a></p>
+                        <p><strong>What is recorded?</strong> Where your cursor or finger moves, pauses and clicks, the date and time, how long you stayed, and a random trace number. Your name, email and anything you type are not recorded.</p>
+                        <p><strong>Why?</strong> To draw your visit as part of an art and research project, only with your explicit consent (KVKK Art. 5/1, GDPR Art. 6/1-a). It is not used for advertising or profiling.</p>
+                        <p><strong>When is it saved?</strong> When you press Finish &amp; Save, or when you leave the site while recording.</p>
+                        <p><strong>Where does it go?</strong> To Google Firebase, whose servers may be outside T&uuml;rkiye. Google sees your IP address when the site connects to it, but I do not add it to your trace. Saved traces are public: anyone visiting the archive can see them.</p>
+                        <p><strong>For how long?</strong> Until the project ends or you ask for deletion.</p>
+                        <p><strong>Changed your mind?</strong> Press Stop Recording to stop and discard what has not been saved yet. For a saved trace, email me its number (like TRACE_0012) or the date and time and I will delete it. You also have the rights in KVKK Art. 11, such as asking what is held about you, correcting it and objecting. Declining changes nothing about how the site works.</p>
+                    </div>
+                    <div data-wwh-text="tr" lang="tr" hidden>
+                        <p><strong>Veri sorumlusu kim?</strong> Sitenin sahibi Elifsu Gen&ccedil;. <a href="mailto:elifsugenc44@gmail.com">elifsugenc44@gmail.com</a></p>
+                        <p><strong>Ne kaydediliyor?</strong> İmlecinin ya da parmağının nerede gezdiği, durduğu ve tıkladığı, tarih ve saat, sitede kaldığın süre ve rastgele bir iz numarası. Adın, e-postan ve yazdıkların kaydedilmez.</p>
+                        <p><strong>Neden?</strong> Ziyaretini bir sanat ve araştırma projesinin çizimine dönüştürmek için, yalnızca açık rızanla (KVKK m. 5/1, GDPR m. 6/1-a). Reklam ya da profilleme için kullanılmaz.</p>
+                        <p><strong>Ne zaman kaydediliyor?</strong> Finish &amp; Save düğmesine bastığında ya da kayıt sürerken siteden ayrıldığında.</p>
+                        <p><strong>Nereye gidiyor?</strong> Sunucuları yurt dışında olabilen Google Firebase'e. Site bağlanırken Google IP adresini görür, ama ben onu izine eklemem. Kaydedilen izler herkese açıktır: arşivi ziyaret eden herkes görebilir.</p>
+                        <p><strong>Ne kadar saklanıyor?</strong> Proje bitene ya da sen silinmesini isteyene kadar.</p>
+                        <p><strong>Vazgeçersen?</strong> Stop Recording düğmesi kaydı durdurur ve henüz kaydedilmemiş izi siler. Kaydedilmiş bir iz için numarasını (örneğin TRACE_0012) ya da tarih ve saatini e-postayla gönder, silerim. Hakkında ne tutulduğunu öğrenme, düzeltilmesini isteme ve itiraz etme gibi KVKK m. 11'deki haklara da sahipsin. Kabul etmemen sitenin çalışmasını değiştirmez.</p>
+                    </div>
+                    <a id="wwh-btn-learn" data-cursor="question">About the project &nearr;</a>
                 </div>
                 <div class="wwh-consent-actions">
-                    <a id="wwh-btn-learn" class="wwh-btn-learn modal-open-standalone-btn" data-cursor="question">
-                        <span class="wwh-learn-icon">&#9632;</span>
-                        <span class="wwh-learn-text">RESEARCH THESIS &amp; DEMO &nearr;</span>
-                    </a>
                     <div class="wwh-consent-choice-group">
                         <button type="button" id="wwh-btn-yes" class="wwh-btn wwh-btn-yes">${recording ? 'KEEP RECORDING' : 'AGREE &amp; RECORD'}</button>
                         <button type="button" id="wwh-btn-no" class="wwh-btn wwh-btn-no">${recording ? 'STOP RECORDING' : 'DECLINE'}</button>
@@ -688,6 +707,22 @@
         getMountRoot().appendChild(popup);
         void popup.offsetWidth;
         popup.classList.add('wwh-visible');
+
+        // aydınlatma metni: tıklayınca açılır, iki dilde
+        const privacy = popup.querySelector('#wwh-privacy');
+        const privacyToggle = popup.querySelector('.wwh-privacy-toggle');
+        privacyToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            privacy.hidden = !privacy.hidden;
+            privacyToggle.setAttribute('aria-expanded', String(!privacy.hidden));
+        });
+        popup.querySelectorAll('[data-wwh-lang]').forEach(btn => btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const lang = btn.getAttribute('data-wwh-lang');
+            popup.querySelectorAll('[data-wwh-lang]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            popup.querySelectorAll('[data-wwh-text]').forEach(t => { t.hidden = t.getAttribute('data-wwh-text') !== lang; });
+            privacy.scrollTop = 0;
+        }));
 
         const learn = popup.querySelector('#wwh-btn-learn');
         learn.href = isProjectPage() ? '#overview' : PROJECT_URL;

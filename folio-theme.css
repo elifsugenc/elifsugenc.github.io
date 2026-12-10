@@ -1749,3 +1749,32 @@ body,
 #cursor-wrapper.cursor-spatial #custom-cursor#custom-cursor::after {
     transform: translateY(-1px) rotate(-45deg) !important;
 }
+
+/* Merope panel: one drawing, two sentences, one link */
+.merope-modal-card.merope-simple {
+    max-width: 700px;
+    padding: 1.5rem 2.75rem 1.5rem;
+    text-align: left;
+}
+.merope-simple .merope-close-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.merope-simple .merope-constellation-mark { float: right; width: 270px; max-width: 45%; margin: 2rem 0 0.5rem 1.5rem; }
+.merope-simple .merope-title { font-size: 2rem; letter-spacing: -0.01em; text-transform: none; margin: 0 0 1rem; }
+.merope-simple h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--folio-ink); margin: 1rem 0 0.2rem; }
+.merope-simple p { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: var(--folio-ink); margin: 0 0 0.6rem; }
+.merope-simple-link { display: inline-block; margin-top: 0.75rem; font-family: var(--font-sans); font-size: 1rem; color: var(--folio-indigo); text-decoration: underline; text-underline-offset: 4px; }
+.merope-simple .merope-title { padding-top: 1rem; }
+@media (max-width: 620px) {
+    .merope-modal-card.merope-simple { padding: 1.5rem 1.5rem 2rem; }
+    .merope-simple .merope-constellation-mark { float: none; width: 240px; max-width: 85%; margin: 0; }
+}

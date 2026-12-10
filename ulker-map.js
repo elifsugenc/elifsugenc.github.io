@@ -34,11 +34,23 @@
     // disiplin alanları, sitedeki proje verisinden (Spatial hepsini kapsar, Bajo la Fresca iki alanda)
     const AREAS = {
         spatial:     { all: true },
-        interactive: { projects: ['you-were-here', 'fire-escape-simulation'] },
+        interactive: { stairs: true, projects: ['you-were-here', 'fire-escape-simulation'] },
         editorial:   { projects: ['ara-sira'] },
-        exhibition:  { projects: ['emek-museum', 'chronoclines', 'bajo-la-fresca'] },
-        bio:         { projects: ['bajo-la-fresca', 'the-earthen', 'bio-decay'] }
+        exhibition:  { body: ['emek-museum'], arm: ['chronoclines', 'bajo-la-fresca'], dir: 1 },
+        bio:         { profile: [['label', 'the-earthen'], ['bio-decay'], ['bajo-la-fresca']] }
     };
+
+    // çiftler: her proje, başka gruptan tek bir projeyle paylaştıkları soru üzerinden bağlanır.
+    // aynı gruptakiler zaten yan yana durduğu için eşleşmez. arc: çizgi üstten kavis yapar.
+    // at: sorunun çizgi üzerindeki yeri (yüzde), yazılar üst üste gelmesin diye
+    const PAIRS = [
+        { word: 'pause',  a: 'stray',                  b: 'ara-sira',       q: 'What does a pause make room for?' },
+        { word: 'ritual', a: 'millieu',                b: 'bajo-la-fresca', q: 'How does a ritual make a place?', at: 40 },
+        { word: 'labor',  a: 'fire-escape-simulation', b: 'emek-museum',    q: 'Who pays for the spaces we use?', at: 72 },
+        { word: 'ground', a: 'the-earthen',            b: 'chronoclines',   q: 'Whose ground is the city built on?' },
+        { word: 'traces', a: 'you-were-here',          b: 'bio-decay',      q: 'What do we leave behind?', arc: true }
+    ];
+    const pairOf = (id) => PAIRS.find(l => l.a === id || l.b === id);
 
     const METHOD = [
         ['01', 'Question the brief', 'Who is left out?'],
@@ -50,7 +62,7 @@
     // ---------------------------------------------------------------------
     // MASAÜSTÜ: 14x8 hücrelik iç alan. konumlar [sütun, satır, genişlik, yükseklik] (0'dan başlar).
     // render bu alanı ekranın ortasına koyar; çevresinde en az bir hücrelik boş halka kalır.
-    // ülker yıldızları hücre köşelerinde ya da kenar ortalarında (yarım hücre adımları).
+    // ülker yıldızları grid'e oturmaz, gerçek gökyüzü konumlarında durur.
     // ---------------------------------------------------------------------
     const DESKTOP = {
         cols: 14,
@@ -59,19 +71,21 @@
         methodHead: [9, 3, 1, 1],
         method: [[10, 3], [11, 3], [12, 3], [13, 3]],
         legend: [9, 4, 5, 1],
-        givenLabel: [6, 3, 2, 1],
+        words: [11, 5, 3, 1],
+        givenLabel: [6, 5, 2, 1],
+        // yedi kız kardeş, gökyüzündeki gerçek konumlarıyla (kuzey yukarı, doğu sol)
         stars: {
-            celaeno: [3.5, 3.5], electra: [4.5, 3], merope: [5, 3.5], taygeta: [4, 4.5],
-            maia: [5.5, 5], alcyone: [6, 4.5], atlas: [8, 4], pleione: [8.5, 3.5]
+            alcyone: [4.00, 4.75], merope: [5.32, 5.53], electra: [6.97, 4.71], celaeno: [7.06, 3.83], taygeta: [6.59, 2.94], sterope: [5.80, 2.50], maia: [5.89, 3.43]
         },
         clusters: {
             // başlıklar tek hücre, kümenin sol üstünde; projeler hemen yanında
-            // üst şerit: exhibition ∩ bio (Bajo kesişimde) — alt şerit: interactive | editorial | spatial
-            interactive: { from: null, label: [0, 6, 1], tiles: [[1, 6], [0, 7]], open: [] },
-            editorial:   { from: null, label: [4, 6, 1], tiles: [[4, 7]], open: [] },
-            spatial:     { from: null, label: [6, 6, 1], tiles: [[7, 6], [6, 7]], open: [] },
-            exhibition:  { from: null, label: [0, 0, 1], tiles: [[1, 0], [3, 0], [4, 0]], open: [] },
-            bio:         { from: null, label: [5, 0, 1], tiles: [[6, 0], [8, 0]], open: [] },
+            // üst şerit: spatial | editorial | exhibition — alt şerit: interactive | bio.
+            // exhibition sağdan aşağı uzanıp bio'yla buluşur, Bajo kesişimde
+            interactive: { from: null, label: [0, 4, 1], tiles: [[0, 5], [2, 6]], open: [] },
+            editorial:   { from: null, label: [4, 0, 1], tiles: [[4, 1]], open: [] },
+            spatial:     { from: null, label: [0, 0, 1], tiles: [[1, 1], [0, 1]], open: [] },
+            exhibition:  { from: null, label: [7, 0, 1], tiles: [[8, 0], [9, 2], [9, 4]], open: [] },
+            bio:         { from: null, label: [5, 6, 1], tiles: [[6, 6], [8, 5]], open: [] },
             unseen:      { from: null, label: [10, 5, 1], tiles: [], open: [[10, 6], [12, 6], [11, 7]] }
         }
     };
@@ -87,12 +101,12 @@
         const L = {
             cols, rows, isDesktop: true,
             intro: mvR(base.intro), methodHead: mvR(base.methodHead), method: base.method.map(mvR),
-            legend: mvR(base.legend), givenLabel: mv(base.givenLabel), stars: {}, clusters: {}
+            legend: mvR(base.legend), words: mvR(base.words), givenLabel: mv(base.givenLabel), stars: {}, clusters: {}
         };
         // sağ blok kayınca açılan boşluğa kümeler yayılır (aralar açılır); yıldızlar ortada kalır
         const extra = rx - ox;
-        const spread = { interactive: 0, editorial: Math.round(extra * 0.45), spatial: Math.max(0, extra - 1),
-                         exhibition: 0, bio: Math.max(0, Math.min(Math.round(extra * 0.55), extra - 1)) }; // bio sağ bloğa bir hücre kala durur
+        const right = Math.max(0, Math.min(Math.round(extra * 0.55), extra - 1)); // sağ bloğa bir hücre kala durur
+        const spread = { interactive: 0, editorial: Math.round(extra * 0.45), spatial: 0, exhibition: right, bio: right };
         const sh = (a, k) => a ? [a[0] + k].concat(a.slice(1)) : a;
         const starShift = 0; // yıldızlar kümelerin arasındaki boşlukta, ortada kalır
         const left = ox >= 1 ? -1 : 0; // projeler ve ülker bir hücre sola
@@ -107,8 +121,7 @@
     }
 
     const GIVEN_LINES = [
-        ['celaeno', 'electra'], ['electra', 'merope'], ['merope', 'taygeta'], ['taygeta', 'maia'],
-        ['maia', 'alcyone'], ['alcyone', 'merope'], ['alcyone', 'atlas'], ['atlas', 'pleione']
+        ['alcyone', 'merope'], ['merope', 'electra'], ['electra', 'celaeno'], ['celaeno', 'taygeta'], ['taygeta', 'sterope'], ['sterope', 'maia'], ['maia', 'alcyone']
     ];
 
     // dar ekran: hücre ~100px kalacak kadar sütun; kümeler 4 sütunluk şeritlere dizilir
@@ -120,14 +133,14 @@
         L.legend = [0, row, cols, 1]; row += 1;
         L.methodHead = cols >= 5 ? [4, row, 1, 1] : null;
         L.method = [[0, row], [1, row], [2, row], [3, row]]; row += 1;
-        // küçük ülker: 4x3 hücre
+        // küçük ülker: 4x4 hücre (son satır etiket)
         const ox = 0.4, oy = row + 0.3, k = 0.62;
         L.stars = {};
         Object.entries(DESKTOP.stars).forEach(([n, [x, y]]) => {
-            L.stars[n] = [Math.round((ox + (x - 3.5) * 0.75) * 2) / 2, Math.round((oy + (y - 3) * 1.1) * 2) / 2];
+            L.stars[n] = [ox + (x - 4) * 0.85, oy + (y - 2.5) * 0.85];
         });
-        L.givenLabel = [cols >= 6 ? 4 : 2, row + 2, 2, 1];
-        row += 3;
+        L.givenLabel = [0, row + 3, 2, 1];
+        row += 4;
         const lanes = Math.max(1, Math.floor(cols / 4));
         const laneRow = Array(lanes).fill(row);
         THEME_ORDER.forEach(id => {
@@ -235,6 +248,15 @@
                 </div>`);
         });
 
+        // ortak sorular: üzerine gelince o çift
+        if (L.words) {
+            blocks.push(`
+                <div class="uk-cell uk-words" style="${place(L.words)}">
+                    <span class="uk-words-label">Shared questions</span>
+                    <div class="uk-words-list">${PAIRS.map(({ word, q }) => `<button type="button" data-uk-word="${word}" aria-label="${esc(q)}" data-cursor="dot">${word}</button>`).join('')}</div>
+                </div>`);
+        }
+
         blocks.push(`<div class="uk-given-label" style="${place(L.givenLabel)}">&Uuml;lker &middot; the visible stars</div>`);
 
         // kümeler
@@ -302,6 +324,36 @@
             const ex = Math.max(tx, Math.min(tx + tw, sx)), ey = Math.max(ty, Math.min(ty + th, sy));
             return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" pathLength="1" stroke-width="${(1.4 / cell).toFixed(4)}" style="--n:${n}" />`;
         }).join('');
+        // çift çizgisi: proje kenarından proje kenarına, ortasında paylaşılan soru (yalnızca masaüstü)
+        const edgePoint = ([x, y, w, h], tx, ty) => {
+            const mx = x + w / 2, my = y + h / 2, dx = tx - mx, dy = ty - my;
+            const k = Math.min(w / 2 / (Math.abs(dx) || 1e-6), h / 2 / (Math.abs(dy) || 1e-6), 1);
+            return [mx + dx * k, my + dy * k];
+        };
+        const links = !L.isDesktop ? '' : PAIRS.map(({ word, a, b, q, arc, at = 50 }) => {
+            const A = tileAt[a], B = tileAt[b];
+            if (!A || !B) return '';
+            let [x1, y1] = edgePoint(A, B[0] + B[2] / 2, B[1] + B[3] / 2);
+            let [x2, y2] = edgePoint(B, A[0] + A[2] / 2, A[1] + A[3] / 2);
+            let ctrl = [(x1 + x2) / 2, (y1 + y2) / 2];
+            if (arc) {
+                x1 = A[0] + A[2] / 2; y1 = A[1]; x2 = B[0] + 0.5; y2 = B[1];
+                ctrl = [(x1 + x2) / 2, Math.min(y1, y2) - 0.6];
+            }
+            if (x1 > x2) { [x1, x2] = [x2, x1]; [y1, y2] = [y2, y1]; } // yazı soldan sağa okunsun
+            // soru çizginin üstünde, çizgiyle aynı eğimde; çizgiye sığmazsa yarısı üstte yarısı altta
+            const px = Math.max(11, cell * 0.13), fs = px / cell;
+            let parts = [q];
+            if (q.length * px * 0.52 > Math.hypot(x2 - x1, y2 - y1) * cell) {
+                const w = q.split(' '), h = Math.ceil(w.length / 2);
+                parts = [w.slice(0, h).join(' '), w.slice(h).join(' ')];
+            }
+            const texts = parts.map((t, k) => `<text dy="${(k ? fs * 1.15 : -fs * 0.45).toFixed(4)}" font-size="${fs.toFixed(4)}"><textPath href="#uk-pair-${word}" startOffset="${at}%">${esc(t)}</textPath></text>`).join('');
+            return `<g class="uk-link" data-a="${a}" data-b="${b}">
+                <path id="uk-pair-${word}" d="M${x1},${y1} Q${ctrl[0]},${ctrl[1]} ${x2},${y2}" />
+                ${texts}
+            </g>`;
+        }).join('');
         const stageLayers = `
             <g class="uk-st uk-st-question"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" /></g>
             <g class="uk-st uk-st-listen">
@@ -318,6 +370,41 @@
             const hp = 0.5 / cell;
             return `<rect class="uk-area-${id}" x="${x1 - pad + hp}" y="${y1 - pad + hp}" width="${x2 - x1 + 2 * pad}" height="${y2 - y1 + 2 * pad}" data-theme="${id}" style="--i:${i}" />`;
         };
+        // L biçimli alan: gövde + sağ kenardan yukarı (dir -1) ya da aşağı (dir 1) uzanan kol
+        const elbow = (body, arm, dir, pad, id, i) => {
+            const hp = 0.5 / cell;
+            const x1 = Math.min(...body.map(r => r[0])) - pad + hp, x2 = Math.max(...body.map(r => r[0] + r[2])) + pad + hp;
+            const y1 = Math.min(...body.map(r => r[1])) - pad + hp, y2 = Math.max(...body.map(r => r[1] + r[3])) + pad + hp;
+            const ax = Math.min(...arm.map(r => r[0])) - pad + hp;
+            const d = dir < 0
+                ? `M${x1},${y2} V${y1} H${ax} V${Math.min(...arm.map(r => r[1])) - pad + hp} H${x2} V${y2} Z`
+                : `M${x1},${y1} H${x2} V${Math.max(...arm.map(r => r[1] + r[3])) + pad + hp} H${ax} V${y2} H${x1} Z`;
+            return `<path class="uk-area-${id}" d="${d}" data-theme="${id}" style="--i:${i}" />`;
+        };
+        // sütun sütun izlenen alan: her sütunun üstü ve altı ayrı (yan yana kayık projeler için)
+        const profile = (rects, pad, id, i) => {
+            const hp = 0.5 / cell, x0 = Math.min(...rects.map(r => r[0])), x1 = Math.max(...rects.map(r => r[0] + r[2]));
+            const cols = [];
+            for (let x = x0; x < x1; x++) {
+                const hit = rects.filter(r => r[0] <= x && r[0] + r[2] > x);
+                cols.push([Math.min(...hit.map(r => r[1])), Math.max(...hit.map(r => r[1] + r[3]))]);
+            }
+            let up = '', down = '';
+            cols.forEach(([t, b], k) => {
+                if (k && t !== cols[k - 1][0]) up += ` H${x0 + k + (t < cols[k - 1][0] ? -pad : pad) + hp} V${t - pad + hp}`;
+                if (k && b !== cols[k - 1][1]) down = ` H${x0 + k + (b > cols[k - 1][1] ? -pad : pad) + hp} V${cols[k - 1][1] + pad + hp}` + down;
+            });
+            const last = cols[cols.length - 1];
+            return `<path class="uk-area-${id}" d="M${x0 - pad + hp},${cols[0][0] - pad + hp}${up} H${x1 + pad + hp} V${last[1] + pad + hp}${down} H${x0 - pad + hp} Z" data-theme="${id}" style="--i:${i}" />`;
+        };
+        // basamaklı alan: yukarıdan aşağı, sağa doğru inen merdiven (sol kenar ortak)
+        const stairs = (rects, pad, id, i) => {
+            const hp = 0.5 / cell, R = rects.slice().sort((a, b) => a[1] - b[1]);
+            const left = Math.min(...R.map(r => r[0])) - pad + hp, bottom = Math.max(...R.map(r => r[1] + r[3])) + pad + hp;
+            let d = `M${left},${bottom}`;
+            R.forEach((r, k) => { d += ` ${k ? 'H' + (R[k - 1][0] + R[k - 1][2] + pad + hp) + ' ' : ''}V${r[1] - pad + hp} H${r[0] + r[2] + pad + hp}`; });
+            return `<path class="uk-area-${id}" d="${d} V${bottom} Z" data-theme="${id}" style="--i:${i}" />`;
+        };
         const areas = L.isDesktop
             ? Object.entries(AREAS).map(([id, ar], i) => {
                 // çerçeveler hücre kenarlarına oturur (boşluk yok); Spatial her projeyi ve etiketini kapsar
@@ -325,6 +412,18 @@
                 const labels = ar.all
                     ? Object.keys(AREAS).filter(a => a !== 'unseen').map(a => labelAt[a])
                     : [labelAt[id]];
+                if (ar.profile) {
+                    const rects = ar.profile.map(g => {
+                        const q = g.map(p => p === 'label' ? labelAt[id] : tileAt[p]);
+                        const x = Math.min(...q.map(r => r[0])), y = Math.min(...q.map(r => r[1]));
+                        return [x, y, Math.max(...q.map(r => r[0] + r[2])) - x, Math.max(...q.map(r => r[1] + r[3])) - y];
+                    });
+                    return profile(rects, 0.07, id, i);
+                }
+                if (ar.stairs) return stairs([labelAt[id]].concat(ar.projects.map(p => tileAt[p])), 0.07, id, i);
+                if (ar.body) {
+                    return elbow(ar.body.map(p => tileAt[p]).concat([labelAt[id]]), ar.arm.map(p => tileAt[p]), ar.dir, 0.07, id, i);
+                }
                 const rects = pids.map(p => tileAt[p]).concat(labels).filter(Boolean);
                 // projelerden biraz geri çekilir (eskisinin yarısı); Spatial hepsini sardığı için bir tık daha dışarıda
                 return rects.length ? box(rects, ar.all ? 0.14 : 0.07, id, i) : '';
@@ -336,7 +435,7 @@
         if (L.isDesktop) {
             const taken = [];
             const take = (r) => { if (r) taken.push([r[0], r[1], r[2] || 1, r[3] || 1]); };
-            [L.intro, L.methodHead, L.legend, L.givenLabel].forEach(take);
+            [L.intro, L.methodHead, L.legend, L.words, L.givenLabel].forEach(take);
             L.method.forEach(take);
             blockers.forEach(b => b.rects.forEach(take));
             const all = Object.values(tileAt).concat(Object.values(labelAt)).filter(Boolean);
@@ -365,12 +464,14 @@
                     ${stageLayers}
                     <g class="uk-given">${givenLines}${givenStars}</g>
                     <g class="uk-areas">${areas}</g>
+                    <g class="uk-links">${links}</g>
                     <g class="uk-st uk-st-diverge">${rays}</g>
                 </svg>
                 ${blocks.join('')}
                 <div class="uk-preview" aria-hidden="true">
                     <div class="uk-preview-img"><img alt=""></div>
                     <p class="uk-preview-q"></p>
+                    <p class="uk-preview-pair"><span></span><strong></strong></p>
                     <div class="uk-preview-meta"><span class="uk-preview-title"></span><span class="uk-preview-theme"></span></div>
                 </div>
             </div>`;
@@ -395,6 +496,13 @@
             if (!p) return;
             preview.querySelector('img').src = p.img;
             preview.querySelector('.uk-preview-q').textContent = p.question;
+            const pair = pairOf(id);
+            const pairEl = preview.querySelector('.uk-preview-pair');
+            pairEl.hidden = !pair;
+            if (pair) {
+                pairEl.querySelector('span').textContent = `Shares a question with ${PROJECTS[pair.a === id ? pair.b : pair.a].title}`;
+                pairEl.querySelector('strong').textContent = pair.q;
+            }
             preview.querySelector('.uk-preview-title').textContent = `${p.num} · ${p.title.toUpperCase()} · ${p.year}`;
             preview.querySelector('.uk-preview-theme').textContent = (p.selected ? '■ SELECTED · ' : '') + THEMES[tileEl.dataset.theme].name.toUpperCase();
             const g = grid.getBoundingClientRect();
@@ -416,7 +524,37 @@
             });
         }
 
-        mount.querySelectorAll('.uk-label, .uk-tile').forEach(el => {
+        // bağlantıları yak: lit = yanacak çizgi mi, ids = öne çıkacak projeler
+        function setActiveLinks(lit, ids) {
+            mount.classList.toggle('has-focus', !!lit);
+            mount.querySelectorAll('.uk-link').forEach(g => g.classList.toggle('is-lit', !!lit && lit(g)));
+            mount.querySelectorAll('[data-theme]').forEach(el => {
+                el.classList.toggle('is-focus', !!lit && ids.has(el.getAttribute('data-uk-project')));
+            });
+        }
+        mount.querySelectorAll('.uk-tile[data-uk-project]').forEach(el => {
+            const id = el.getAttribute('data-uk-project');
+            const pair = pairOf(id);
+            const ids = new Set(pair ? [pair.a, pair.b] : [id]);
+            const on = () => setActiveLinks(g => g.dataset.a === id || g.dataset.b === id, ids);
+            const off = () => setActiveLinks(null);
+            el.addEventListener('mouseenter', on);
+            el.addEventListener('focus', on);
+            el.addEventListener('mouseleave', off);
+            el.addEventListener('blur', off);
+        });
+        mount.querySelectorAll('[data-uk-word]').forEach(el => {
+            const w = el.getAttribute('data-uk-word');
+            const pair = PAIRS.find(l => l.word === w);
+            const on = () => setActiveLinks(g => g.dataset.a === pair.a, new Set([pair.a, pair.b]));
+            const off = () => setActiveLinks(null);
+            el.addEventListener('mouseenter', on);
+            el.addEventListener('focus', on);
+            el.addEventListener('mouseleave', off);
+            el.addEventListener('blur', off);
+        });
+
+        mount.querySelectorAll('.uk-label, .uk-open[data-theme]').forEach(el => {
             el.addEventListener('mouseenter', () => setActiveTheme(el.getAttribute('data-theme')));
             el.addEventListener('mouseleave', () => setActiveTheme(null));
         });

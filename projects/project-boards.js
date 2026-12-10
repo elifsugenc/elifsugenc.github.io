@@ -11,15 +11,16 @@
 // önizlemeler veriyor; full (isteğe bağlı) zoom'lu görüntüleyicide açılan net dosya.
 // kitapçık, pages: [url, ...] olan bir pafta; src kapak oluyor ve kitap gibi
 // açılıyor (geniş ekranda çift sayfa, telefonda tek sayfa).
-// hiç pafta yoksa dört boş yer tutucu gösteriliyor.
+// hiç pafta yoksa hiçbir şey gösterilmiyor.
 (function () {
     'use strict';
     if (window.__projectBoards) return;
     window.__projectBoards = true;
 
-    var boards = Array.isArray(window.PROJECT_BOARDS) && window.PROJECT_BOARDS.length
-        ? window.PROJECT_BOARDS
-        : [{}, {}, {}, {}];
+    var boards = Array.isArray(window.PROJECT_BOARDS)
+        ? window.PROJECT_BOARDS.filter(function (b) { return b && b.src; })
+        : [];
+    if (!boards.length) return;
 
     var script = document.currentScript;
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
