@@ -3432,3 +3432,16 @@ body.project-detail-body > .project-page-container {
     font-weight: 800 !important;
     color: var(--folio-ink) !important;
 }
+
+/* sözlük kutusu: içerik data-* özelliklerinde, metin okuyuculara karışmasın */
+.vocab-tip[data-ipa]::before {
+    content: attr(data-ipa);
+    color: #64748b;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+.vocab-tip[data-def]::after {
+    content: attr(data-def);
+    color: #0f172a;
+    font-weight: 500;
+}
