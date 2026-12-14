@@ -424,6 +424,12 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 /* While a method step is hovered, the projects step back: grey and faint */
 [data-stage]:not([data-stage="04"]) .uk-tile img { filter: grayscale(1) contrast(0.9) !important; opacity: 0.28 !important; }
 [data-stage]:not([data-stage="04"]) .uk-tile-cap { opacity: 0.5; }
+/* selected projects: a lighter version of the step 04 frame, so they read at a glance */
+#ulker-map:not([data-stage]) .uk-selected {
+    box-shadow: 0 0 0 1.5px rgba(40, 101, 235, 0.5), 0 0 14px 2px rgba(40, 101, 235, 0.2);
+    z-index: 3;
+}
+#ulker-map:not([data-stage]) .uk-legend .uk-key-selected { box-shadow: 0 0 0 1.5px rgba(40, 101, 235, 0.5); }
 /* 04 reveal the unseen: the projects light up */
 [data-stage="04"] .uk-tile:not(.uk-open) img { filter: saturate(1.15) brightness(1.06) !important; opacity: 1 !important; }
 [data-stage="04"] .uk-tile:not(.uk-open) {
@@ -492,3 +498,319 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 .uk-words-list { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; }
 .uk-words button { background: none; border: 0; padding: 0; color: #2865eb; cursor: pointer; }
 .uk-words button:hover, .uk-words button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================================================
+   TEK DİL: her yıldız bir kare hücre
+   gri kare = görünen yıldız (verilen), görselli kare = projem, kesikli = henüz görülmemiş.
+   çizgiler kare merkezlerini birleştirir ve karelerin altında kalır: sadece aradaki boşlukta görünür.
+   ========================================================================= */
+.uk-lines-back { z-index: 1; }
+.uk-lines-front { z-index: 4; }
+
+.uk-star-cell {
+    background: #d9d5cd;
+    transition: background 0.3s ease, opacity 0.3s ease;
+}
+.uk-star-cell .uk-tile-cap {
+    background: transparent;
+    color: #6f695f;
+    text-transform: uppercase;
+}
+
+/* seçili olmayan projeler geri planda: gri, üzerine gelince renklenir */
+.uk-other img { filter: grayscale(1) contrast(0.92); opacity: 0.75; }
+.uk-other:hover img, .uk-other:focus-visible img { filter: none; opacity: 1; }
+
+.uk-given line { stroke: #a39c90; stroke-width: 1.3; }
+.uk-kin line {
+    stroke: var(--folio-indigo);
+    stroke-width: 1.3;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+}
+/* kümeyi verilene bağlayan çizgi: kesikli, buradan yola çıkıp saptı */
+.uk-kin line[pathLength] { stroke-dasharray: 0.04 0.03; }
+.has-focus .uk-kin line:not(.is-focus) { stroke-opacity: 0.15; }
+.has-focus .uk-kin line.is-focus { stroke-width: 2.2; }
+
+/* lejant anahtarları da aynı kareler */
+.uk-key-given { width: 11px; height: 11px; background: #d9d5cd; }
+.uk-key-given::before, .uk-key-given::after { content: none; }
+.uk-key-other { border: 0; background: linear-gradient(135deg, #b9b6b0, #77746f); }
+.uk-key-selected { width: 15px; height: 15px; background: linear-gradient(135deg, #c9906b, #5b7ea8); }
+
+/* yöntem aşamaları yeni dille */
+[data-stage="01"] .uk-star-cell { background: var(--folio-indigo); }
+[data-stage="01"] .uk-star-cell .uk-tile-cap { color: rgba(255, 255, 255, 0.85); }
+[data-stage]:not([data-stage="03"]) .uk-kin line { stroke-opacity: 0.15; }
+[data-stage="03"] .uk-kin line { stroke-width: 2.4; }
+[data-stage="03"] .uk-kin line[pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: uk-ray-out 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--n) * 0.08s);
+}
+[data-stage="03"] .uk-star-cell { opacity: 0.55; }
+[data-stage="04"] .uk-star-cell { opacity: 0.25; }
+
+/* ilk açılış: önce görünen yıldızlar, biraz bakınca projeler belirir */
+.is-first .uk-star-cell { animation: uk-appear 0.5s ease both; animation-delay: calc(var(--k) * 0.07s + 0.1s); }
+.is-first .uk-tile:not(.uk-open) { animation: uk-appear 0.6s ease both; animation-delay: calc(var(--k) * 0.09s + 0.9s); }
+.is-first .uk-kin { animation: uk-appear 0.8s ease both; animation-delay: 1.9s; }
+.is-first .uk-open { animation: uk-appear 0.8s ease both; animation-delay: 2.2s; }
+@keyframes uk-appear { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .is-first .uk-star-cell, .is-first .uk-tile, .is-first .uk-kin, .is-first .uk-open { animation: none; }
+    [data-stage="03"] .uk-kin line[pathLength] { animation: none; stroke-dashoffset: 0; }
+}
+/* ortak soru çizgileri yalnızca üzerine gelince */
+#ulker-map:not(.has-focus) .uk-link path { opacity: 0; }
+/* projeleri bağlayan çizgiler verilenle aynı çizgi, rengi farklı */
+.uk-kin line { stroke: #2865eb; stroke-opacity: 0.75; }
+/* laptop: giriş 4 hücreye sığsın */
+.is-small .uk-intro { padding: calc(var(--cell) * 0.16) calc(var(--cell) * 0.18); }
+.is-small .uk-kicker { margin-bottom: calc(var(--cell) * 0.08); }
+#ulker-map.is-small .uk-title { font-size: calc(var(--cell) * 0.24) !important; margin-bottom: calc(var(--cell) * 0.1) !important; }
+.is-small .uk-lead { font-size: 0.66rem; line-height: 1.4; }
+.is-small .uk-label-q { display: none; }
+
+/* =========================================================================
+   ÜÇ KÖŞE: Critical Inquiry / Contextual Research / Experimental Thinking
+   her proje tek hücre ve renksiz; seçili olanlar çerçeveli. üzerine gelince renklenir.
+   ========================================================================= */
+.uk-tile:not(.uk-open) img { filter: grayscale(1) contrast(0.95); opacity: 0.85; }
+.uk-tile:not(.uk-open):hover img, .uk-tile:not(.uk-open):focus-visible img { filter: none; opacity: 1; }
+.uk-selected, .uk-other { background: var(--folio-wash); }
+#ulker-map .uk-selected { box-shadow: none; outline: 2px solid var(--folio-indigo); outline-offset: -2px; z-index: 3; }
+.uk-selected .uk-tile-cap, .uk-other .uk-tile-cap { display: none; }
+.uk-tile:hover .uk-tile-cap, .uk-tile:focus-visible .uk-tile-cap { display: block; }
+.uk-key-other { background: linear-gradient(135deg, #b9b6b0, #77746f); }
+.uk-key-selected, #ulker-map:not([data-stage]) .uk-legend .uk-key-selected {
+    width: 11px; height: 11px; background: linear-gradient(135deg, #b9b6b0, #77746f);
+    box-shadow: none; outline: 2px solid var(--folio-indigo); outline-offset: -2px;
+}
+
+/* köşeler: iki hücrelik başlık */
+.uk-label { justify-content: center; background: #fff; border: 1px solid var(--folio-indigo); margin: 1px 0 0 1px; }
+.uk-label-name { font-size: calc(var(--cell) * 0.17); }
+.uk-label.is-focus { background: var(--folio-indigo); color: #fff; }
+.uk-label.is-focus .uk-label-num, .uk-label.is-focus .uk-label-q { color: rgba(255, 255, 255, 0.8); }
+.uk-label { cursor: default; }
+
+.uk-tri line { stroke: var(--folio-indigo); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+[data-stage] .uk-tri line { stroke-opacity: 0.12; }
+
+/* ülker yıldızları: hücrenin ortasında yana yatmış küçük kare (imleçle aynı biçim) */
+#ulker-map .uk-star-cell { background: transparent; z-index: 2; }
+.uk-star-cell::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 36%;
+    height: 36%;
+    background: #9b9488;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.uk-star-cell .uk-tile-cap { color: #8a8378; }
+#ulker-map[data-stage="01"] .uk-star-cell { background: transparent; }
+[data-stage="01"] .uk-star-cell::before { background: var(--folio-indigo); transform: translate(-50%, -50%) rotate(45deg) scale(1.15); }
+[data-stage="01"] .uk-star-cell .uk-tile-cap { color: var(--folio-indigo); }
+.uk-key-given { width: 9px; height: 9px; background: #9b9488; transform: rotate(45deg); margin: 0 1px; }
+
+/* seçililer: siyah-beyazın üstünde mavi filtre (duotone), diğerlerinden ayrışsın */
+#ulker-map .uk-selected { background: #2865eb; }
+#ulker-map .uk-selected img { filter: grayscale(1) contrast(1.1) brightness(1.05); mix-blend-mode: multiply; opacity: 1; }
+#ulker-map .uk-selected:hover img, #ulker-map .uk-selected:focus-visible img { filter: none; mix-blend-mode: normal; }
+.uk-key-selected, #ulker-map:not([data-stage]) .uk-legend .uk-key-selected { background: linear-gradient(135deg, #8fb0f5, #1d4fc4); }
+/* yöntem adımları sırasında da seçililer mavi kalsın ama solsun */
+#ulker-map[data-stage]:not([data-stage="04"]) .uk-selected { background: #2865eb; }
+/* mavi filtre daha hafif: açık mavi zemin üstünde siyah-beyaz */
+#ulker-map .uk-selected, #ulker-map[data-stage]:not([data-stage="04"]) .uk-selected { background: #a9c2f7; }
+#ulker-map .uk-selected img { filter: grayscale(1) contrast(1.05) brightness(1.08); }
+
+/* ortak soru bağlantıları: hep görünür, soru yatay ve okunur */
+#ulker-map .uk-link path { opacity: 1; stroke: #2865eb; stroke-width: 1.2; stroke-opacity: 0.55; stroke-dasharray: 4 3; fill: none; }
+#ulker-map .uk-link circle { fill: #2865eb; opacity: 0.8; }
+#ulker-map.has-focus .uk-link:not(.is-lit) path, #ulker-map.has-focus .uk-link:not(.is-lit) circle { opacity: 0.12; }
+#ulker-map.has-focus .uk-link.is-lit path { opacity: 1; stroke-opacity: 1; stroke-width: 2; stroke-dasharray: none; }
+#ulker-map[data-stage] .uk-link, #ulker-map[data-stage] .uk-pair-layer { opacity: 0.1; }
+.uk-pair-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: opacity 0.25s ease; }
+.uk-pair-q {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: calc(var(--cell) * 1.7);
+    padding: 0.25em 0.45em;
+    background: #fff;
+    border: 1px solid rgba(40, 101, 235, 0.45);
+    font-family: var(--font-sans);
+    font-size: max(10px, calc(var(--cell) * 0.12));
+    line-height: 1.25;
+    text-align: center;
+    color: #1d4fc4;
+    pointer-events: auto;
+    cursor: default;
+    transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+#ulker-map.has-focus .uk-pair-q:not(.is-lit) { opacity: 0.15; }
+#ulker-map .uk-pair-q.is-lit { background: #2865eb; color: #fff; border-color: #2865eb; }
+.is-first .uk-pair-layer, .is-first .uk-lines-front { animation: uk-appear 0.8s ease both; animation-delay: 2.4s; }
+/* soru artık gridde bir hücre (2x1) */
+#ulker-map .uk-pair-q {
+    position: relative;
+    transform: none;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 calc(var(--cell) * 0.1);
+    z-index: 5;
+    font-size: max(10px, calc(var(--cell) * 0.125));
+}
+#ulker-map .uk-link path { stroke-opacity: 0.9; stroke-width: 1.4; }
+
+/* yöntem adımlarında (01-03) seçililer de diğerleri gibi gri: aşama geçişi okunsun. normal hâli değişmez */
+#ulker-map[data-stage]:not([data-stage="04"]) .uk-selected { background: var(--folio-wash); outline-color: transparent; }
+#ulker-map[data-stage]:not([data-stage="04"]) .uk-selected img { mix-blend-mode: normal; filter: grayscale(1) contrast(0.9) !important; opacity: 0.28 !important; }
+
+/* ortak sorular: kutu yok, soru yolun üstünde yazılı */
+#ulker-map .uk-link path { stroke-dasharray: none; stroke-opacity: 0.7; stroke-width: 1.3; }
+#ulker-map .uk-link text {
+    opacity: 1;
+    font-family: var(--font-sans);
+    text-anchor: middle;
+    fill: #1d4fc4;
+    stroke: #fff;
+    stroke-width: 0.05;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    transition: opacity 0.25s ease;
+}
+#ulker-map.has-focus .uk-link:not(.is-lit) text { opacity: 0.12; }
+#ulker-map.has-focus .uk-link.is-lit text { opacity: 1; font-weight: 600; }
+#ulker-map[data-stage] .uk-link text { opacity: 0; }
+#ulker-map:not(.has-focus):not([data-stage]) .uk-link path { opacity: 1; }
+
+/* 02 read the site: halkalar ve eksenler daha belirgin */
+.uk-st-listen ellipse, .uk-st-listen line { stroke: var(--folio-indigo); stroke-opacity: 1; stroke-width: 2.2; stroke-dasharray: 7 4; }
+.uk-st-listen ellipse:first-child { stroke-width: 2.6; }
+
+/* bağlantılar: normalde çok silik, soru yok. hover'da çizgi koyulaşır ve soru belirir */
+#ulker-map .uk-links .uk-link path { stroke: #2865eb; stroke-width: 1.2; stroke-opacity: 0.16; stroke-dasharray: none; opacity: 1; fill: none; }
+#ulker-map .uk-links .uk-link circle { fill: #2865eb; opacity: 0.2; }
+#ulker-map .uk-links text { display: none; }
+#ulker-map .uk-links-text path, #ulker-map .uk-links-text circle { display: none; }
+#ulker-map .uk-links-text text { opacity: 0; font-weight: 600; transition: opacity 0.2s ease; }
+#ulker-map.has-focus .uk-links .uk-link:not(.is-lit) path, #ulker-map.has-focus .uk-links .uk-link:not(.is-lit) circle { opacity: 0.4; }
+#ulker-map.has-focus .uk-links .uk-link.is-lit path { stroke-opacity: 1; stroke-width: 2; opacity: 1; }
+#ulker-map.has-focus .uk-links .uk-link.is-lit circle { opacity: 1; }
+#ulker-map.has-focus .uk-links-text .uk-link.is-lit text { opacity: 1; }
+#ulker-map[data-stage] .uk-links, #ulker-map[data-stage] .uk-links-text { opacity: 0; }
+
+#ulker-map.has-focus .uk-links-text .uk-link:not(.is-lit) text, #ulker-map:not(.has-focus) .uk-links-text text { opacity: 0; }
+
+/* köşeli kesikli bağlantılar; soru çentiğin yanında, yalnızca hover'da */
+#ulker-map .uk-links .uk-link path { stroke-dasharray: 5 4; }
+#ulker-map .uk-links .uk-link .uk-tick { opacity: 0; }
+#ulker-map .uk-links-text .uk-link .uk-tick { display: block; stroke: #2865eb; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; opacity: 0; }
+#ulker-map.has-focus .uk-links-text .uk-link.is-lit .uk-tick { opacity: 1; }
+#ulker-map.has-focus .uk-links .uk-link.is-lit path:not(.uk-tick) { stroke-dasharray: 6 4; }
+
+/* köşe ağaçları normalde gizli (boşluklarda kırık izler bırakıyordu); köşenin üstüne gelince görünür */
+#ulker-map .uk-kin line { opacity: 0; transition: opacity 0.25s ease; }
+#ulker-map.has-focus .uk-kin line.is-focus { opacity: 1; stroke-opacity: 1; }
+
+/* 03 imagine otherwise: yıldızlardan projelere açılan ışınlar, resimlerin üstünde */
+.uk-st-diverge line { stroke: var(--folio-indigo); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#ulker-map[data-stage="03"] .uk-st-diverge { opacity: 1; }
+#ulker-map[data-stage="03"] .uk-st-diverge line { animation: uk-ray-out 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--n) * 0.05s); }
+#ulker-map[data-stage="03"] .uk-star-cell { opacity: 1; }
+#ulker-map[data-stage="03"] .uk-star-cell::before { background: var(--folio-indigo); }
+@media (prefers-reduced-motion: reduce) { #ulker-map[data-stage="03"] .uk-st-diverge line { animation: none; stroke-dashoffset: 0; } }
+#ulker-map .uk-links .uk-tick { display: none; }
+
+/* proje hover'ında: yanan bağlantı ve sorusu kartın da üstünde görünsün */
+#ulker-map .uk-lines-front { z-index: 7; }
+#ulker-map .uk-links-text .uk-link path:not(.uk-tick) { display: block; fill: none; stroke: #2865eb; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; opacity: 0; }
+#ulker-map .uk-links-text .uk-link circle { display: block; fill: #2865eb; opacity: 0; }
+#ulker-map.has-focus .uk-links-text .uk-link.is-lit path:not(.uk-tick),
+#ulker-map.has-focus .uk-links-text .uk-link.is-lit circle { opacity: 1; }
+#ulker-map .uk-links-text text { stroke: #fff; stroke-width: 0.09; paint-order: stroke; stroke-linejoin: round; }
+
+/* soru artık çizginin üstünde değil: kartın ve projelerin dışında boş bir yerde, kılavuz çizgiyle bağlı */
+#ulker-map .uk-lines-front { z-index: 5; }
+#ulker-map .uk-links-text text { display: none; }
+.uk-qfloat {
+    position: absolute;
+    z-index: 8;
+    max-width: calc(var(--cell) * 2.2);
+    padding: 0.3em 0.55em;
+    background: #fff;
+    border: 1px solid #2865eb;
+    font-family: var(--font-sans);
+    font-size: max(11px, calc(var(--cell) * 0.13));
+    line-height: 1.3;
+    color: #1d4fc4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.uk-qfloat.is-on { opacity: 1; }
+.uk-qleader { opacity: 0; transition: opacity 0.18s ease; }
+.uk-qleader.is-on { opacity: 1; }
+.uk-qleader line { stroke: #2865eb; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.uk-qleader circle { fill: #2865eb; }
+#ulker-map[data-stage] .uk-qfloat, #ulker-map[data-stage] .uk-qleader { opacity: 0; }
+
+/* hover odağı: üstüne gelinen proje, eşi, bağlantıları ve üç köşe net; geri kalan geri çekilir */
+#ulker-map.has-focus .uk-tile:not(.is-focus) { opacity: 0.15; }
+#ulker-map.has-focus .uk-tile.is-focus { opacity: 1; z-index: 4; }
+#ulker-map.has-focus .uk-tile.is-focus img { filter: none !important; mix-blend-mode: normal; opacity: 1 !important; }
+#ulker-map.has-focus .uk-tile.is-focus:not(:hover) { outline: 2px solid #2865eb; outline-offset: -2px; }
+#ulker-map.has-focus .uk-star-cell { opacity: 0.25; }
+#ulker-map.has-focus .uk-given, #ulker-map.has-focus .uk-tri { opacity: 0.25; }
+#ulker-map.has-focus .uk-label { opacity: 1; border-color: var(--folio-indigo); }
+/* açılış animasyonu bittikten sonra opaklığı kilitlemesin (hover sönümlemesi çalışsın) */
+.is-first .uk-star-cell, .is-first .uk-tile, .is-first .uk-kin, .is-first .uk-open, .is-first .uk-lines-front { animation-fill-mode: backwards !important; }
+#ulker-map.has-focus .uk-links .uk-link:not(.is-lit) path { opacity: 0.25; }
+#ulker-map.has-focus .uk-links .uk-link:not(.is-lit) circle { opacity: 0; }
+
+/* hover'da kartın etrafından dolaşan bağlantı (önde, kartın da üstünde); eski sabit çizgi gizlenir */
+#ulker-map .uk-lines-front { z-index: 7; }
+.uk-qleader path { fill: none; stroke: #2865eb; stroke-width: 2; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+#ulker-map.has-route .uk-links .uk-link.is-lit path, #ulker-map.has-route .uk-links .uk-link.is-lit circle,
+#ulker-map.has-route .uk-links-text .uk-link.is-lit path, #ulker-map.has-route .uk-links-text .uk-link.is-lit circle { opacity: 0 !important; }
+.uk-qfloat { background: #fff; }
+
+/* 03 imagine otherwise: köşelerin projeleri yıldız gibi birbirine bağlanır, soru bağlantıları parlar */
+.uk-st-diverge circle { fill: var(--folio-indigo); opacity: 0; transition: opacity 0.3s ease 0.2s; }
+#ulker-map[data-stage="03"] .uk-st-diverge circle { opacity: 1; }
+#ulker-map[data-stage="03"] .uk-star-cell::before { background: #9b9488; }
+#ulker-map[data-stage="03"] .uk-star-cell { opacity: 0.35; }
+#ulker-map[data-stage="03"] .uk-links-text { opacity: 1; }
+#ulker-map[data-stage="03"] .uk-links-text .uk-link path:not(.uk-tick) {
+    opacity: 1; stroke: #2865eb; stroke-width: 2.4; stroke-dasharray: none;
+}
+#ulker-map[data-stage="03"] .uk-links-text .uk-link circle { opacity: 1; }
+#ulker-map[data-stage="03"] .uk-links-text .uk-link { opacity: 1 !important; }
+#ulker-map[data-stage="03"] .uk-links-text .uk-tick, #ulker-map[data-stage="03"] .uk-links-text text { opacity: 0 !important; }
+/* aşama hoverlarında üç köşe geri çekilir */
+#ulker-map[data-stage] .uk-label { opacity: 0.3 !important; border-color: var(--folio-line, #c9c4bb) !important; transition: opacity 0.25s ease; }
+
+/* performans: imagine otherwise'ta pahalı drop-shadow filtresi yok; parlama yerine kalın, düz çizgi */
+#ulker-map[data-stage="03"] .uk-links-text .uk-link path:not(.uk-tick) { filter: none !important; stroke-width: 3; stroke-linecap: round; }
+
+/* süreç adımlarının üstünde mavi ipucu */
+.uk-method-hint {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: max(0.6rem, calc(var(--cell) * 0.09));
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2865eb;
+}
+.is-small .uk-intro .uk-method-hint { display: block; font-size: 0.56rem; }
+.uk-qleader .uk-qconn { stroke: #2865eb; stroke-width: 1; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
