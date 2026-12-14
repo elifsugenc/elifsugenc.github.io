@@ -20,7 +20,7 @@ window.ARCHIVE_QUESTIONS = [
         id: "q-2026-12-04-01",
         date: "4 December 2026",
         time: "17:02",
-        question: "AI kullanabilmek bile neden politik ve sınıfsal? (Why is even being able to use AI political and class-based?)",
+        question: "Why is even being able to use AI political and class-based?",
         reflection: "",
         tags: ["ai", "daily-life"],
         relatedProject: null

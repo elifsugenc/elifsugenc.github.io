@@ -26,7 +26,7 @@
     const THEMES = {
         inquiry:    { name: 'Critical Inquiry',      q: 'Question what is given', projects: [] },
         context:    { name: 'Contextual Research',   q: 'Read the site and its people', projects: [] },
-        experiment: { name: 'Experimental Thinking', q: 'Test it with material and code', projects: [] },
+        experiment: { name: 'Experimental Thinking', q: 'Make it to find out', projects: [] },
         unseen:     { name: 'Open Questions',        q: 'From the archive', projects: [], open: 3, link: '#archive' }
     };
     const CORNER_KEYS = ['inquiry', 'context', 'experiment'];
@@ -64,7 +64,7 @@
         words: [10, 5, 4, 1],
         // yedi kız kardeş, gridde (kabaca gökyüzündeki dizilişleriyle)
         stars: {
-            sterope: [4, 1], taygeta: [6, 1], maia: [5, 3], celaeno: [7, 3], alcyone: [3, 4], merope: [5, 5], electra: [7, 5]
+            sterope: [4, 1], taygeta: [6, 1], maia: [5, 3], celaeno: [7, 3], alcyone: [3, 4], merope: [5, 6], electra: [7, 5]
         },
         // köşe hücreleri (2 hücre genişlik): tepe, sol alt, sağ alt
         corners: { inquiry: [4, 0, 2, 1], context: [0, 7, 2, 1], experiment: [8, 7, 2, 1] },
@@ -210,7 +210,7 @@
             <header class="uk-cell uk-intro" style="${place(L.intro)}">
                 <span class="uk-kicker">M45 &middot; &Uuml;lker (the Pleiades)</span>
                 <h1 class="uk-title">&Uuml;lker shows a few stars at first glance. Look longer and hundreds appear.</h1>
-                <p class="uk-lead">The grey diamonds are the visible stars, the given: briefs, data, what everyone assumes. The squares are my projects, unseen stars of the same cluster, each placed by how close it sits to three ways of working.</p>
+                <p class="uk-lead">Diamonds are the given: briefs, data, assumptions. Squares are my projects, the unseen stars. Each draws on all three ways of working; its place shows the balance.</p>
                 ${L.isDesktop ? '<span class="uk-method-hint" aria-hidden="true">Hover the steps below to see &darr;</span>' : ''}
             </header>`);
 
@@ -310,7 +310,9 @@
         const minX = Math.min(...sv.map(p => p[0])), maxX = Math.max(...sv.map(p => p[0]));
         const minY = Math.min(...sv.map(p => p[1])), maxY = Math.max(...sv.map(p => p[1]));
         const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-        const rx = (maxX - minX) / 2 + 0.9, ry = (maxY - minY) / 2 + 0.9;
+        // tam daire: merkezden en uzak yıldıza göre, elmasların dışından geçsin
+        const rr = Math.max(...sv.map(([x, y]) => Math.hypot(x - cx, y - cy))) + 0.75;
+        const rx = rr, ry = rr;
         // her disiplin kümesi kendi içinde çizgiyle bağlanır, sonra en yakın verilene tek bir çizgiyle tutunur:
         // projeler ayrı bir halka değil, aynı yıldız kümesinin devamı
         const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
@@ -338,6 +340,20 @@
             const k = Math.min(w / 2 / (Math.abs(dx) || 1e-6), h / 2 / (Math.abs(dy) || 1e-6), 1);
             return [mx + dx * k, my + dy * k];
         };
+        // her proje üç köşeye de bağlı: hover'da projeden üç köşeye çizgi, kalınlığı o köşeyle ilişkinin ağırlığı
+        const pulls = Object.entries(tileAt).map(([pid, R]) => {
+            const w = (PROJECTS[pid] && PROJECTS[pid].w) || [1 / 3, 1 / 3, 1 / 3];
+            const sum = w.reduce((a, b) => a + b, 0) || 1;
+            const lines = CORNER_KEYS.map((k, i) => {
+                const C = labelAt[k];
+                if (!C) return '';
+                const [cx, cy] = ctr(C), [px, py] = ctr(R);
+                const [x1, y1] = edgePoint(R, cx, cy), [x2, y2] = edgePoint(C, px, py);
+                const wt = w[i] / sum;
+                return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="--wt:${wt.toFixed(3)}" />`;
+            }).join('');
+            return `<g class="uk-pull" data-p="${pid}">${lines}</g>`;
+        }).join('');
         // ortak soru bağlantıları: hep görünür. her soru, iki projenin ortasına en yakın boş 2x1 hücreye oturur
         // (gridde, hiçbir şeyin üstüne binmeden); çizgi projeden soruya, sorudan öbür projeye gider.
         const pairLabels = [];
@@ -398,6 +414,7 @@
                     <g class="uk-tri">${tri}</g>
                     <g class="uk-given">${givenLines}</g>
                     <g class="uk-kin">${kin}${reach}</g>
+                    <g class="uk-pulls">${pulls}</g>
                 </svg>
                 <svg class="uk-lines uk-lines-front" viewBox="0 0 ${L.cols} ${L.rows}" preserveAspectRatio="none" aria-hidden="true">
                     <g class="uk-st uk-st-diverge">${rays}</g>
@@ -459,6 +476,7 @@
             mount.querySelectorAll('[data-theme]').forEach(el => {
                 el.classList.toggle('is-focus', !!id && el.getAttribute('data-uk-project') === id);
             });
+            mount.querySelectorAll('.uk-pull').forEach(g => g.classList.toggle('is-on', !!id && g.dataset.p === id));
         }
         mount.querySelectorAll('.uk-tile[data-uk-project]').forEach(el => {
             const id = el.getAttribute('data-uk-project');

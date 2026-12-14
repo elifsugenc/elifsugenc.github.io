@@ -3421,3 +3421,14 @@ body.project-detail-body > .project-page-container {
 #cursor-wrapper.cursor-spatial #custom-cursor#custom-cursor::after {
     transform: translateY(-1px) rotate(-45deg) !important;
 }
+
+/* grup projelerinde benim adım öne çıksın: diğer isimler ince ve soluk */
+.editorial-meta-col .meta-value.author-list {
+    font-weight: 400 !important;
+    color: var(--folio-ink-soft) !important;
+}
+
+.editorial-meta-col .meta-value.author-list strong {
+    font-weight: 800 !important;
+    color: var(--folio-ink) !important;
+}

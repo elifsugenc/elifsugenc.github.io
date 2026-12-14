@@ -528,7 +528,7 @@
         const el = createIndicator();
         el.innerHTML = `
             <span class="wwh-live-dot" aria-hidden="true"></span>
-            <span class="wwh-live-tag">RESEARCH DEMO</span>
+            <span class="wwh-live-tag">ONGOING RESEARCH</span>
             <span class="wwh-live-sep">&bull;</span>
             <span class="wwh-live-label" id="wwh-live-count">recording.000</span>
             <button type="button" class="wwh-finish-btn" id="wwh-finish-btn" title="Complete drawing and permanently save to archive">FINISH &amp; SAVE &check;</button>
@@ -613,8 +613,8 @@
         circle.type = 'button';
         circle.id = 'wwh-reopen-circle';
         circle.className = 'wwh-reopen-circle';
-        circle.setAttribute('aria-label', 'YOU WERE HERE.: Reopen Attention Economy research demo prompt');
-        circle.setAttribute('title', 'YOU WERE HERE. // Live Attention Economy Research Demo');
+        circle.setAttribute('aria-label', 'YOU WERE HERE.: Reopen Attention Economy ongoing research prompt');
+        circle.setAttribute('title', 'YOU WERE HERE. // Ongoing Attention Economy Research');
         circle.innerHTML = `
             <span class="wwh-circle-dot" aria-hidden="true"></span>
             <span class="wwh-circle-text">you are<br>here.</span>
@@ -822,18 +822,24 @@
             ctx.stroke();
         }
 
-        // 3. tık işaretleri
-        ctx.strokeStyle = '#2563eb';
-        ctx.lineWidth = Math.max(1, 1.8 * scaleX);
+        // 3. tık işaretleri: ortak çizimdeki gibi kırmızı artı, çizginin üstünde seçilsin diye beyaz konturlu
+        const clickR = Math.max(4, 11 * scaleX);
+        const clickW = Math.max(1.6, 2.6 * scaleX);
+        const crossPath = (x, y) => {
+            ctx.beginPath();
+            ctx.moveTo(x - clickR, y); ctx.lineTo(x + clickR, y);
+            ctx.moveTo(x, y - clickR); ctx.lineTo(x, y + clickR);
+        };
+        ctx.lineCap = 'round';
         (traceData.clicks || []).forEach(c => {
             const cx = Number(c.x), cy = Number(c.y);
             if (isNaN(cx) || isNaN(cy)) return;
-            const radius = 6 * scaleX;
-            ctx.beginPath();
-            for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-                ctx.moveTo(cx * scaleX, cy * scaleY);
-                ctx.lineTo(cx * scaleX + Math.cos(angle) * radius, cy * scaleY + Math.sin(angle) * radius);
-            }
+            crossPath(cx * scaleX, cy * scaleY);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.lineWidth = clickW + Math.max(2, 3 * scaleX);
+            ctx.stroke();
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = clickW;
             ctx.stroke();
         });
 

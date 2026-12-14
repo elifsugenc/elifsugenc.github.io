@@ -814,3 +814,32 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 }
 .is-small .uk-intro .uk-method-hint { display: block; font-size: 0.56rem; }
 .uk-qleader .uk-qconn { stroke: #2865eb; stroke-width: 1; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
+
+/* proje hover'ı: projeden üç köşeye çizgi; kalınlık ve koyuluk o köşenin ağırlığı */
+.uk-pull line {
+    stroke: #2865eb;
+    stroke-width: calc(0.6px + var(--wt) * 4.5px);
+    stroke-opacity: calc(0.3 + var(--wt) * 0.7);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.uk-pull { opacity: 0; transition: opacity 0.2s ease; }
+.uk-pull.is-on { opacity: 1; }
+#ulker-map[data-stage] .uk-pull { opacity: 0; }
+
+/* reveal the unseen tıklanabilir: çok hafif ton farkı ve köşede küçük ok */
+.uk-method-cell[data-stage="04"] { background: #f7f8fd; }
+.uk-method-cell[data-stage="04"]::after {
+    content: "\2197";
+    position: absolute;
+    top: calc(var(--cell) * 0.07);
+    right: calc(var(--cell) * 0.09);
+    font-family: var(--font-mono);
+    font-size: max(0.6rem, calc(var(--cell) * 0.1));
+    line-height: 1;
+    color: var(--folio-indigo);
+    opacity: 0.45;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+.uk-method-cell[data-stage="04"]:hover::after,
+.uk-method-cell[data-stage="04"]:focus-visible::after { color: #fff; opacity: 0.9; }
