@@ -58,10 +58,9 @@
         cols: 14,
         rows: 8,
         sky: 10,
-        intro: [10, 0, 4, 3],
-        method: [[10, 3], [11, 3], [12, 3], [13, 3]],
-        legend: [10, 4, 4, 1],
-        words: [10, 5, 4, 1],
+        intro: [10, 5, 4, 3],
+        method: [[10, 4], [11, 4], [12, 4], [13, 4]],
+        aboutPhoto: [10, 0], aboutHead: [11, 0, 3, 1], about: [10, 1, 4, 3],
         // yedi kız kardeş, gridde (kabaca gökyüzündeki dizilişleriyle)
         stars: {
             sterope: [4, 1], taygeta: [6, 1], maia: [5, 3], celaeno: [7, 3], alcyone: [3, 4], merope: [5, 6], electra: [7, 5]
@@ -115,7 +114,7 @@
         const mvS = (a) => a ? [a[0] + zx, a[1] + oy].concat(a.slice(2)) : a;
         const L = {
             cols, rows, isDesktop: true,
-            intro: mvR(base.intro), method: base.method.map(mvR), legend: mvR(base.legend), words: mvR(base.words),
+            intro: mvR(base.intro), method: base.method.map(mvR), aboutPhoto: mvR(base.aboutPhoto), aboutHead: mvR(base.aboutHead), about: mvR(base.about),
             stars: {}, clusters: {}
         };
         Object.entries(base.stars).forEach(([n, a]) => { L.stars[n] = mvS(a); });
@@ -133,9 +132,15 @@
     function buildCompactLayout(cols) {
         let row = 0;
         const introRows = cols >= 6 ? 2 : 3;
-        const L = { cols, intro: [0, row, cols, introRows], clusters: {} };
+        const L = { cols, clusters: {} };
+        // isim + portre en üstte
+        L.aboutPhoto = [0, row];
+        L.aboutHead = [1, row, cols - 1, 1];
+        row += 1;
+        L.about = [0, row, cols, cols >= 6 ? 2 : 3];
+        row += L.about[3];
+        L.intro = [0, row, cols, introRows];
         row += introRows;
-        L.legend = [0, row, cols, 1]; row += 1;
         L.method = [[0, row], [1, row], [2, row], [3, row]]; row += 1;
         // küçük ülker: yedi gri kare, 4x4 hücrede
         const small = { sterope: [1, 0], taygeta: [3, 0], maia: [2, 1], alcyone: [0, 2], celaeno: [3, 2], merope: [1, 3], electra: [3, 3] };
@@ -211,24 +216,29 @@
                 <span class="uk-kicker">M45 &middot; &Uuml;lker (the Pleiades)</span>
                 <h1 class="uk-title">&Uuml;lker shows a few stars at first glance. Look longer and hundreds appear.</h1>
                 <p class="uk-lead">Diamonds are the given: briefs, data, assumptions. Squares are my projects, the unseen stars. Each draws on all three ways of working; its place shows the balance.</p>
-                ${L.isDesktop ? '<span class="uk-method-hint" aria-hidden="true">Hover the steps below to see &darr;</span>' : ''}
             </header>`);
 
-        // lejant + seçili/tümü
-        const sel = mount.dataset.view === 'selected';
+        // kısa tanıtım: ayrı about sayfası yok, cv linkle iner. portre tek karede, not hep aynı duruşta
         blocks.push(`
-            <div class="uk-cell uk-legend-cell" style="${place(L.legend)}">
-                <div class="uk-legend">
-                    <span><i class="uk-key uk-key-given"></i>The given</span>
-                    <span><i class="uk-key uk-key-other"></i>Project</span>
-                    <span><i class="uk-key uk-key-selected"></i>Selected</span>
-                    <span><i class="uk-key uk-key-open"></i>Not yet seen</span>
-                </div>
-                <div class="uk-view-switch" role="group" aria-label="Show">
-                    <button type="button" class="${sel ? '' : 'is-active'}" data-uk-view="all" data-cursor="dot">All work</button>
-                    <button type="button" class="${sel ? 'is-active' : ''}" data-uk-view="selected" data-cursor="dot">Selected</button>
-                </div>
-            </div>`);
+            <div class="uk-cell uk-about-photo" style="${place(L.aboutPhoto)}">
+                <img class="uk-about-portrait" src="./assets/about-portrait.jpg?v=20261201" alt="Elifsu Gen&ccedil; with a cat" width="640" height="640">
+                <img class="uk-about-note" src="./assets/i-like-cats.png?v=20261202" alt="i like cats!" width="950" height="254">
+            </div>
+            <div class="uk-cell uk-about-head" style="${place(L.aboutHead)}">
+                <h2 class="uk-about-name"><img class="uk-about-logo" src="./assets/logo-blue.gif" alt="" width="28" height="28" decoding="async"><span>elifsu genc<span class="uk-about-dot">.</span></span></h2>
+                <p class="uk-about-role">Critical Designer</p>
+            </div>
+            <section class="uk-cell uk-about" style="${place(L.about)}" aria-label="About">
+                <nav class="uk-about-links" aria-label="Profile links">
+                    <a href="./assets/Elifsu_Genc_CV.pdf?v=20261214" target="_blank" rel="noopener" data-cursor="dot">CV</a>
+                    <a href="mailto:elifsugenc44@gmail.com" data-cursor="dot">Email</a>
+                    <a href="https://www.linkedin.com/in/elifsugenc" target="_blank" rel="noopener noreferrer" data-cursor="dot">LinkedIn</a>
+                    <a href="https://github.com/elifsugenc" target="_blank" rel="noopener noreferrer" data-cursor="dot">GitHub</a>
+                </nav>
+                <p class="uk-about-bio">I&rsquo;m an interior architecture and architecture student (double major) at MEF University. My practice begins with overlooked experiences and the questions they raise about everyday life: whose perspectives a brief centers, and what it leaves unspoken.</p>
+                <p class="uk-about-bio">Through research, space, material and interactive media, I turn these questions into experiences that make hidden conditions perceptible.</p>
+                ${L.isDesktop ? '<span class="uk-method-hint" aria-hidden="true">Hover the steps below to see &darr;</span>' : ''}
+            </section>`);
 
         // yöntem: her adım bir hücre
         if (L.methodHead) {
@@ -369,7 +379,7 @@
         // çevredeki boşluklara birkaç açık soru daha (arşive gider): sabit tohumla, her yüklemede aynı yerde.
         // hiçbir şeye yapışmaz, kenardaki boş halkaya ve sağ sütuna girmez.
         if (L.isDesktop) {
-            L.method.forEach(mark); [L.intro, L.legend, L.words].forEach(r => r && mark(r));
+            L.method.forEach(mark); [L.intro, L.aboutPhoto, L.aboutHead, L.about].forEach(r => r && mark(r));
             const near = (x, y) => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => busy.has((x + i) + ',' + (y + j)));
             let seed = 45;
             const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -513,13 +523,6 @@
                 cellEl.addEventListener('click', open);
                 cellEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
             }
-        });
-
-        mount.querySelectorAll('[data-uk-view]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                mount.dataset.view = btn.getAttribute('data-uk-view');
-                mount.querySelectorAll('[data-uk-view]').forEach(b => b.classList.toggle('is-active', b === btn));
-            });
         });
 
         mount.querySelectorAll('[data-uk-goto], a[href="#archive"]').forEach(a => {

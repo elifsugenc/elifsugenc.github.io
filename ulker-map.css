@@ -843,3 +843,96 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 }
 .uk-method-cell[data-stage="04"]:hover::after,
 .uk-method-cell[data-stage="04"]:focus-visible::after { color: #fff; opacity: 0.9; }
+
+/* --- kısa tanıtım (eski about sayfası), sağ sütunda yöntemin altında --- */
+.uk-about {
+    padding: calc(var(--cell) * 0.26) calc(var(--cell) * 0.24) calc(var(--cell) * 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.uk-about-name {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(var(--cell) * 0.28);
+    line-height: 1.05;
+    color: var(--folio-ink);
+    margin: 0 0 calc(var(--cell) * 0.06);
+}
+.uk-about-role {
+    font-family: var(--font-mono);
+    font-size: max(0.56rem, calc(var(--cell) * 0.082));
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--folio-muted);
+    margin: 0;
+}
+.uk-about-bio {
+    font-family: var(--font-sans);
+    font-size: max(0.7rem, calc(var(--cell) * 0.13));
+    line-height: 1.5;
+    color: var(--folio-ink-soft);
+    margin: 0 0 calc(var(--cell) * 0.18);
+}
+.uk-about-links { display: flex; flex-wrap: wrap; gap: 6px calc(var(--cell) * 0.2); margin-top: auto; }
+.uk-about-links a {
+    font-family: var(--font-mono);
+    font-size: max(0.62rem, calc(var(--cell) * 0.095));
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--folio-indigo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+.uk-about-links a:hover { color: var(--folio-ink); }
+.is-compact .uk-about { padding: 20px; }
+.is-compact .uk-about-name { font-size: 1.6rem; }
+.is-compact .uk-about-links { margin-top: 0; }
+
+/* portre: tek hücre, el yazısı not eski about'taki gibi alt kenarı taşarak, hafif eğik */
+.uk-about-photo { overflow: visible; z-index: 4; padding: 0; }
+.uk-about-portrait { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uk-about-note {
+    position: absolute;
+    left: -1%;
+    bottom: -14%;
+    width: 112%;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    transform: rotate(-3deg);
+    transform-origin: left bottom;
+}
+.uk-about-head {
+    padding: 0 calc(var(--cell) * 0.24);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.is-compact .uk-about-head { padding: 0 20px; }
+.is-compact .uk-about { padding-top: 24px; }
+
+/* isim eski üst çubuktaki gibi: logo + küçük harf, mavi nokta */
+#ulker-map .uk-about-name {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--cell) * 0.1);
+    text-transform: none;
+    letter-spacing: -0.015em;
+    font-size: calc(var(--cell) * 0.24);
+}
+.uk-about-logo { width: calc(var(--cell) * 0.34); height: auto; flex: 0 0 auto; }
+.uk-about-dot { color: var(--folio-indigo); }
+.is-compact .uk-about-name { font-size: 1.45rem !important; }
+.is-compact .uk-about-logo { width: 30px; }
+
+/* about: linkler üstte, bio altında, adım ipucu en altta (adımların hemen üstü) */
+#ulker-map .uk-about-links { margin-top: 0; margin-bottom: calc(var(--cell) * 0.16); }
+#ulker-map .uk-about-bio { margin-bottom: calc(var(--cell) * 0.1); }
+.is-small .uk-about .uk-method-hint { display: block; font-size: 0.56rem; }
+/* iki paragraf bio laptopta da sığsın */
+#ulker-map .uk-about-bio + .uk-about-bio { margin-top: 0; }
+.is-small .uk-about-bio { font-size: 0.66rem !important; line-height: 1.42; }
+#ulker-map.is-small .uk-about-bio { margin-bottom: 5px; }
+#ulker-map.is-small .uk-about-links { margin-bottom: 8px; }

@@ -1746,7 +1746,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function switchTab(targetTabId, updateHash = true, isBack = false) {
         // all projects artık ana sayfadaki ülker haritasında, eski linkler oraya gitsin
         // methodology de artık ana sayfada (yöntem hücreleri)
-        if (targetTabId === 'constellation' || targetTabId === 'projects' || targetTabId === 'design-approach') {
+        if (targetTabId === 'constellation' || targetTabId === 'projects' || targetTabId === 'design-approach' || targetTabId === 'about') {
             targetTabId = 'main';
         }
 

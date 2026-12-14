@@ -1778,3 +1778,53 @@ body,
     .merope-modal-card.merope-simple { padding: 1.5rem 1.5rem 2rem; }
     .merope-simple .merope-constellation-mark { float: none; width: 240px; max-width: 85%; margin: 0; }
 }
+
+
+/* about: kısa ve sade, cv linkle iner */
+.about-simple {
+    display: flex;
+    align-items: flex-start;
+    gap: 56px;
+    max-width: 860px;
+    margin: 72px auto 96px;
+}
+.about-simple-text { flex: 1 1 auto; min-width: 0; }
+.about-simple-name {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    line-height: 1.05;
+    color: var(--folio-ink);
+    margin: 0 0 8px;
+}
+.about-simple-role {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--folio-muted);
+    margin: 0 0 28px;
+}
+.about-simple-bio {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--folio-ink);
+    margin: 0 0 28px;
+    max-width: 36em;
+}
+.about-simple-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.about-simple-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--folio-indigo);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+.about-simple-links a:hover { color: var(--folio-ink); }
+@media (max-width: 760px) {
+    .about-simple { flex-direction: column; gap: 40px; margin: 40px auto 64px; padding: 0 20px; }
+    .about-simple-bio { font-size: 1.08rem; }
+}
