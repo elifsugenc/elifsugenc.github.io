@@ -1077,3 +1077,8 @@ body.project-detail-body {
         padding: 24px 20px;
     }
 }
+
+/* patio renkleri: dört küçük fotoğraf */
+.visual-plate-grid.four-col { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.visual-plate-grid.four-col .caption-hint { display: none; }
+@media (max-width: 900px) { .visual-plate-grid.four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

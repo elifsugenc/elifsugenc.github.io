@@ -936,3 +936,12 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 .is-small .uk-about-bio { font-size: 0.66rem !important; line-height: 1.42; }
 #ulker-map.is-small .uk-about-bio { margin-bottom: 5px; }
 #ulker-map.is-small .uk-about-links { margin-bottom: 8px; }
+/* 04 reveal the unseen: seçililer de diğer projelerle birebir aynı parlar (sadece bu adımda) */
+#ulker-map[data-stage="04"] .uk-selected {
+    background: var(--folio-wash);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(40, 101, 235, 0.9), 0 0 26px 4px rgba(40, 101, 235, 0.45);
+    z-index: 4;
+}
+#ulker-map[data-stage="04"] .uk-selected img { mix-blend-mode: normal; }
+#ulker-map[data-stage="04"] .uk-selected .uk-tile-cap { display: block; }
