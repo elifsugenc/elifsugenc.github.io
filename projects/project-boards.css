@@ -32,7 +32,7 @@
     position: absolute;
     left: 10px;
     top: 9px;
-    font-family: 'IBM Plex Mono', 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.62rem;
     letter-spacing: 0.14em;
     color: rgba(25, 29, 35, 0.5);
@@ -436,3 +436,36 @@ html.pb-locked { overflow: hidden; }
 .pb-leaf--left .pb-face--front::after { background: linear-gradient(270deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
 .pb-leaf--left .pb-face--back::after { background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%); }
 .pb-leaf.is-turning .pb-face::after { opacity: 1; }
+
+/* sayfanın içinde tıklayınca açılan paftalar */
+html body img[data-board] { cursor: zoom-in !important; }
+img[data-board]:focus-visible { outline: 2px solid #b4654a; outline-offset: 4px; }
+
+/* başka sayfayı açan kartlar */
+.pb-rail .pb-card.is-link { cursor: pointer; }
+.pb-card.is-link::after, .pb-fan-card.is-link::after {
+    content: '\2197';
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    color: #191d23;
+    font: 500 0.8rem/22px 'IBM Plex Mono', monospace;
+    text-align: center;
+}
+/* masaüstünde bu kartlar yanda duruyor, üstteki düğmeler gerekmiyor */
+html[data-pb-mode="rails"] .em-page-links { display: none !important; }
+
+/* kartın üstündeki başlık */
+.pb-heading {
+    margin: 0 0 10px;
+    font: 500 0.66rem/1.5 'IBM Plex Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: rgba(25, 29, 35, 0.72);
+}
+.pb-fan-item { flex: 0 0 38vw; max-width: 180px; scroll-snap-align: start; }
+.pb-fan-item .pb-heading { padding: 6px 8px; margin-bottom: 8px; background: #fbfaf7; }

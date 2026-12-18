@@ -10,7 +10,7 @@ html {
     --text-muted: #52525b; /* sıcak grafit */
     --accent-color: #1a365d; /* prusya mimari mürekkebi */
     --accent-glow: rgba(26, 54, 93, 0.14);
-    --font-primary: 'Space Grotesk', sans-serif;
+    --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --nav-height: 52px;
     --constellation-scale: 0.90;
 }
@@ -123,7 +123,7 @@ html {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif) !important;
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
     font-size: 28px !important;
     font-weight: 700 !important;
     color: #ffffff !important;
@@ -486,7 +486,7 @@ a:hover {
 }
 
 .hq-title {
-    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 1.85rem;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -496,7 +496,7 @@ a:hover {
 }
 
 .hq-lead {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.92rem;
     color: #475569;
     max-width: 580px;
@@ -693,7 +693,7 @@ a:hover {
     width: max-content;
     max-width: calc(100% - 48px);
     text-align: center;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.84rem;
     font-weight: 500;
     font-style: italic;
@@ -913,7 +913,7 @@ a:hover {
 }
 
 .cs-project-name {
-    font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1012,7 +1012,7 @@ a:hover {
 }
 
 .csp-title {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 1.05rem;
     font-weight: 700;
     color: #ffffff;
@@ -1637,7 +1637,7 @@ a:hover {
 }
 
 .merope-title {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 1.6rem;
     font-weight: 700;
     color: #0f172a;
@@ -1646,7 +1646,7 @@ a:hover {
 }
 
 .merope-lead-quote {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.95rem;
     font-weight: 400;
     font-style: italic;
@@ -1693,7 +1693,7 @@ a:hover {
 }
 
 .merope-sec-title {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.84rem;
     font-weight: 700;
     color: #0f172a;
@@ -1703,7 +1703,7 @@ a:hover {
 }
 
 .merope-sec-text {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.84rem;
     line-height: 1.6;
     color: #334155;
@@ -2031,7 +2031,7 @@ a:hover {
 }
 
 .hq-card-title {
-    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -2053,7 +2053,7 @@ a:hover {
 }
 
 .hq-card-question {
-    font-family: 'Space Grotesk', serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.95rem;
     font-style: italic;
     font-weight: 500;
@@ -2065,7 +2065,7 @@ a:hover {
 }
 
 .hq-card-desc {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.84rem;
     color: #475569;
     line-height: 1.5;
@@ -2142,7 +2142,7 @@ a:hover {
 }
 
 .hq-inquiry-text {
-    font-family: 'Space Grotesk', serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.95rem;
     font-style: italic;
     color: #0f172a;
@@ -2418,7 +2418,7 @@ a:hover {
     background-color: rgba(37, 99, 235, 0.06);
 }
 .m-cell-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -2438,7 +2438,7 @@ a:hover {
     display: none !important;
 }
 #matrix-project-name {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 1.45rem;
     font-weight: 500;
     letter-spacing: 0.05em;
@@ -2822,7 +2822,7 @@ bakayım, axis-y'de top 0, bottom 0 var. yani %100 yükseklik. */
     padding: 0;
 }
 #projects-wrapper[data-view="map"] .card-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.85rem;
     letter-spacing: 0.05em;
     opacity: 0.8;
@@ -2885,7 +2885,7 @@ bakayım, axis-y'de top 0, bottom 0 var. yani %100 yükseklik. */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: clamp(2.4rem, 6.4vw, 5.4rem);
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -4458,7 +4458,7 @@ bakayım, axis-y'de top 0, bottom 0 var. yani %100 yükseklik. */
     letter-spacing: 0.1em;
 }
 .modal-title {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -4576,7 +4576,7 @@ bakayım, axis-y'de top 0, bottom 0 var. yani %100 yükseklik. */
     animation: wwhPulseDot 1.8s infinite ease-in-out;
 }
 .modal-question {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 3rem;
     font-weight: 600;
     line-height: 1.15;
@@ -5003,7 +5003,7 @@ body {
     cursor: pointer;
 }
 .nav-brand-name {
-    font-family: var(--font-primary, 'Space Grotesk', system-ui, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.96rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -5039,7 +5039,7 @@ body {
     border-bottom: none !important;
     background-color: #dce5ed !important;
     color: rgba(15, 23, 42, 0.65) !important;
-    font-family: var(--font-primary, 'Space Grotesk', system-ui, sans-serif) !important;
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
     font-size: 0.70rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.07em !important;
@@ -5491,7 +5491,7 @@ body {
     pointer-events: all;
 }
 .c-axis-label {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.74rem;
     font-weight: 700;
     fill: rgba(26, 54, 93, 0.52);
@@ -5548,7 +5548,7 @@ body {
     transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease, transform 0.3s ease;
 }
 .c-corner-text {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.58rem;
     font-weight: 700;
     color: #e2e8f0;
@@ -5901,7 +5901,7 @@ body {
     transform: translate(-50%, -50%) scale(1);
 }
 .theme-badge-line {
-    font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.64rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -6651,7 +6651,7 @@ body {
     flex-shrink: 0;
 }
 .card-question-text {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.3;
@@ -7216,7 +7216,7 @@ body {
 }
 
 .mpc-question {
-    font-family: 'Space Grotesk', serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-style: italic;
     font-size: 0.98rem;
     line-height: 1.45;
@@ -7603,7 +7603,7 @@ body {
 }
 
 .m-lens-quote {
-    font-family: 'Space Grotesk', serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-style: italic;
     font-size: 1.05rem;
     line-height: 1.45;
@@ -7821,7 +7821,7 @@ body {
 }
 
 .wwh-consent-title {
-    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 1.12rem;
     font-weight: 800;
     color: #0f172a;
@@ -7831,7 +7831,7 @@ body {
 }
 
 .wwh-consent-desc {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.84rem;
     color: #475569;
     line-height: 1.45;
@@ -8122,7 +8122,7 @@ body {
 }
 
 .wwh-circle-text {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.15;
@@ -8338,7 +8338,7 @@ body {
   background: rgba(37, 99, 235, 0.85);
   border: 1px solid rgba(219, 234, 254, 0.6);
   color: #ffffff;
-  font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+  font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .08em;
@@ -8785,7 +8785,7 @@ body {
 
 #tab-main .pleiades-observatory-stage[data-state="constellation"] .relation-theme-badge .theme-badge-line {
   color: #1d4ed8 !important;
-  font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif) !important;
+  font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
   font-size: 0.64rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
@@ -9370,7 +9370,7 @@ body {
     background: #ffffff;
     border: 1px solid #d4d4ce;
     border-radius: 2px;
-    font-family: var(--font-primary, 'Space Grotesk', system-ui, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.88rem;
     color: #111111;
     box-sizing: border-box;
@@ -9711,7 +9711,7 @@ body {
 }
 
 .archive-entry-question {
-    font-family: var(--font-primary, 'Space Grotesk', system-ui, sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.98rem;
     font-weight: 500;
     color: #0f172a;
@@ -10564,7 +10564,7 @@ body {
 /* takımyıldız modunda (sol üst): logonun altında "elifsu genc." göster */
 .pleiades-observatory-stage[data-state="constellation"] .brand-name-text {
     display: block !important;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.05em;
@@ -11069,7 +11069,7 @@ iframe,
 }
 
 .arch-pill-text {
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     font-weight: 600;
     fill: #111111;
@@ -11078,7 +11078,7 @@ iframe,
 }
 
 .arch-pill-arrow {
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     font-weight: 700;
     fill: #1a365d;
@@ -11107,7 +11107,7 @@ iframe,
 .arch-mobile-scroll-hint {
     display: none;
     text-align: center;
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -11169,7 +11169,7 @@ iframe,
 }
 
 .arch-col-num {
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.9rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -11186,7 +11186,7 @@ iframe,
 }
 
 .arch-col-subtitle {
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.74rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -11213,7 +11213,7 @@ iframe,
 }
 
 .arch-proj-label {
-    font-family: 'Space Grotesk', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -11408,7 +11408,7 @@ iframe,
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 24px !important;
     padding: 8px 22px !important;
-    font-family: var(--font-mono, 'Space Grotesk', monospace) !important;
+    font-family: var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace) !important;
     font-size: 0.84rem !important;
     line-height: 1.45 !important;
     color: #f8fafc !important;
@@ -11669,7 +11669,7 @@ img, picture, figure, canvas, svg,
 
 .matrix-svg-text {
     fill: #ffffff;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.09em;
@@ -11747,7 +11747,7 @@ img, picture, figure, canvas, svg,
     border: 1px solid #111111;
     padding: 0.5rem 1.05rem;
     border-radius: 2px;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.70rem;
     font-weight: 600;
     letter-spacing: 0.07em;
@@ -11767,7 +11767,7 @@ img, picture, figure, canvas, svg,
     color: #111111;
     padding: 0.48rem 0.9rem;
     border-radius: 2px;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.70rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -12041,7 +12041,7 @@ img, picture, figure, canvas, svg,
     border: 1px solid #d4d4ce;
     border-radius: 2px;
     padding: 0.44rem 0.9rem;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -12074,7 +12074,7 @@ img, picture, figure, canvas, svg,
     color: #52525b;
     padding: 0.35rem 0.8rem;
     border-radius: 2px;
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.71rem;
     font-weight: 500;
     letter-spacing: 0.03em;
@@ -12199,7 +12199,7 @@ img, picture, figure, canvas, svg,
 }
 
 .sq-celestial-star-name {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -12208,7 +12208,7 @@ img, picture, figure, canvas, svg,
 }
 
 .sq-celestial-star-spec {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 0.56rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -12217,7 +12217,7 @@ img, picture, figure, canvas, svg,
 
 /* grid üstünde silik çizim filigranı yazısı */
 .matrix-arch-blueprint-text {
-    font-family: var(--font-primary, 'Space Grotesk', sans-serif);
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     font-size: 7.5px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -12234,15 +12234,15 @@ img, picture, figure, canvas, svg,
 .arch-research-framework { background: transparent; border: 0; padding: 0; overflow-x: auto; }
 .arch-main-diagram-svg { min-width: 0; }
 .arch-step-card { fill: #fffefa; stroke: #e4dfd6; stroke-width: 1; transition: fill .22s ease, stroke .22s ease, transform .22s ease; }
-.arch-step-index { fill: #d07660; font: 600 11px 'Space Grotesk', sans-serif; letter-spacing: .12em; }
-.arch-step-kicker { fill: #6f7b86; font: 600 10px 'Space Grotesk', sans-serif; letter-spacing: .16em; }
+.arch-step-index { fill: #d07660; font: 600 11px 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: .12em; }
+.arch-step-kicker { fill: #6f7b86; font: 600 10px 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: .16em; }
 .arch-step-drawing { stroke: #34495c; stroke-width: 1.5; }
 .arch-step-accent-line { stroke: #557b9c; }
 .arch-step-soft-line { stroke: #aab4bc; }
 .arch-step-accent-fill { fill: #e9f0f4; stroke: #557b9c; stroke-width: 1.5; }
-.arch-step-title { fill: #202a33; font: 500 15px 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
-.arch-step-copy { fill: #69737c; font: 400 11px 'Space Grotesk', sans-serif; }
-.arch-step-link { fill: #557b9c; font: 600 9px 'Space Grotesk', sans-serif; letter-spacing: .11em; }
+.arch-step-title { fill: #202a33; font: 500 15px 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.02em; }
+.arch-step-copy { fill: #69737c; font: 400 11px 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.arch-step-link { fill: #557b9c; font: 600 9px 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: .11em; }
 .arch-diag-node:hover .arch-step-card,
 .arch-diag-node:focus .arch-step-card { fill: #f8f5ee; stroke: #bac6cf; }
 .arch-diag-synthesis { cursor: pointer; }

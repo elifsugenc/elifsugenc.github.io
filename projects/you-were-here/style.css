@@ -10,7 +10,7 @@
     --ywh-navy: #1e3a5f;
     --ywh-muted: #64748b;
     --ywh-rule: #e4e4e0;
-    --ywh-serif: 'Newsreader', Georgia, serif;
+    --ywh-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --ywh-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --ywh-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }

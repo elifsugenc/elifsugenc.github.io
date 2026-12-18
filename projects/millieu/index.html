@@ -3,6 +3,14 @@
 <html lang="en">
 
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
 
     <meta charset="UTF-8">
 
@@ -18,15 +26,15 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../style.css?v=20261209-1">
+    <link rel="stylesheet" href="../../style.css?v=20261218-type">
 
-    <link rel="stylesheet" href="./style.css?v=20261130-board">
+    <link rel="stylesheet" href="./style.css?v=20261218-type">
 
-    <link rel="stylesheet" href="../project-shared-theme.css?v=20261214-vocab">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
 
-    <link rel="stylesheet" href="../project-narrative.css?v=20261129-views">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261218-type">
 
     <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
 
@@ -126,7 +134,7 @@
     <main class="project-page-container">
         <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
             <span class="authorship-dot" aria-hidden="true"></span>
-            <span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.<br>STATED: AI HAS BEEN USED TO REFINE THE TEXT.</span>
+            <span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.<br>STATED: AI HAS BEEN USED TO REFINE THE TEXT AND IN THE VISUALIZATION OF THE RENDERS.</span>
         </div>
 
         
@@ -266,6 +274,7 @@
                 <img src="./assets/mb-hero.jpg" alt="Millieu: communal table, bar counter, red frame and amphitheatre" class="hero-visual-img" loading="eager" decoding="async">
 
             </div>
+            <p class="hero-ai-note" style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; color: rgba(25, 29, 35, 0.58);">AI was used in the visualization of this render.</p>
 
         </section>
 
@@ -355,7 +364,15 @@
                 <figure class="nr-figure"><img src="./assets/mb-furniture-structure.jpg" alt="Furniture details: roof truss diagram, booth axonometric, red frame structure and material board" width="1501" height="2070" loading="lazy" decoding="async"></figure>
             </div>
 
-            <figure class="nr-figure nr-space nr-narrow"><img src="./assets/mb-furniture-pieces.jpg" alt="Chair, table and bench details with curved edges, layered pieces and angled metals" width="1601" height="1022" loading="lazy" decoding="async"></figure>
+            <div class="nr-split ml-pieces nr-space">
+                <figure class="nr-figure"><img src="./assets/mb-furniture-pieces.jpg" alt="Chair, table and bench details with curved edges, layered pieces and angled metals" width="1601" height="1022" loading="lazy" decoding="async"></figure>
+                <div class="nr-prose ml-pieces-text">
+                    <span class="nr-kicker">From Tart to Table</span>
+                    <p>One idea shapes the whole space, down to its smallest edge.</p>
+                    <p>The logo joins the curve of a tart with the straight, angled lines of a windmill. The same lines shape the lights, the mesh above the bar, and the legs of the chairs and tables.</p>
+                    <p>The layers come from the tart&rsquo;s section: a crisp base and a soft filling. A rounded wooden top sits on a red frame, with a thin piece of metal between them. The bench repeats the same curved edge.</p>
+                </div>
+            </div>
         </section>
 
 
@@ -366,6 +383,7 @@
             </div>
 
             <figure class="nr-figure"><img src="./assets/ml-renders-board.jpg" alt="Competition board renders: amphitheatre and communal table, booth dining hall, bar counter, axonometric, amphitheatre steps and wall booths" width="1801" height="3259" loading="lazy" decoding="async"></figure>
+            <p class="hero-ai-note" style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; color: rgba(25, 29, 35, 0.58);">AI was used in the visualization of these renders.</p>
         </section>
 
 
@@ -399,16 +417,12 @@
                 <span class="sec-title">PRESENTATION BOARDS</span>
             </div>
 
-            <span class="nr-kicker ml-board-label">Competition Board</span>
-            <figure class="nr-figure"><img src="./assets/millieu-main-board.jpg?v=2" alt="Millieu main presentation board" width="1024" height="724" loading="lazy" decoding="async"></figure>
-
-            <span class="nr-kicker ml-board-label nr-space">Project Boards</span>
             <div class="nr-pair">
-                <figure class="nr-figure"><img src="./assets/millieu-sheet-01-concept-yeldegirmeni-branding.jpg" alt="Sheet 1: site analysis, quiche process, design logic and identity" width="3840" height="2194" loading="lazy" decoding="async"></figure>
-                <figure class="nr-figure"><img src="./assets/millieu-sheet-02-plans-lighting-renders.jpg" alt="Sheet 2: upper floor plan, lighting ceiling plan and lighting views" width="3840" height="2194" loading="lazy" decoding="async"></figure>
-                <figure class="nr-figure"><img src="./assets/millieu-sheet-03-ground-plan-material-section.jpg" alt="Sheet 3: views, section BB, bar detail and custom structure" width="3840" height="2194" loading="lazy" decoding="async"></figure>
-                <figure class="nr-figure"><img src="./assets/millieu-sheet-04-axonometric-circulation-details.jpg" alt="Sheet 4: ground floor plan, levels, materials and section AA" width="3840" height="2194" loading="lazy" decoding="async"></figure>
-                <figure class="nr-figure"><img src="./assets/millieu-sheet-05-dining-renders-counter-details.jpg" alt="Sheet 5: axonometric, red ribbon, custom pieces and bar drawings" width="3840" height="2194" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img data-board src="./assets/millieu-sheet-01-concept-yeldegirmeni-branding.jpg" alt="Sheet 1: site analysis, quiche process, design logic and identity" width="3840" height="2194" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img data-board src="./assets/millieu-sheet-02-plans-lighting-renders.jpg" alt="Sheet 2: upper floor plan, lighting ceiling plan and lighting views" width="3840" height="2194" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img data-board src="./assets/millieu-sheet-03-ground-plan-material-section.jpg" alt="Sheet 3: views, section BB, bar detail and custom structure" width="3840" height="2194" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img data-board src="./assets/millieu-sheet-04-axonometric-circulation-details.jpg" alt="Sheet 4: ground floor plan, levels, materials and section AA" width="3840" height="2194" loading="lazy" decoding="async"></figure>
+                <figure class="nr-figure"><img data-board src="./assets/millieu-sheet-05-dining-renders-counter-details.jpg" alt="Sheet 5: axonometric, red ribbon, custom pieces and bar drawings" width="3840" height="2194" loading="lazy" decoding="async"></figure>
             </div>
         </section>
 
@@ -419,7 +433,12 @@
     <!-- scriptler -->
 
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
-    <script src="../project-boards.js?v=20261209-1" defer></script>
+    <script>
+        window.PROJECT_BOARDS = [
+            { title: 'Millieu · Competition board', src: './assets/millieu-competition-board-640.jpg', srcset: './assets/millieu-competition-board-320.jpg 320w, ./assets/millieu-competition-board-640.jpg 640w', full: './assets/millieu-competition-board.jpg', w: 6000, h: 4244 }
+        ];
+    </script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>
 
 

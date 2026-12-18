@@ -11,6 +11,10 @@
 // önizlemeler veriyor; full (isteğe bağlı) zoom'lu görüntüleyicide açılan net dosya.
 // kitapçık, pages: [url, ...] olan bir pafta; src kapak oluyor ve kitap gibi
 // açılıyor (geniş ekranda çift sayfa, telefonda tek sayfa).
+// heading (isteğe bağlı) kartın üstünde duran küçük başlık.
+// href (isteğe bağlı) olan kart büyümüyor, o sayfayı açıyor.
+// sayfanın içindeki bir pafta da aynı zoom'lu görüntüleyicide açılabiliyor:
+//   <img data-board src="önizleme.jpg" data-full="net.jpg" width height alt>
 // hiç pafta yoksa hiçbir şey gösterilmiyor.
 (function () {
     'use strict';
@@ -20,25 +24,30 @@
     var boards = Array.isArray(window.PROJECT_BOARDS)
         ? window.PROJECT_BOARDS.filter(function (b) { return b && b.src; })
         : [];
-    if (!boards.length) return;
+    var inline = [].slice.call(document.querySelectorAll('img[data-board]'));
+    if (!boards.length && !inline.length) return;
 
     var script = document.currentScript;
     var base = script ? script.src.replace(/[^/]*$/, '') : '../';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'project-boards.css?v=20261202-flip';
+    css.href = base + 'project-boards.css?v=20261218-link';
     document.head.appendChild(css);
 
     function label(i) { return 'BOARD ' + (i < 9 ? '0' : '') + (i + 1); }
 
     function makeCard(b, i, cls) {
         var clickable = cls === 'pb-card' || cls === 'pb-fan-card';
-        var el = document.createElement(clickable ? 'button' : 'div');
-        if (clickable) {
+        var link = clickable && b.href;
+        var el = document.createElement(link ? 'a' : clickable ? 'button' : 'div');
+        if (link) {
+            el.href = b.href;
+            el.setAttribute('aria-label', (b.title || label(i)) + ', open page');
+        } else if (clickable) {
             el.type = 'button';
             el.setAttribute('aria-label', (b.title || label(i)) + ', open large');
         }
-        el.className = cls + (b.src ? ' has-img' : ' is-empty') + (b.w > b.h ? ' is-landscape' : '') + (b.pages ? ' is-book' : '');
+        el.className = cls + (b.src ? ' has-img' : ' is-empty') + (b.w > b.h ? ' is-landscape' : '') + (b.pages ? ' is-book' : '') + (link ? ' is-link' : '');
         if (b.w && b.h && cls !== 'pb-mini') el.style.aspectRatio = b.w + ' / ' + b.h;
         el.dataset.index = i;
         if (b.src) {
@@ -61,6 +70,19 @@
         return el;
     }
 
+    // heading'i olan kartın üstüne küçük bir başlık
+    function withHeading(b, card, cls) {
+        if (!b.heading) return card;
+        var item = document.createElement('div');
+        item.className = cls;
+        var h = document.createElement('p');
+        h.className = 'pb-heading';
+        h.textContent = b.heading;
+        item.appendChild(h);
+        item.appendChild(card);
+        return item;
+    }
+
     function build() {
         var main = document.querySelector('main');
         if (!main) return;
@@ -75,7 +97,7 @@
             rail.setAttribute('aria-label', 'Project boards');
             var inner = document.createElement('div');
             inner.className = 'pb-rail-inner';
-            boards.forEach(function (b, i) { inner.appendChild(makeCard(b, i, 'pb-card')); });
+            boards.forEach(function (b, i) { inner.appendChild(withHeading(b, makeCard(b, i, 'pb-card'), 'pb-item')); });
             rail.appendChild(inner);
             host.appendChild(rail);
             return { el: rail, inner: inner, y: 0 };
@@ -101,7 +123,7 @@
         deck.appendChild(count);
         var fan = document.createElement('div');
         fan.className = 'pb-fan';
-        boards.forEach(function (b, i) { fan.appendChild(makeCard(b, i, 'pb-fan-card')); });
+        boards.forEach(function (b, i) { fan.appendChild(withHeading(b, makeCard(b, i, 'pb-fan-card'), 'pb-fan-item')); });
         stack.appendChild(fan);
         stack.appendChild(deck);
         host.appendChild(stack);
@@ -400,8 +422,8 @@
             renderBook();
         }
 
-        function openBoard(i) {
-            var b = boards[i] || {};
+        function openBoard(i, own) {
+            var b = own || boards[i] || {};
             body.innerHTML = '';
             book = null;
             if (b.pages) {
@@ -459,7 +481,7 @@
             document.documentElement.classList.remove('pb-locked');
             pointers = {};
             drag = null;
-            if (lastFocus && lastFocus.focus) lastFocus.focus();
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
         box.addEventListener('click', function (e) {
             if (e.target.closest('.pb-close')) { closeBoard(); return; }
@@ -482,8 +504,27 @@
         });
         document.addEventListener('click', function (e) {
             var c = e.target.closest('.pb-card, .pb-fan-card');
-            if (c) { setOpen(false); openBoard(+c.dataset.index); }
+            if (c && !c.classList.contains('is-link')) { setOpen(false); openBoard(+c.dataset.index); }
         });
+
+        // sayfanın içindeki paftalar: tıklayınca (ya da Enter) aynı görüntüleyici
+        inline.forEach(function (img) {
+            img.tabIndex = 0;
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', (img.alt || 'Board') + ', open large');
+            function open() {
+                img.focus({ preventScroll: true });
+                openBoard(0, {
+                    src: img.currentSrc || img.src, full: img.dataset.full, title: img.alt,
+                    w: +img.getAttribute('width'), h: +img.getAttribute('height')
+                });
+            }
+            img.addEventListener('click', open);
+            img.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+            });
+        });
+        if (!boards.length) return;
 
         // rayları ana sütunun yanındaki kenarlara sığdır
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -506,12 +547,13 @@
             var n = boards.length;
             var tall = boards.reduce(function (m, b) { return Math.max(m, b.w && b.h ? b.h / b.w : 1.414); }, 0);
             var availW = Math.min(320, gutter - 40);
+            var heads = boards.filter(function (b) { return b.heading; }).length;
             var availH = window.innerHeight - 150;
             var best = { cols: 1, w: 0 };
             [1, 2].forEach(function (cols) {
                 var rows = Math.ceil(n / cols);
                 var cellW = (availW - (cols - 1) * GAP) / cols;
-                var w = Math.min(cellW, ((availH - (rows - 1) * GAP) / rows) / tall);
+                var w = Math.min(cellW, ((availH - (rows - 1) * GAP - Math.ceil(heads / cols) * 46) / rows) / tall);
                 if (w > best.w + 4) best = { cols: cols, w: w };
             });
             var w = Math.floor(best.w);

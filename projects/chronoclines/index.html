@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHRONOCLINES | Elifsu Genç</title>
@@ -8,9 +16,9 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=blue">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=20261209-1">
-    <link rel="stylesheet" href="../project-shared-theme.css?v=20261214-vocab">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
     <style>
         .chrono-sheets-grid {
             display: grid;
@@ -37,45 +45,6 @@
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 0 !important;
-        }
-        .chrono-sheet-backdrop {
-            position: fixed !important;
-            inset: 0 !important;
-            z-index: 999980 !important;
-            background: rgba(255, 255, 255, 0.9) !important;
-            backdrop-filter: blur(8px) !important;
-            -webkit-backdrop-filter: blur(8px) !important;
-            opacity: 0;
-            transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
-        }
-        .chrono-sheet-backdrop.is-open {
-            opacity: 1 !important;
-        }
-        .chrono-sheet-flying {
-            position: fixed !important;
-            z-index: 999981 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            border: 1px solid #d4d4ce !important;
-            background: #ffffff !important;
-            box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14) !important;
-            overflow: hidden !important;
-            will-change: left, top, width, height;
-            transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
-        }
-        .chrono-sheet-flying.is-closing {
-            box-shadow: 0 0 0 rgba(15, 23, 42, 0) !important;
-        }
-        .chrono-sheet-flying img {
-            width: 100% !important;
-            height: 100% !important;
-            display: block !important;
-            object-fit: contain !important;
             border-radius: 0 !important;
         }
     </style>
@@ -213,11 +182,11 @@
                 <span class="sec-title">MASTER PRESENTATION SHEETS // COMPLETE ARCHIVE</span>
             </div>
             <div class="chrono-sheets-grid">
-                <div class="chrono-sheet-card" data-chrono-sheet>
-                    <img src="./assets/chronoclines-sheet-01.jpg" alt="Chronoclines Sheet 01: Balat Site Analysis, Temporal Ramp &amp; Isometric Diagrams" loading="lazy" decoding="async">
+                <div class="chrono-sheet-card">
+                    <img data-board src="./assets/chronoclines-sheet-01-preview.jpg" data-full="./assets/chronoclines-sheet-01.jpg" width="6623" height="9363" alt="Chronoclines Sheet 01: Balat Site Analysis, Temporal Ramp &amp; Isometric Diagrams" loading="lazy" decoding="async">
                 </div>
-                <div class="chrono-sheet-card" data-chrono-sheet>
-                    <img src="./assets/chronoclines-sheet-02.jpg" alt="Chronoclines Sheet 02: Floor Plans, Public Bazaar Plaza &amp; Interior Ramp Perspectives" loading="lazy" decoding="async">
+                <div class="chrono-sheet-card">
+                    <img data-board src="./assets/chronoclines-sheet-02-preview.jpg" data-full="./assets/chronoclines-sheet-02.jpg" width="6623" height="9363" alt="Chronoclines Sheet 02: Floor Plans, Public Bazaar Plaza &amp; Interior Ramp Perspectives" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
@@ -225,144 +194,8 @@
         
     </main>
 
-    <script>
-        (function() {
-            var activeState = null;
-
-            function getTargetRect(img) {
-                var vw = window.innerWidth;
-                var vh = window.innerHeight;
-                var maxW = vw * 0.90;
-                var maxH = vh * 0.92;
-                var ratio = (img.naturalWidth && img.naturalHeight)
-                    ? (img.naturalWidth / img.naturalHeight)
-                    : (img.getBoundingClientRect().width / Math.max(1, img.getBoundingClientRect().height));
-                var targetH = Math.min(maxH, maxW / ratio);
-                var targetW = targetH * ratio;
-                return {
-                    left: (vw - targetW) / 2,
-                    top: (vh - targetH) / 2,
-                    width: targetW,
-                    height: targetH
-                };
-            }
-
-            function closeSheet() {
-                if (!activeState || activeState.closing) return;
-                activeState.closing = true;
-                var state = activeState;
-                var rect = state.sourceImg.getBoundingClientRect();
-
-                state.backdrop.classList.remove('is-open');
-                state.flying.classList.add('is-closing');
-                state.flying.style.left = rect.left + 'px';
-                state.flying.style.top = rect.top + 'px';
-                state.flying.style.width = rect.width + 'px';
-                state.flying.style.height = rect.height + 'px';
-
-                var cleaned = false;
-                function finish() {
-                    if (cleaned) return;
-                    cleaned = true;
-                    state.sourceImg.style.visibility = '';
-                    if (state.flying.parentNode) state.flying.parentNode.removeChild(state.flying);
-                    if (state.backdrop.parentNode) state.backdrop.parentNode.removeChild(state.backdrop);
-                    if (window.unlockBodyScroll) {
-                        window.unlockBodyScroll();
-                    } else {
-                        document.documentElement.style.overflow = '';
-                        document.body.style.overflow = '';
-                    }
-                    activeState = null;
-                }
-                state.flying.addEventListener('transitionend', finish, { once: true });
-                setTimeout(finish, 440);
-            }
-
-            function openSheet(sourceImg) {
-                if (activeState) {
-                    closeSheet();
-                    return;
-                }
-                var rect = sourceImg.getBoundingClientRect();
-                var target = getTargetRect(sourceImg);
-
-                var backdrop = document.createElement('div');
-                backdrop.className = 'chrono-sheet-backdrop';
-                backdrop.addEventListener('click', closeSheet);
-
-                var flying = document.createElement('div');
-                flying.className = 'chrono-sheet-flying';
-                flying.style.left = rect.left + 'px';
-                flying.style.top = rect.top + 'px';
-                flying.style.width = rect.width + 'px';
-                flying.style.height = rect.height + 'px';
-                flying.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                });
-
-                var flyingImg = document.createElement('img');
-                flyingImg.src = sourceImg.currentSrc || sourceImg.src;
-                flyingImg.alt = sourceImg.alt || '';
-                flying.appendChild(flyingImg);
-
-                document.body.appendChild(backdrop);
-                document.body.appendChild(flying);
-                sourceImg.style.visibility = 'hidden';
-
-                if (window.lockBodyScroll) {
-                    window.lockBodyScroll();
-                } else {
-                    document.documentElement.style.overflow = 'hidden';
-                    document.body.style.overflow = 'hidden';
-                }
-
-                activeState = {
-                    sourceImg: sourceImg,
-                    backdrop: backdrop,
-                    flying: flying,
-                    closing: false
-                };
-
-                // önce layout'u zorla, sonra ekranın ortasına yumuşakça kaydır
-                flying.getBoundingClientRect();
-                requestAnimationFrame(function() {
-                    backdrop.classList.add('is-open');
-                    flying.style.left = target.left + 'px';
-                    flying.style.top = target.top + 'px';
-                    flying.style.width = target.width + 'px';
-                    flying.style.height = target.height + 'px';
-                });
-            }
-
-            document.querySelectorAll('[data-chrono-sheet]').forEach(function(card) {
-                card.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    var img = card.querySelector('img');
-                    if (img) openSheet(img);
-                });
-            });
-
-            window.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && activeState) {
-                    closeSheet();
-                }
-            });
-
-            window.addEventListener('resize', function() {
-                if (!activeState || activeState.closing) return;
-                var target = getTargetRect(activeState.sourceImg);
-                activeState.flying.style.left = target.left + 'px';
-                activeState.flying.style.top = target.top + 'px';
-                activeState.flying.style.width = target.width + 'px';
-                activeState.flying.style.height = target.height + 'px';
-            });
-        })();
-    </script>
-
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
-    <script src="../project-boards.js?v=20261209-1" defer></script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>
     <script src="../../assets/traces-tracker.js?v=20261214-2" defer></script>
 </body>

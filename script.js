@@ -2846,7 +2846,7 @@ document.addEventListener('DOMContentLoaded', () => {
             feedContainer.innerHTML = list.map(item => {
                 const tagsHtml = (item.tags || []).map(t => {
                     const isTagActive = activeFilters.has(t);
-                    return `<button type="button" class="a-tag ${isTagActive ? 'active' : ''}" data-tag="${t}"><span class="a-tag-sq"></span>#${t}</button>`;
+                    return `<button type="button" class="a-tag ${isTagActive ? 'active' : ''}" data-tag="${t}"><span class="a-tag-sq"></span>${t.replace(/-/g, ' ')}</button>`;
                 }).join(' ');
                 const timeHtml = item.time ? `<span class="a-time-sep">&bull;</span><span class="a-time-clock">${item.time}</span>` : '';
 

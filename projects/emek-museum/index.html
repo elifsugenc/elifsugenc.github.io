@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMEK MUSEUM | Elifsu Genç</title>
@@ -8,11 +16,11 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=blue">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=20261209-1">
-    <link rel="stylesheet" href="./style.css?v=20261202-niche">
-    <link rel="stylesheet" href="../project-shared-theme.css?v=20261214-vocab">
-    <link rel="stylesheet" href="../project-narrative.css?v=20261129-stray">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20261218-type">
+    <link rel="stylesheet" href="./style.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261218-type">
     <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -59,13 +67,13 @@
                 <a href="#levels">ROUTE</a>
                 <a href="#underground">&minus;3.60</a>
                 <a href="#details">DETAILS</a>
-                <a href="#gasholders">LIBRARY</a>
+                <a href="#gasholders">GASWORKS</a>
             </nav>
         </div>
     </header>
 
     <main class="project-page-container">
-        <div style="margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <div class="em-page-links" style="margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 10px;">
             <a href="./the-list-keeps-growing/" class="board-btn board-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
                 <span>The Never-Finished Archive</span>
             </a>
@@ -279,24 +287,24 @@
                 <span class="sec-title">From coal to gas</span>
             </div>
 
-            <p class="nr-lead">The narrative begins underground, at &minus;3.60, and there is only one way down.</p>
-
-            <figure class="nr-figure nr-narrow">
-                <img src="./assets/emek-site-plan.jpg?v=srgb" alt="1/200 site plan: the gasworks building on the slope with the security and reception buildings, the stair path and the two gasholders" width="1800" height="2431" loading="lazy" decoding="async">
-            </figure>
-
-
-            <div class="em-equal">
-                <figure class="nr-figure" style="--r: 2.212">
-                    <img src="./assets/emek-view-a.jpg?v=srgb" alt="Narrative entrance: the concrete mouth of the underground passage in the grass below the historic brick and stone gasworks, a stone path leading up to the glass gasholder" width="2000" height="904" loading="lazy" decoding="async">
-                </figure>
-                <figure class="nr-figure" style="--r: 0.99">
-                    <img src="./assets/emek-passage-axo.jpg" alt="1/100 axonometric of the entrance passage at −3.60, lit by a thin opening along its ceiling" width="766" height="774" loading="lazy" decoding="async">
+            <div class="em-side em-side-plan">
+                <p class="nr-lead">The narrative begins underground, at &minus;3.60, and there is only one way down.</p>
+                <figure class="nr-figure">
+                    <img src="./assets/emek-site-plan.jpg?v=srgb" alt="1/200 site plan: the gasworks building on the slope with the security and reception buildings, the stair path and the two gasholders" width="1800" height="2431" loading="lazy" decoding="async">
                 </figure>
             </div>
-            <div class="em-center">
-                <span class="nr-kicker">The Entrance Passage &middot; 1/100</span>
-                <p>A narrow, 20-metre passage is the only way into the main narrative space. It descends beneath the topography, lit only by a thin opening along its ceiling, so the light fades as visitors go deeper, from the openness of the landscape to an enclosed, introspective atmosphere.</p>
+
+            <figure class="nr-figure nr-space">
+                <img src="./assets/emek-view-a.jpg?v=srgb" alt="Narrative entrance: the concrete mouth of the underground passage in the grass below the historic brick and stone gasworks, a stone path leading up to the glass gasholder" width="2000" height="904" loading="lazy" decoding="async">
+            </figure>
+            <div class="em-side em-side-passage">
+                <div class="em-center">
+                    <span class="nr-kicker">The Entrance Passage &middot; 1/100</span>
+                    <p>A narrow, 20-metre passage is the only way into the main narrative space. It descends beneath the topography, lit only by a thin opening along its ceiling, so the light fades as visitors go deeper, from the openness of the landscape to an enclosed, introspective atmosphere.</p>
+                </div>
+                <figure class="nr-figure">
+                    <img src="./assets/emek-passage-axo.jpg" alt="1/100 axonometric of the entrance passage at −3.60, lit by a thin opening along its ceiling" width="766" height="774" loading="lazy" decoding="async">
+                </figure>
             </div>
 
             <figure class="nr-figure nr-space">
@@ -315,22 +323,6 @@
             <p class="nr-lead">Because the hologram lets what lies behind it show through, each showcase also keeps these events part of everyday life: visitors see real life outside and the information in the hologram at the same time.</p>
 
             <div class="em-equal">
-                <figure class="nr-figure" style="--r: 0.5">
-                    <img src="./assets/emek-niche-sight-1.jpg" alt="Niche geometry: the screen tilted 6°, the hologram glass at 45° and the front at 80°, set for average heights" width="450" height="900" loading="lazy" decoding="async">
-                </figure>
-                <figure class="nr-figure" style="--r: 1.147">
-                    <img src="./assets/emek-niche-sight-2.jpg" alt="Sight lines from tall visitors at 1.70, average heights at 1.60, and children and wheelchair users at 1.20, standing 30–40 cm from the niche" width="1090" height="950" loading="lazy" decoding="async">
-                </figure>
-                <figure class="nr-figure" style="--r: 1.457">
-                    <img src="./assets/emek-niche-sight-3.jpg" alt="The same sight lines from 140–150 cm away, with the displayed object kept below 14 cm" width="1370" height="940" loading="lazy" decoding="async">
-                </figure>
-            </div>
-            <div class="em-center">
-                <span class="nr-kicker">Reading the Niche</span>
-                <p>The screen is tilted 6&deg; and the hologram glass set at 45&deg;, for sight lines at 1.70, 1.60 and 1.20, from close up and from further away. Displayed objects sit below 14&nbsp;cm so they do not overlap the holographic image; if an overlap is wanted, the placement can be adjusted along the diagram.</p>
-            </div>
-
-            <div class="em-equal nr-space">
                 <figure class="nr-figure" style="--r: 0.955">
                     <img src="./assets/emek-niche-axo.jpg" alt="Axonometric diagram of the niche: the arch kept visible only from outside, a plate hiding its curve inside, and information that seems to float in the air" width="1429" height="1497" loading="lazy" decoding="async">
                     <figcaption><span>Axonometric Diagram of the Niches</span> The arch stays visible only from outside; inside, a plate hides its curve.</figcaption>
@@ -339,6 +331,26 @@
                     <img src="./assets/emek-window-niche-section.jpg?v=srgb" alt="1/20 partial section of a window niche in the historic stone wall: steel frame, covering plates, display screen, hologram glass and emergency door" width="1600" height="2240" loading="lazy" decoding="async">
                     <figcaption><span>1/20 Partial Section</span></figcaption>
                 </figure>
+            </div>
+
+            <div class="em-niche nr-space">
+                <figure class="nr-figure em-niche-1">
+                    <img src="./assets/emek-niche-sight-1.jpg" alt="Niche geometry: the screen tilted 6°, the hologram glass at 45° and the front at 80°, set for average heights" width="450" height="900" loading="lazy" decoding="async">
+                </figure>
+                <figure class="nr-figure em-niche-2">
+                    <img src="./assets/emek-niche-sight-2.jpg" alt="Sight lines from tall visitors at 1.70, average heights at 1.60, and children and wheelchair users at 1.20, standing 30–40 cm from the niche" width="1090" height="950" loading="lazy" decoding="async">
+                </figure>
+                <div class="em-center">
+                    <span class="nr-kicker">Reading the Niche</span>
+                    <p>The screen is tilted 6&deg; and the hologram glass set at 45&deg;, for sight lines at 1.70, 1.60 and 1.20, from close up and from further away. Displayed objects sit below 14&nbsp;cm so they do not overlap the holographic image; if an overlap is wanted, the placement can be adjusted along the diagram.</p>
+                    <button type="button" class="em-calc-btn" aria-expanded="false" aria-controls="niche-calculations" onclick="const p=document.getElementById('niche-calculations');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));this.firstElementChild.textContent=p.hidden?'See the calculations':'Hide the calculations';"><span>See the calculations</span><span class="em-calc-sign" aria-hidden="true"></span></button>
+                </div>
+                <figure class="nr-figure em-niche-3">
+                    <img src="./assets/emek-niche-sight-3.jpg" alt="The same sight lines from 140–150 cm away, with the displayed object kept below 14 cm" width="1370" height="940" loading="lazy" decoding="async">
+                </figure>
+            </div>
+            <div id="niche-calculations" class="em-calc" hidden>
+                <img src="./assets/emek-niche-calculations.jpg" alt="Niche calculations. Geometry: display tilted 6°, combiner at 45°, front glass at 80°, virtual image centre at 121 cm. Visibility: at eye heights of 1.20, 1.60 and 1.70 m the whole image is visible from 0.4 to 2.5 m, except 97% at 1.20 m from 2.5 m away. The look-down angle to the image centre stays between 0° and 15°." width="2000" height="1406" loading="lazy" decoding="async">
             </div>
 
             <figure class="nr-figure nr-space">
@@ -390,11 +402,13 @@
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
     <script>
         window.PROJECT_BOARDS = [
-            { title: 'What Light Costs · Research catalogue', src: './assets/catalog/cover-640.jpg?v=3', srcset: './assets/catalog/cover-320.jpg?v=3 320w, ./assets/catalog/cover-640.jpg?v=3 640w', w: 1058, h: 1500,
-              pages: ['./assets/catalog/p01.jpg?v=3', './assets/catalog/p02.jpg?v=3', './assets/catalog/p03.jpg?v=3', './assets/catalog/p04.jpg?v=3', './assets/catalog/p05.jpg?v=3', './assets/catalog/p06.jpg?v=3', './assets/catalog/p07.jpg?v=3', './assets/catalog/p08.jpg?v=3', './assets/catalog/p09.jpg?v=3', './assets/catalog/p10.jpg?v=3', './assets/catalog/p11.jpg?v=3', './assets/catalog/p12.jpg?v=3', './assets/catalog/p13.jpg?v=3', './assets/catalog/p14.jpg?v=3', './assets/catalog/p15.jpg?v=3', './assets/catalog/p16.jpg?v=3', './assets/catalog/p17.jpg?v=3', './assets/catalog/p18.jpg?v=3', './assets/catalog/p19.jpg?v=3', './assets/catalog/p20.jpg?v=3', './assets/catalog/p21.jpg?v=3', './assets/catalog/p22.jpg?v=3', './assets/catalog/p23.jpg?v=3', './assets/catalog/p24.jpg?v=3', './assets/catalog/p25.jpg?v=3', './assets/catalog/p26.jpg?v=3', './assets/catalog/p27.jpg?v=3', './assets/catalog/p28.jpg?v=3', './assets/catalog/p29.jpg?v=3', './assets/catalog/p30.jpg?v=3', './assets/catalog/p31.jpg?v=3', './assets/catalog/p32.jpg?v=3', './assets/catalog/p33.jpg?v=3', './assets/catalog/p34.jpg?v=3', './assets/catalog/p35.jpg?v=3', './assets/catalog/p36.jpg?v=3', './assets/catalog/p37.jpg?v=3', './assets/catalog/p38.jpg?v=3', './assets/catalog/p39.jpg?v=3', './assets/catalog/p40.jpg?v=3', './assets/catalog/p41.jpg?v=3', './assets/catalog/p42.jpg?v=3', './assets/catalog/p43.jpg?v=3', './assets/catalog/p44.jpg?v=3', './assets/catalog/p45.jpg?v=3', './assets/catalog/p46.jpg?v=3', './assets/catalog/p47.jpg?v=3', './assets/catalog/p48.jpg?v=3', './assets/catalog/p49.jpg?v=3', './assets/catalog/p50.jpg?v=3', './assets/catalog/p51.jpg?v=3', './assets/catalog/p52.jpg?v=3', './assets/catalog/p53.jpg?v=3', './assets/catalog/p54.jpg?v=3', './assets/catalog/p55.jpg?v=3', './assets/catalog/p56.jpg?v=3', './assets/catalog/p57.jpg?v=3', './assets/catalog/p58.jpg?v=3', './assets/catalog/p59.jpg?v=3', './assets/catalog/p60.jpg?v=3', './assets/catalog/p61.jpg?v=3', './assets/catalog/p62.jpg?v=3', './assets/catalog/p63.jpg?v=3', './assets/catalog/p64.jpg?v=3', './assets/catalog/p65.jpg?v=3', './assets/catalog/p66.jpg?v=3', './assets/catalog/p67.jpg?v=3'] }
+            { title: 'What Light Costs · Research catalogue', heading: 'Project Research & Data Catalogue', src: './assets/catalog/cover-640.jpg?v=3', srcset: './assets/catalog/cover-320.jpg?v=3 320w, ./assets/catalog/cover-640.jpg?v=3 640w', w: 1058, h: 1500,
+              pages: ['./assets/catalog/p01.jpg?v=3', './assets/catalog/p02.jpg?v=3', './assets/catalog/p03.jpg?v=3', './assets/catalog/p04.jpg?v=3', './assets/catalog/p05.jpg?v=3', './assets/catalog/p06.jpg?v=3', './assets/catalog/p07.jpg?v=3', './assets/catalog/p08.jpg?v=3', './assets/catalog/p09.jpg?v=3', './assets/catalog/p10.jpg?v=3', './assets/catalog/p11.jpg?v=3', './assets/catalog/p12.jpg?v=3', './assets/catalog/p13.jpg?v=3', './assets/catalog/p14.jpg?v=3', './assets/catalog/p15.jpg?v=3', './assets/catalog/p16.jpg?v=3', './assets/catalog/p17.jpg?v=3', './assets/catalog/p18.jpg?v=3', './assets/catalog/p19.jpg?v=3', './assets/catalog/p20.jpg?v=3', './assets/catalog/p21.jpg?v=3', './assets/catalog/p22.jpg?v=3', './assets/catalog/p23.jpg?v=3', './assets/catalog/p24.jpg?v=3', './assets/catalog/p25.jpg?v=3', './assets/catalog/p26.jpg?v=3', './assets/catalog/p27.jpg?v=3', './assets/catalog/p28.jpg?v=3', './assets/catalog/p29.jpg?v=3', './assets/catalog/p30.jpg?v=3', './assets/catalog/p31.jpg?v=3', './assets/catalog/p32.jpg?v=3', './assets/catalog/p33.jpg?v=3', './assets/catalog/p34.jpg?v=3', './assets/catalog/p35.jpg?v=3', './assets/catalog/p36.jpg?v=3', './assets/catalog/p37.jpg?v=3', './assets/catalog/p38.jpg?v=3', './assets/catalog/p39.jpg?v=3', './assets/catalog/p40.jpg?v=3', './assets/catalog/p41.jpg?v=3', './assets/catalog/p42.jpg?v=3', './assets/catalog/p43.jpg?v=3', './assets/catalog/p44.jpg?v=3', './assets/catalog/p45.jpg?v=3', './assets/catalog/p46.jpg?v=3', './assets/catalog/p47.jpg?v=3', './assets/catalog/p48.jpg?v=3', './assets/catalog/p49.jpg?v=3', './assets/catalog/p50.jpg?v=3', './assets/catalog/p51.jpg?v=3', './assets/catalog/p52.jpg?v=3', './assets/catalog/p53.jpg?v=3', './assets/catalog/p54.jpg?v=3', './assets/catalog/p55.jpg?v=3', './assets/catalog/p56.jpg?v=3', './assets/catalog/p57.jpg?v=3', './assets/catalog/p58.jpg?v=3', './assets/catalog/p59.jpg?v=3', './assets/catalog/p60.jpg?v=3', './assets/catalog/p61.jpg?v=3', './assets/catalog/p62.jpg?v=3', './assets/catalog/p63.jpg?v=3', './assets/catalog/p64.jpg?v=3', './assets/catalog/p65.jpg?v=3', './assets/catalog/p66.jpg?v=3', './assets/catalog/p67.jpg?v=3'] },
+            { title: 'The Never-Finished Archive', heading: 'The Never-Finished Archive', href: './the-list-keeps-growing/', src: './assets/emek-card-archive-640.jpg', srcset: './assets/emek-card-archive-320.jpg 320w, ./assets/emek-card-archive-640.jpg 640w', w: 705, h: 1000 },
+            { title: 'The Gasholder in 3D', heading: 'The Gasholder · 3D', href: './gasholder/', src: './assets/emek-card-gasholder-640.jpg', srcset: './assets/emek-card-gasholder-320.jpg 320w, ./assets/emek-card-gasholder-640.jpg 640w', w: 940, h: 1333 }
         ];
     </script>
-    <script src="../project-boards.js?v=20261209-1" defer></script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
     <script src="../project-related.js?v=20261202-light" defer></script>
     <script src="../../assets/traces-tracker.js?v=20261214-2" defer></script>
 </body>
