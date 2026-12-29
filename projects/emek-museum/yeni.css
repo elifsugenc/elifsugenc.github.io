@@ -1,0 +1,66 @@
+/* =========================================================
+   EMEK MUSEUM: YENİ DÜZEN
+   sayfa artık bir ziyaret gibi okunuyor. her durakta önce
+   neredeyim (küçük kesit), sonra ne görüyorum, sonra nasıl çalışıyor.
+   ========================================================= */
+
+/* ---------- yıl yıl kaybolan ışık ---------- */
+.yil-kutu { margin-top: 8px; }
+.yil-resimler { display: grid; }
+.yil-resimler img { grid-area: 1 / 1; display: block; width: 100%; height: auto; visibility: hidden; }
+.yil-resimler img.acik { visibility: visible; }
+.yil-dugmeler { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 20px; border-top: 1px solid #191d23; }
+html body .yil-dugmeler button {
+    appearance: none; align-self: start; margin: -1px 0 0; padding: 14px 4px 8px 0;
+    border: 0; border-top: 3px solid transparent; background: none;
+    font: 400 1rem/1.3 'DM Sans', sans-serif; text-align: left; color: #6f6a60;
+}
+html body .yil-dugmeler button:hover { color: #191d23; }
+html body .yil-dugmeler button[aria-pressed="true"] { color: #191d23; border-top-color: #b9472c; }
+html body .yil-dugmeler button:focus-visible { outline: 2px solid #191d23; outline-offset: 2px; }
+.yil-dugmeler small { display: block; font-size: 0.8rem; color: #6f6a60; }
+.yil-sayilar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 18px 0 0; }
+.yil-sayilar dt { font: 400 0.85rem/1.4 'DM Sans', sans-serif; color: #6f6a60; }
+.yil-sayilar dd { margin: 0; font: 400 1.9rem/1.2 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; color: #191d23; }
+
+/* ---------- durak ---------- */
+.durak { margin-top: 104px; scroll-margin-top: 90px; }
+.durak-bas { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; align-items: end; margin-bottom: 28px; }
+html body .durak-bas h3 { margin: 0 0 10px; font: 400 2rem/1.15 "DM Sans", sans-serif !important; letter-spacing: -0.02em; text-transform: none; color: #191d23; }
+html body .durak-bas p { margin: 0; max-width: 56ch; font: 400 1rem/1.65 'DM Sans', sans-serif; color: #4e4d47; }
+html body .durak-kot { display: block; margin-bottom: 6px; font: 500 0.95rem/1.4 'DM Sans', sans-serif; color: #b9472c; }
+/* buradayım: nokta, bu durağın kesitteki ya da vaziyet planındaki yeri */
+.burada { position: relative; margin: 0; }
+.burada img { display: block; width: 100%; height: auto; opacity: 0.75; }
+.burada-site { width: 170px; justify-self: end; }
+.burada i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #b9472c; border: 3px solid #fff; box-shadow: 0 0 0 1px #b9472c; }
+
+/* ---------- görsel düzenleri ---------- */
+html body .yan { display: grid; gap: 20px; margin-top: 20px; align-items: start; }
+.yan-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.yan-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html body .yan.bol { gap: 36px; margin-top: 44px; }
+html body .yan.orta { align-items: center; }
+html body .yan .nr-figure { margin: 0; }
+html body .acikla h4 { margin: 0 0 6px; font: 500 1.05rem/1.35 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; color: #191d23; }
+html body .acikla p { margin: 0 0 18px; font: 400 0.95rem/1.65 'DM Sans', sans-serif; color: #4e4d47; }
+html body .acikla p:last-child { margin-bottom: 0; }
+html body .ai-not { margin: 10px 0 0; font: 400 0.8rem/1.5 'DM Sans', sans-serif; color: #6f6a60; }
+
+/* planın numaraları: planda okunmayacak kadar küçüktü, yazıya taşıdım */
+html body .numaralar { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+html body .numaralar li { counter-increment: n; position: relative; padding: 0 0 14px 36px; font: 400 0.93rem/1.55 'DM Sans', sans-serif; color: #4e4d47; }
+html body .numaralar li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 1px solid #191d23; border-radius: 50%; font-size: 0.78rem; line-height: 20px; text-align: center; color: #191d23; }
+html body .numaralar b { display: block; font-weight: 500; color: #191d23; }
+
+@media (max-width: 760px) {
+    .durak { margin-top: 72px; }
+    .durak-bas { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .burada { width: 220px; }
+    .burada-site { width: 130px; justify-self: start; }
+    .yan-2, html body .yan.orta { grid-template-columns: minmax(0, 1fr); }
+    .yan-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html body .yil-dugmeler button { font-size: 0.85rem; }
+    .yil-dugmeler small { font-size: 0.72rem; }
+    .yil-sayilar dd { font-size: 1.4rem; }
+}

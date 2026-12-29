@@ -31,8 +31,8 @@ html {
     --border-dark: #cbd5e1;
     --card-bg: #ffffff;
     --card-tint: #f8fafc;
-    --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: 'Space Grotesk', monospace;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body.project-detail-body, body {
@@ -1651,7 +1651,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     border-radius: 24px !important;
     padding: 8px 22px !important;
-    font-family: var(--font-mono, 'Space Grotesk', monospace) !important;
+    font-family: var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace) !important;
     font-size: 0.84rem !important;
     line-height: 1.45 !important;
     color: #f8fafc !important;
@@ -2076,7 +2076,7 @@ img:not(.brand-logo-gif):not(#lightbox-img):not(.lightbox-img):not([src*="favico
     border: 1px solid #0f172a !important;
     border-radius: 0 !important;
     padding: 2px 7px !important;
-    font-family: var(--font-mono, 'Space Grotesk', monospace) !important;
+    font-family: var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace) !important;
     font-size: 0.68rem !important;
     font-style: normal !important;
     font-weight: 400 !important;
@@ -2403,7 +2403,7 @@ img,
 }
 
 .section-sub-label {
-    font-family: var(--font-primary, 'Space Grotesk', -apple-system, sans-serif) !important;
+    font-family: var(--font-primary, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
     font-size: 0.84rem !important;
     color: #64748b !important;
     margin-top: 6px !important;
@@ -2798,7 +2798,7 @@ img,
     --folio-rule: #e6e5e0;
     --folio-rule-strong: #cfcdc6;
 
-    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -2822,7 +2822,7 @@ body.project-detail-body {
 /* orijinal imleç fontunu koru */
 #custom-cursor,
 #custom-cursor::after {
-    font-family: 'Space Grotesk', -apple-system, sans-serif !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 /* 1. üstte yapışık mimari menü */
@@ -3444,4 +3444,89 @@ body.project-detail-body > .project-page-container {
     content: attr(data-def);
     color: #0f172a;
     font-weight: 500;
+}
+
+/* paragraflar iki yana yaslı; dar sütunda boşluk açılmasın diye heceleme açık */
+html body .project-page-container :is(p, figcaption, blockquote, li, dd) {
+    text-align: justify !important;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+}
+html body .project-page-container .vocab-tip {
+    text-align: left !important;
+    hyphens: manual;
+}
+/* telefonda sözlük kutusu satırın soluna yaslanır, sayfayı yana taşırmaz */
+@media (max-width: 640px) {
+    html body .project-page-container :is(p, figcaption, li, dd, blockquote):has(> .vocab-term) { position: relative !important; }
+    html body .project-page-container :is(p, figcaption, li, dd, blockquote) > .vocab-term { position: static !important; }
+    html body .project-page-container :is(p, figcaption, li, dd, blockquote) > .vocab-term .vocab-tip {
+        left: 0 !important;
+        right: auto !important;
+        transform: none !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ---------- yazı sistemi: iki aile ----------
+   DM Sans: başlık, metin, alıntı. IBM Plex Mono: etiket, numara, menü.
+   sabit ölçek: 48 / 24 / 19 / 16 / 14 px. süs çizgileri yok, alt çizgi sadece linklerde. */
+html body .project-page-container .editorial-project-title {
+    font-size: clamp(2.2rem, 5vw, 3rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.05 !important;
+}
+html body .project-page-container .section-badge-header {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+html body .project-page-container .section-badge-header .sec-title,
+html body .project-page-container .section-badge-header .sec-index {
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.25 !important;
+}
+html body .project-page-container .nr-lead,
+html body .project-page-container .section-lead-text {
+    font-size: 1.2rem !important;
+    line-height: 1.6 !important;
+    font-weight: 400 !important;
+}
+html body .project-page-container blockquote,
+html body .project-page-container .editorial-quote {
+    font-size: 1.2rem !important;
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+    text-align: left !important;
+    hyphens: manual !important;
+}
+html body .project-page-container a:not([class]) {
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px !important;
+}
+html body .project-page-container .te-lead { font-size: 1.2rem !important; line-height: 1.6 !important; }
+html body .project-page-container h2.section-title,
+html body .project-page-container h2.sub-headline {
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+}
+html body .project-page-container h3,
+html body .project-page-container h4 {
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em !important;
+    font-style: normal !important;
+}
+html body .project-page-container :is(.nr-conclusion, .te-note, .inquiry-statement, .manifesto-lead-quote, .ywh-rq-question, .ywh-presence-line) {
+    font-style: normal !important;
+    text-align: left !important;
+}
+html body .project-page-container :is(.inquiry-statement, .manifesto-lead-quote) {
+    font-size: 1.2rem !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
 }

@@ -12,7 +12,7 @@
 
     // geçici olarak arşive alınan projeler — bütün dosyalar & veriler duruyor.
     // bir id'yi bu set'ten silersen related & more projects'te hemen geri gelir.
-    const ARCHIVED_PROJECT_IDS = new Set(['sprouting-garden', 'wood-weave']);
+    const ARCHIVED_PROJECT_IDS = new Set(['wood-weave']);
 
     const ARCHIVED_RELATION_FALLBACKS = {
         'bajo-la-fresca': [
@@ -86,8 +86,8 @@
             num: '06',
             title: 'SPROUTING GARDEN',
             year: '2024',
-            question: 'How can architecture nourish instead of consume?',
-            img: '../../assets/sprouting-garden-cover.png',
+            question: 'Can we build without displacing life?',
+            img: '../../assets/sprouting-garden-cover.jpg',
             url: '../sprouting-garden/',
             isCluster: false
         },
@@ -137,7 +137,7 @@
             title: 'BIO DECAY',
             year: '2025',
             question: 'What if buildings were designed to rot gracefully?',
-            img: '../../assets/bio-decay-render-cover.jpg',
+            img: '../../assets/bio-decay-samples-cover.jpg',
             url: '../bio-decay/',
             isCluster: true
         },

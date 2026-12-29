@@ -331,3 +331,6 @@ body.is-intro .gh-legend, body.is-intro .gh-readout, body.is-intro .gh-record { 
 @media (prefers-reduced-motion: reduce) {
     .gh-intro, .gh-record { transition: none; animation: none; }
 }
+
+/* giriş metni iki yana yaslı */
+.gh-intro .gh-lede, .gh-intro .gh-how { text-align: justify; hyphens: auto; }

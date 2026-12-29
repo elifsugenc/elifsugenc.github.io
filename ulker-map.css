@@ -945,3 +945,26 @@ a.uk-open:hover { background: var(--folio-indigo-soft); }
 }
 #ulker-map[data-stage="04"] .uk-selected img { mix-blend-mode: normal; }
 #ulker-map[data-stage="04"] .uk-selected .uk-tile-cap { display: block; }
+
+/* paragraflar iki yana yaslı */
+#ulker-map .uk-lead, #ulker-map .uk-about-bio, .merope-simple p, body .archive-intro-desc, body .approach-lead-quote {
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+}
+
+/* sağ sütun (tanıtım, yöntem adımları, about) her hover'ın üstünde kalsın;
+   projelerin ışıması ve etiketleri altından geçsin */
+#ulker-map .uk-method-head,
+#ulker-map .uk-method-cell,
+#ulker-map .uk-intro,
+#ulker-map .uk-about { position: relative; z-index: 10; }
+#ulker-map .uk-method-head,
+#ulker-map .uk-method-cell:not([data-stage="04"]):not(:hover):not(:focus-visible) { background-color: #fff; }
+/* proje önizleme kartı ve sorusu yine her şeyin üstünde */
+#ulker-map .uk-preview { z-index: 30; }
+#ulker-map .uk-qfloat { z-index: 30; }
+/* fotoğraftaki "i like cats" notu sağ sütunun üstünde kalsın */
+#ulker-map .uk-about-photo { z-index: 12; }
+/* aşama hover'ında aşamanın çizimi projelerin üstüne çıksın (sağ sütunun altında) */
+#ulker-map[data-stage] .uk-lines-back { z-index: 8; }

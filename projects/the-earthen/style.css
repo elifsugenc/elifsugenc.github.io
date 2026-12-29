@@ -16,8 +16,8 @@
     --border-light: rgba(56, 189, 248, 0.18);
     --border-dashed: rgba(234, 88, 12, 0.35);
     --card-bg: rgba(10, 20, 44, 0.75);
-    --font-heading: 'Space Grotesk', -apple-system, sans-serif;
-    --font-mono: 'Space Grotesk', monospace;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
@@ -1629,7 +1629,7 @@ html body .project-page-container {
     --te-muted: #6f6a60;
     --te-rule: #e4e4e0;
     --te-clay: #9a3412;
-    --te-serif: 'Newsreader', Georgia, serif;
+    --te-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --te-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --te-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
@@ -2070,4 +2070,84 @@ html body .sec-title {
 
 html body .sec-index {
     color: var(--te-clay) !important;
+}
+
+/* girişteki canlı bahçe. basınca kendi sayfası açılıyor, o yüzden içine tıklanmıyor */
+/* sayfanın en üstünde, kenardan kenara. kolajla arasına başlık ve metin giriyor */
+html body .te-garden {
+    display: block;
+    text-decoration: none;
+}
+
+html body .te-garden-view {
+    display: block;
+    position: relative;
+    height: clamp(220px, 32vh, 340px);
+    overflow: hidden;
+    background: #b98362;
+}
+
+html body .te-garden-today,
+html body .te-garden iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+}
+
+html body .te-garden iframe {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html body .te-garden.is-live iframe {
+    opacity: 1;
+}
+
+/* kendi el yazım bahçenin ortasında. üstüne gelince renk değiştiriyor, basınca bahçe açılıyor */
+html body .te-garden .te-garden-word {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(46%, 400px);
+    height: auto;
+    transition: opacity 0.25s;
+}
+
+/* resim değil link sayılsın, imleç soru işaretine dönsün */
+html body .te-garden img {
+    pointer-events: none;
+}
+
+html body .te-garden .te-garden-word-hover,
+html body .te-garden:hover .te-garden-word,
+html body .te-garden:focus-visible .te-garden-word {
+    opacity: 0;
+}
+
+html body .te-garden:hover .te-garden-word-hover,
+html body .te-garden:focus-visible .te-garden-word-hover {
+    opacity: 1;
+}
+
+html body .te-garden:focus-visible {
+    outline: 3px solid #2f7a3a;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    html body .te-garden-view {
+        height: 54vw;
+    }
+
+    html body .te-garden .te-garden-word {
+        width: 68%;
+    }
+}
+
+/* overview'a basınca başlık üst çubuğun altında kalmasın */
+html body #overview {
+    scroll-margin-top: 90px;
 }

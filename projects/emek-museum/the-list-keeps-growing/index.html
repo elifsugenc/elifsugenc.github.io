@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script src="../../../assets/sayma.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050505">
     <title>Emek Museum | The Never-Finished Archive</title>
-    <link rel="stylesheet" href="./style.css?v=20261203-wall-1">
+    <link rel="stylesheet" href="./style.css?v=20261223-all">
 </head>
 <body>
     <header class="archive-topbar">
@@ -27,8 +36,8 @@
                     <h2 data-detail-field="name"></h2>
                     <dl>
                         <div><dt>EVENT</dt><dd data-detail-field="event"></dd></div>
-                        <div><dt>DATE OF DEATH</dt><dd data-detail-field="date"></dd></div>
-                        <div><dt>AGE</dt><dd data-detail-field="age"></dd></div>
+                        <div><dt data-detail-label="date">DATE OF DEATH</dt><dd data-detail-field="date"></dd></div>
+                        <div data-detail-row="age"><dt>AGE</dt><dd data-detail-field="age"></dd></div>
                         <div><dt>EVENT TIME</dt><dd data-detail-field="time"></dd></div>
                     </dl>
                     <p class="detail-note" data-detail-field="note" hidden></p>
@@ -36,6 +45,6 @@
             </div>
         </section>
     </main>
-    <script src="./archive.js?v=20261203-wall-1" defer></script>
+    <script src="./archive.js?v=20261223-all" defer></script>
 </body>
 </html>

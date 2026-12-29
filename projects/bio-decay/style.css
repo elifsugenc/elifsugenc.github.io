@@ -20,8 +20,8 @@
     --border-dashed: rgba(16, 185, 129, 0.35);
     --card-bg: rgba(10, 20, 44, 0.75);
     --card-tint: rgba(15, 23, 42, 0.6);
-    --font-heading: 'Space Grotesk', -apple-system, sans-serif;
-    --font-mono: 'Space Grotesk', monospace;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
@@ -1308,4 +1308,76 @@ html body .nr-figure.bd-recipes {
     max-width: 620px;
     margin-left: auto;
     margin-right: auto;
+}
+
+/* aynı ama aynı değil yazısı: satır uzamasın, link metnin içinde kalsın */
+html body .bd-same .nr-lead {
+    margin-bottom: 20px;
+}
+
+html body .bd-same .nr-prose {
+    max-width: 62ch;
+}
+
+html body .bd-same .nr-prose a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* girişteki canlı duvar. basınca kendi sayfası açılıyor, o yüzden içine tıklanmıyor */
+html body .bd-wall {
+    display: block;
+    margin-top: 28px;
+    color: #2f52a5;
+    text-decoration: none;
+}
+
+html body .bd-wall-view {
+    display: block;
+    position: relative;
+    aspect-ratio: 1600 / 802;
+    background: #fff;
+}
+
+html body .bd-wall img,
+html body .bd-wall iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+html body .bd-wall iframe {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html body .bd-wall.is-live iframe {
+    opacity: 1;
+}
+
+/* duvara basılabildiği belli olsun: çerçevenin altına asılı bir düğme */
+html body .bd-wall-go {
+    display: block;
+    width: fit-content;
+    margin: -1px 2px 0 auto;
+    padding: 12px 20px;
+    background: #2f52a5;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+html body .bd-wall:hover .bd-wall-go,
+html body .bd-wall:focus-visible .bd-wall-go {
+    background: #f0785c;
+}
+
+html body .bd-wall:hover .bd-wall-view,
+html body .bd-wall:focus-visible .bd-wall-view {
+    outline: 3px solid #f0785c;
+    outline-offset: -3px;
 }

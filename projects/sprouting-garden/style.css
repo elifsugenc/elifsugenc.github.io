@@ -15,8 +15,8 @@
     --border-light: rgba(56, 189, 248, 0.18);
     --border-dashed: rgba(52, 211, 153, 0.35);
     --card-bg: rgba(10, 20, 44, 0.75);
-    --font-heading: 'Space Grotesk', -apple-system, sans-serif;
-    --font-mono: 'Space Grotesk', monospace;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
@@ -1155,12 +1155,13 @@ body.project-detail-body {
 /* anlatı satırları: sütun genişlikleri çizimlerin oranına uyuyor */
 @media (min-width: 761px) {
     .nr-split.sg-mapping { grid-template-columns: minmax(0, 8.02fr) minmax(0, 14.4fr); gap: 20px; }
-    .nr-split.sg-ritual { grid-template-columns: minmax(0, 14.04fr) minmax(0, 7.0fr); gap: 20px; }
     .nr-split.sg-details { grid-template-columns: minmax(0, 3.07fr) minmax(0, 4.1fr); gap: 20px; }
     .nr-split.sg-models { grid-template-columns: minmax(0, 9.28fr) minmax(0, 11.68fr); gap: 20px; }
     html body .nr-figure.sg-section-bb { width: 76.5%; margin-left: auto; margin-right: auto; }
 }
 
+/* tabak fotoğrafları: çizim tam genişlikte, foto altında küçük */
+html body .nr-figure.sg-plate-photos { max-width: 420px; margin-left: auto; margin-right: auto; }
 html body .nr-figure.sg-axo { max-width: 620px; margin-left: auto; margin-right: auto; }
 .hero-visual-card { cursor: default; }
 .hero-visual-card:hover .hero-visual-img { transform: none; }

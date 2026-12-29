@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- google analytics (gtag.js) -->
+    <script src="../../assets/sayma.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMEK MUSEUM | Elifsu Genç</title>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png?v=blue">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=blue">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20261218-type">
+    <link rel="stylesheet" href="./style.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261218-type">
+    <link rel="stylesheet" href="./yeni.css">
+    <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
+    <script>
+        window.handleProjectReturn = function(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            try {
+                sessionStorage.setItem('portfolio_return_active', 'true');
+                var ret = sessionStorage.getItem('portfolio_return_url');
+                if (ret) { window.location.href = ret; return false; }
+            } catch (_) {}
+            try {
+                var p = new URLSearchParams(window.location.search).get('from');
+                if (p === 'constellation') { window.location.href = '../../#constellation'; return false; }
+                if (p === 'about') { window.location.href = '../../#about'; return false; }
+                if (p === 'archive') { window.location.href = '../../#archive'; return false; }
+                if (p === 'design-approach') { window.location.href = '../../#design-approach'; return false; }
+            } catch (_) {}
+            if (window.history && window.history.length > 1) { window.history.back(); return false; }
+            window.location.href = '../../';
+            return false;
+        };
+    </script>
+</head>
+<body class="project-detail-body" style="--proj-color: #b9472c; --proj-rgb: 185, 71, 44; --proj-accent2: #d4704f; --proj-accent2-rgb: 212, 112, 79; --nr-accent: #b9472c;">
+    <!-- mimari çizim gridi arka plan -->
+    <div class="blueprint-bg"></div>
+
+    <!-- donanım hızlandırmalı özel imleç -->
+    <div id="cursor-wrapper"><div id="custom-cursor"></div></div>
+
+    <!-- üstte yapışık mimari menü çubuğu -->
+    <header class="project-nav">
+        <div class="nav-container">
+            <a href="../../" class="back-link" onclick="if(window.handleProjectReturn){handleProjectReturn(event);}else if(window.history.length>1){window.history.back();return false;}">
+                <span class="nav-arrow">&larr;</span>
+                <span class="nav-label">RETURN</span>
+            </a>
+            <div class="project-crumb">
+                <span class="crumb-title">EMEK MUSEUM</span>
+                <span class="crumb-tag">RESEARCH IN PROGRESS</span>
+            </div>
+            <nav class="section-quicklinks">
+                <a href="#loss">LOSS</a>
+                <a href="#light">LIGHT</a>
+                <a href="#visit">VISIT</a>
+                <a href="#details">DETAILS</a>
+                <a href="#drawings">DRAWINGS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="project-page-container">
+        <div class="em-page-links" style="margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="./the-list-keeps-growing/" class="board-btn board-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                <span>The Never-Finished Archive</span>
+            </a>
+            <a href="./gasholder/" class="board-btn board-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                <span>The Gasholder &middot; 3D</span>
+            </a>
+            <a href="https://elifsugenc.github.io/Accident_or_Decision/?dil=en" class="board-btn board-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                <span>Accident or Decision?</span>
+            </a>
+        </div>
+        
+        <!-- GİRİŞ BÖLÜMÜ -->
+        <section id="overview" class="project-hero">
+            <!-- mimari monografi başlığı -->
+            <div class="project-editorial-header">
+                <div class="editorial-header-grid">
+                    <!-- sol: başlık ve açıklama -->
+                    <div class="editorial-main-col">
+                        <h1 class="editorial-project-title">EMEK MUSEUM</h1>
+                        <div class="editorial-narrative-grid">
+                            <div class="narrative-col">
+                                <span class="editorial-col-label">Project Manifesto</span>
+                                <p class="editorial-col-text">
+                                    Work-related fatalities remain a persistent reality, particularly in Türkiye. Yet when workers lose their lives, public narratives often end with the incident itself; their labour, the time they gave, and the lives shaped through their work gradually disappear from view.
+                                </p>
+                                <div class="editorial-contribution-box">
+                                    <span class="editorial-col-label contribution-label">Individual Role &amp; Contributions</span>
+                                    <p class="editorial-col-text contribution-text">
+                                        <strong>Project Lead:</strong> Leading the main design decisions, and producing the diagrams and technical drawings.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="narrative-col inquiry-col">
+                                <span class="editorial-col-label">Core Question</span>
+                                <blockquote class="editorial-quote">
+                                    &ldquo;What light costs?&rdquo;
+                                </blockquote>
+                                <p class="editorial-col-text sub-inquiry">
+                                    The gasholders once made the gas that lit the city. Here the logic is turned around: every life lost at work takes a little more light out of the space.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- dikey ince ayırıcı çizgi -->
+                    <div class="editorial-divider" aria-hidden="true"></div>
+
+                    <!-- sağ: düzenli bilgi gridi -->
+                    <div class="editorial-meta-col">
+                        <div class="meta-item">
+                            <span class="meta-label">Authors</span>
+                            <span class="meta-value author-list"><strong>Elifsu Genç</strong><br>Berkan Altıntaş</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Institution</span>
+                            <span class="meta-value">MEF University</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Studio</span>
+                            <span class="meta-value">INT401 Studio</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Year</span>
+                            <span class="meta-value">2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Location</span>
+                            <span class="meta-value">İstanbul, Türkiye</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Inquiry</span>
+                            <span class="meta-value">Spatial Justice</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Medium</span>
+                            <span class="meta-value">Adaptive Reuse &amp; Memorial Design</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Tools</span>
+                            <span class="meta-value">Rhino 3D, AutoCAD, Enscape, Photoshop, Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- giriş görseli -->
+            <div class="hero-visual-card" style="margin-top: 28px;">
+                <img src="./assets/emek-hero-memorial.jpg" alt="View through the rooftop remembrance pavilion of Emek Museum: perforated dark steel memorial plates, each name punched in Morse code, hanging between the historic brick gasworks walls as late-afternoon light filters through" class="hero-visual-img" data-full-src="./assets/emek-hero-memorial.jpg" width="1024" height="428" loading="eager" decoding="async">
+            </div>
+            <p class="hero-ai-note" style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; color: rgba(25, 29, 35, 0.58);">AI was used in the visualization of this render.</p>
+        </section>
+
+        <!-- 01 · KAYBIN PEYZAJI -->
+        <section id="loss" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">01</span>
+                <span class="sec-title">A landscape of loss</span>
+            </div>
+
+            <p class="nr-lead">Accidents don&rsquo;t announce themselves, do they? Mapped across T&uuml;rkiye, the lives lost at work stop being numbers and become an unnatural landscape: the more people lost in one place, the higher the ground rises.</p>
+
+            <figure class="nr-figure">
+                <img src="./assets/emek-landscape-of-loss.jpg?v=srgb" alt="Landscape of loss: a map of Türkiye where recorded work-related deaths rise as mounds, with a legend for unknown losses, places with no recorded loss, 1–10 and 10–20 lives" width="2403" height="1240" loading="lazy" decoding="async">
+                <figcaption><span>Landscape of Loss</span> The unnatural landscape, and an unfinished one: every new loss reshapes it.</figcaption>
+            </figure>
+        </section>
+
+        <section id="light" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">02</span>
+                <span class="sec-title">As losses accumulate, the space loses its light</span>
+            </div>
+
+            <p class="nr-lead">One steel plate hangs for every worker lost. 955 plates, 955 lives. Choose a year and watch how much daylight is left.</p>
+            <div class="yil-kutu">
+                <div class="yil-resimler"><img src="./assets/emek-growth-1.jpg" alt="The empty hall and atrium before any plate is hung" width="1245" height="386" decoding="async"><img src="./assets/emek-growth-2.jpg" alt="The atrium with its first 171 nameless plates" width="1245" height="386" decoding="async"><img src="./assets/emek-growth-3.jpg" alt="The hall after Kozlu, with 263 named plates" width="1245" height="387" decoding="async"><img src="./assets/emek-growth-4.jpg" alt="The hall after Soma, much darker" width="1245" height="386" decoding="async"><img src="./assets/emek-growth-5.jpg" alt="The hall today with all 955 plates" width="1245" height="387" decoding="async"></div>
+                <div class="yil-dugmeler" role="group" aria-label="Choose a year"><button type="button" aria-pressed="false">Before<small>empty</small></button><button type="button" aria-pressed="false">1990<small>+171 nameless</small></button><button type="button" aria-pressed="false">1992<small>Kozlu, +263 names</small></button><button type="button" aria-pressed="false">2014<small>Soma, +301 names, +140 nameless</small></button><button type="button" aria-pressed="false">2026<small>today, +64 names, +16 nameless</small></button></div>
+                <dl class="yil-sayilar"><div><dt>Plates</dt><dd id="yil-levha">955</dd></div><div><dt>Daylight left in the hall</dt><dd id="yil-salon">68%</dd></div><div><dt>Daylight left in the atrium</dt><dd id="yil-avlu">78%</dd></div></dl>
+            </div>
+<div class="yan yan-2 bol"><div><figure class="nr-figure "><img src="./assets/emek-plate-spacing.jpg" alt="Plan of the plates: each circle reaches half way to the nearest plate" width="790" height="565" loading="lazy" decoding="async"></figure><div class="acikla"><h4>A turning plate hits no other</h4><p>Each circle reaches half way to the nearest plate. Plates are never closer than 18 cm.</p></div></div><div><figure class="nr-figure "><img src="./assets/emek-plate-reach.jpg" alt="Section: named plates stay above the visitors, nameless plates reach the ground in the atrium" width="765" height="680" loading="lazy" decoding="async"></figure><div class="acikla"><h4>Names above, the nameless out of reach</h4><p>Plates stay 3.5 m above every floor where people walk. Nobody enters the atrium, so there they reach the ground.</p></div></div></div>
+            <figure class="nr-figure nr-space"><img src="./assets/emek-plate-section.jpg" alt="Long section showing named plates in red along the hall and nameless plates in the atrium" width="1700" height="512" loading="lazy" decoding="async"><figcaption>Each known name is perforated into its plate in Morse code. A plate whose name is not yet in the archive stays blank.</figcaption></figure>
+        </section>
+
+        <section id="visit" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">03</span>
+                <span class="sec-title">One visit, six stops</span>
+            </div>
+
+            <p class="nr-lead">The museum is read as one route. It begins underground, climbs through the old gasworks and ends under the roof. The red dot shows where you are.</p>
+            <figure class="nr-figure "><img src="./assets/emek-long-section.jpg" alt="Long section with the numbered route from the underground level to the top floor" width="2600" height="687" loading="lazy" decoding="async"><figcaption><span>Long section</span> 1 From coal to gas, 2 The human cost of coal, 3 A space of remembrance.</figcaption></figure>
+
+            <div class="durak" id="reception">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">Outside</span><h3>Reception</h3><p>Shaped like a broken piece of the entrance tunnel. The glass strip on its roof repeats the line of light in the tunnel, a first hint of what comes next.</p></div>
+                    <figure class="burada burada-site"><img src="./assets/emek-here-site.jpg" alt="Where this stop is in the site" width="590" height="666" loading="lazy" decoding="async"><i style="left:24.4%;top:15.2%"></i></figure>
+                </div>
+<figure class="nr-figure "><img src="./assets/emek-reception-far.jpg" alt="The concrete reception building in the grass, with the old gasworks behind the trees" width="1319" height="736" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure><div class="yan yan-4 bol"><div><figure class="nr-figure "><img src="./assets/emek-reception-cut.jpg" alt="Two volumes cut by one glass strip" width="390" height="184" loading="lazy" decoding="async"></figure><div class="acikla"><h4>Cut</h4><p>One strip of glass runs through both volumes.</p></div></div><div><figure class="nr-figure "><img src="./assets/emek-reception-float.jpg" alt="The glass set back under the concrete" width="390" height="184" loading="lazy" decoding="async"></figure><div class="acikla"><h4>Float</h4><p>The glass steps back, so the heavy concrete seems to hang above the visitor.</p></div></div><div><figure class="nr-figure "><img src="./assets/emek-reception-cover.jpg" alt="A canopy over the ticket queue" width="390" height="184" loading="lazy" decoding="async"></figure><div class="acikla"><h4>Cover</h4><p>Tickets are sold from the outside, so a canopy shelters the queue.</p></div></div><div><figure class="nr-figure "><img src="./assets/emek-reception-grow.jpg" alt="The upper volume extended over the entrance" width="390" height="184" loading="lazy" decoding="async"></figure><div class="acikla"><h4>Grow</h4><p>The canopy becomes the building itself. It stays one mass.</p></div></div></div><div class="yan yan-2 bol orta"><figure class="nr-figure "><img src="./assets/emek-reception-axo.jpg" alt="Exploded axonometric of the reception: roof, walls and the light path in the floor" width="840" height="1530" loading="lazy" decoding="async"></figure><div class="acikla"><h4>One straight line</h4><p>Ticket, check, locker, museum. A light path in the floor leads through all four.</p><h4>Turned towards the museum</h4><p>The hall turns towards the passage, where the visit goes below the gasworks.</p></div></div><figure class="nr-figure nr-space"><img src="./assets/emek-reception-plan.jpg" alt="1/100 plan of the reception with ticket counters, security, lockers and the light path" width="1700" height="1008" loading="lazy" decoding="async"><figcaption><span>Reception plan, 1/100</span></figcaption></figure><div class="yan yan-2"><figure class="nr-figure "><img src="./assets/emek-reception-inside.jpg" alt="Inside the reception: lockers on one side, the site map on the concrete wall, light on the floor" width="1416" height="704" loading="lazy" decoding="async"></figure><figure class="nr-figure "><img src="./assets/emek-security-inside.jpg" alt="The security desk with the x-ray and the lockers behind it" width="1233" height="800" loading="lazy" decoding="async"></figure></div><p class="ai-not">AI was used in the visualization of these renders.</p>
+            </div>
+
+            <div class="durak" id="passage">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">Down to &minus;3.60</span><h3>The passage</h3><p>A narrow, 20-metre passage is the only way in. It is lit only by a thin opening along its ceiling, so the light fades as you go deeper.</p></div>
+                    <figure class="burada"><img src="./assets/emek-here-section.jpg" alt="Where this stop is in the building" width="633" height="258" loading="lazy" decoding="async"><i style="left:5.5%;top:87%"></i></figure>
+                </div>
+<figure class="nr-figure "><img src="./assets/emek-view-entrance.jpg" alt="The concrete mouth of the passage in the grass below the brick and stone gasworks" width="1760" height="887" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure><div class="yan yan-2 bol orta"><figure class="nr-figure "><img src="./assets/emek-passage-axo.jpg" alt="Axonometric of the passage with a thin line of light along its ceiling" width="766" height="774" loading="lazy" decoding="async"></figure><div class="acikla"><h4>From open to closed</h4><p>The passage takes visitors from the openness of the landscape to an enclosed, introspective place, before the story starts.</p></div></div>
+            </div>
+
+            <div class="durak" id="underground">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">&minus;3.60</span><h3>From coal to gas</h3><p>This level follows coal from the mine to the gasworks. Then the ceiling starts to come down.</p></div>
+                    <figure class="burada"><img src="./assets/emek-here-section.jpg" alt="Where this stop is in the building" width="633" height="258" loading="lazy" decoding="async"><i style="left:47%;top:88%"></i></figure>
+                </div>
+<figure class="nr-figure "><img src="./assets/emek-newspapers.jpg" alt="A dark corridor with newspaper pages on lit panels and a line of light in the ceiling" width="1500" height="1332" loading="lazy" decoding="async"><figcaption>Four glass-covered channels in the floor hold four kinds of coal, from youngest to oldest. Visitors step over each one as they follow the timeline.</figcaption><p class="ai-not">AI was used in the visualization of this render.</p></figure><div class="nr-space"><figure class="nr-figure "><img src="./assets/emek-mask-tunnel.jpg" alt="The mask wall of small lights beside a tunnel of frames that get lower" width="1500" height="1154" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure></div><div class="yan yan-2 bol orta"><div><figure class="nr-figure "><img src="./assets/emek-mask-wall-dots.jpg" alt="A wall of 2,953 points, 275 of them lit" width="715" height="455" loading="lazy" decoding="async"></figure></div><div class="acikla"><h4>The mask wall</h4><p>2,953 masks, 275 of them not expired and lit. The other 2,678 stay dark.</p><h4>Ten masks, one breath</h4><p>About nine in ten had passed their date.</p></div></div><div class="yan yan-2 bol orta"><div class="acikla"><h4>The tunnel breathes with you</h4><p>Each frame hangs lower than the last, so the space closes in. Strips of light pulse like breath and keep shrinking.</p><h4>38% of the air</h4><p>The fan gave 2,400 m&sup3; a minute. 6,246 was needed. So only 38% of the slats above you light up.</p></div><figure class="nr-figure "><img src="./assets/emek-mask-axo.jpg" alt="Axonometric of the mask wall and the tunnel of frames" width="1340" height="1421" loading="lazy" decoding="async"></figure></div><div class="yan yan-2 bol"><figure class="nr-figure "><img src="./assets/emek-ceiling-drops.jpg" alt="Section and frames: the ceiling drops from 338 to 170 cm" width="1080" height="502" loading="lazy" decoding="async"><figcaption>The ceiling drops from 338 to 170 cm.</figcaption></figure><figure class="nr-figure "><img src="./assets/emek-air-slats.jpg" alt="Plan of the ceiling slats around a visitor, 38 percent lit" width="985" height="359" loading="lazy" decoding="async"><figcaption>Sensors follow you. The lit slats move with you.</figcaption></figure></div><div class="yan yan-2 bol orta"><figure class="nr-figure "><img src="./assets/emek-partial-plan.jpg" alt="1/50 partial plan of the underground level" width="1800" height="1471" loading="lazy" decoding="async"></figure><ol class="numaralar"><li><b>Entrance passage</b>Visitors arrive from the 20-metre passage.</li><li><b>Ramp down</b>The floor drops 30 cm to &minus;3.90, beside a wall of small lights.</li><li><b>Underground gallery</b>Frames get lower at every step.</li><li><b>Coal face</b>Dark blocks project from the wall and ceiling like a coal seam, behind a row of light bars.</li><li><b>Screening area</b>Two stepped benches face the projection wall.</li></ol></div>
+            </div>
+
+            <div class="durak" id="ground">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">&plusmn;0.00</span><h3>The human cost of coal</h3><p>No warning. No gradual transition. Directly to the deaths of the miners. Accidents don&rsquo;t announce themselves, do they?</p></div>
+                    <figure class="burada"><img src="./assets/emek-here-section.jpg" alt="Where this stop is in the building" width="633" height="258" loading="lazy" decoding="async"><i style="left:78%;top:72%"></i></figure>
+                </div>
+<figure class="nr-figure "><img src="./assets/emek-stair-hall.jpg" alt="The wide stair between the old stone wall and new white walls, with the plates hanging above" width="1760" height="877" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure><div class="yan yan-2 bol orta"><div><figure class="nr-figure "><img src="./assets/emek-days.jpg" alt="Sign: 49 days without a recorded mining disaster in Türkiye" width="1300" height="473" loading="lazy" decoding="async"></figure></div><div class="acikla"><h4>It rises by one every day</h4><p>After a new disaster, the sign returns to zero.</p><h4>The longest wait</h4><p>All intervals since 1983 are drawn below. The longest lasted 3,057 days.</p></div></div><figure class="nr-figure nr-space"><img src="./assets/emek-days-graph.jpg" alt="Graph of all intervals between recorded disasters since 1983, the longest 3,057 days in yellow" width="1380" height="355" loading="lazy" decoding="async"></figure>
+            </div>
+
+            <div class="durak" id="remembrance">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">+4.00</span><h3>A space of remembrance</h3><p>They are gone. But the list keeps growing. The rooftop is a place to mourn those who never returned and to listen to the voices of those they left behind.</p></div>
+                    <figure class="burada"><img src="./assets/emek-here-section.jpg" alt="Where this stop is in the building" width="633" height="258" loading="lazy" decoding="async"><i style="left:32%;top:50%"></i></figure>
+                </div>
+<figure class="nr-figure "><img src="./assets/emek-accident-hall.jpg" alt="Visitors around the exhibition units under the hanging plates" width="1760" height="990" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure><div class="acikla nr-space"><h4>Accident or decision?</h4><p>Mining disasters are often called accidents. Read side by side, their case files raise another question. The unit gives no verdict; visitors compare and decide.</p></div><div class="yan"><figure class="nr-figure "><img src="./assets/emek-unit-touch.jpg" alt="A hand touches Soma on the table and the cases linked to it light up" width="1640" height="321" loading="lazy" decoding="async"><figcaption><span>1 Touch a case</span> Everything linked to it lights up.</figcaption></figure><figure class="nr-figure "><img src="./assets/emek-unit-file.jpg" alt="The Soma file with testimony beside the expert report, conflicting lines marked" width="1640" height="553" loading="lazy" decoding="async"><figcaption><span>2 Its file opens on the central screen</span> Where testimony and expert report contradict each other, the lines are marked.</figcaption></figure></div><figure class="nr-figure nr-space nr-narrow"><img src="./assets/emek-unit-axo.jpg" alt="Exploded axonometric of the unit between two steel columns" width="1500" height="1756" loading="lazy" decoding="async"><figcaption><span>Exhibition unit</span> The screen is clamped between two steel columns, above the touch table.</figcaption></figure>
+            </div>
+
+            <div class="durak" id="gasholders">
+                <div class="durak-bas">
+                    <div><span class="durak-kot">Outside</span><h3>The gasholder library</h3><p>The denser the books, the softer the light. The collection grows over time, and the perimeter becomes a denser filter between daylight and the reading room.</p></div>
+                    <figure class="burada burada-site"><img src="./assets/emek-here-site.jpg" alt="Where this stop is in the site" width="590" height="666" loading="lazy" decoding="async"><i style="left:59.6%;top:85.2%"></i></figure>
+                </div>
+<div class="yan yan-2 orta"><figure class="nr-figure "><img src="./assets/emek-gasholder-axo.jpg" alt="Exploded axonometric of the two gasholders: frame, glass envelope, floors" width="1200" height="1792" loading="lazy" decoding="async"></figure><figure class="nr-figure "><img src="./assets/emek-gasholder-shelves.jpg" alt="Shelves filling with books as the floor behind them gets darker" width="1110" height="925" loading="lazy" decoding="async"></figure></div>
+            </div>
+        </section>
+
+        <section id="details" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">04</span>
+                <span class="sec-title">Windows become exhibition niches</span>
+            </div>
+
+            <p class="nr-lead">The windows must not let in so much sun that they weaken the control of light, but the rooms should not go completely dark either. Holographic projection supplements the daylight coming from behind, so the windows no longer work as ordinary transparent openings.</p>
+            <p class="nr-lead">Because the hologram lets what lies behind it show through, each showcase also keeps these events part of everyday life: visitors see real life outside and the information in the hologram at the same time.</p>
+
+            <figure class="nr-figure nr-narrow"><img src="./assets/emek-niche-view.jpg" alt="A visitor reads the holographic showcase set into a window of the old stone wall" width="1100" height="1640" loading="lazy" decoding="async"><p class="ai-not">AI was used in the visualization of this render.</p></figure>
+
+            <div class="em-equal nr-space">
+                <figure class="nr-figure" style="--r: 0.955">
+                    <img src="./assets/emek-niche-axo.jpg" alt="Axonometric diagram of the niche: the arch kept visible only from outside, a plate hiding its curve inside, and information that seems to float in the air" width="1429" height="1497" loading="lazy" decoding="async">
+                    <figcaption><span>Axonometric Diagram of the Niches</span> The arch stays visible only from outside; inside, a plate hides its curve.</figcaption>
+                </figure>
+                <figure class="nr-figure" style="--r: 0.714">
+                    <img src="./assets/emek-window-niche-section.jpg?v=srgb" alt="1/20 partial section of a window niche in the historic stone wall: steel frame, covering plates, display screen, hologram glass and emergency door" width="1600" height="2240" loading="lazy" decoding="async">
+                    <figcaption><span>1/20 Partial Section</span></figcaption>
+                </figure>
+            </div>
+
+            <div class="em-niche nr-space">
+                <figure class="nr-figure em-niche-1">
+                    <img src="./assets/emek-niche-sight-1.jpg" alt="Niche geometry: the screen tilted 6°, the hologram glass at 45° and the front at 80°, set for average heights" width="450" height="900" loading="lazy" decoding="async">
+                </figure>
+                <figure class="nr-figure em-niche-2">
+                    <img src="./assets/emek-niche-sight-2.jpg" alt="Sight lines from tall visitors at 1.70, average heights at 1.60, and children and wheelchair users at 1.20, standing 30–40 cm from the niche" width="1090" height="950" loading="lazy" decoding="async">
+                </figure>
+                <div class="em-center">
+                    <span class="nr-kicker">Reading the Niche</span>
+                    <p>The screen is tilted 6&deg; and the hologram glass set at 45&deg;, for sight lines at 1.70, 1.60 and 1.20, from close up and from further away. Displayed objects sit below 14&nbsp;cm so they do not overlap the holographic image; if an overlap is wanted, the placement can be adjusted along the diagram.</p>
+                    <button type="button" class="em-calc-btn" aria-expanded="false" aria-controls="niche-calculations" onclick="const p=document.getElementById('niche-calculations');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));this.firstElementChild.textContent=p.hidden?'See the calculations':'Hide the calculations';"><span>See the calculations</span><span class="em-calc-sign" aria-hidden="true"></span></button>
+                </div>
+                <figure class="nr-figure em-niche-3">
+                    <img src="./assets/emek-niche-sight-3.jpg" alt="The same sight lines from 140–150 cm away, with the displayed object kept below 14 cm" width="1370" height="940" loading="lazy" decoding="async">
+                </figure>
+            </div>
+            <div id="niche-calculations" class="em-calc" hidden>
+                <img src="./assets/emek-niche-calculations.jpg" alt="Niche calculations. Geometry: display tilted 6°, combiner at 45°, front glass at 80°, virtual image centre at 121 cm. Visibility: at eye heights of 1.20, 1.60 and 1.70 m the whole image is visible from 0.4 to 2.5 m, except 97% at 1.20 m from 2.5 m away. The look-down angle to the image centre stays between 0° and 15°." width="2000" height="1406" loading="lazy" decoding="async">
+            </div>
+
+            <figure class="nr-figure nr-space">
+                <img src="./assets/emek-hanger-connection.jpg" alt="Hanger connection 1:2 for the tilted screen: steel soffit frame, M10 threaded rods, spreader angles and a secondary wire rope, with legend" width="2209" height="856" loading="lazy" decoding="async">
+                <figcaption><span>Hanger Connection &middot; 1:2</span> The screen hangs from the steel soffit frame without touching the stone, tilted 6&deg;. An oversized hole lets the rod stay vertical while the spreader follows the tilt; the nuts set the angle.</figcaption>
+            </figure>
+
+        </section>
+
+        <section id="drawings" class="project-section">
+            <div class="section-badge-header">
+                <span class="sec-index">05</span>
+                <span class="sec-title">Drawings</span>
+            </div>
+
+            <figure class="nr-figure">
+                <img src="./assets/emek-axo-exploded.jpg?v=srgb" alt="Exploded axonometric of Emek Museum: the new roof and steel portal frames lifted above the historic gasworks building, the underground route in orange, and the gas holder frames on the sloping site" width="2200" height="2957" loading="lazy" decoding="async">
+                <figcaption><span>Exploded Axonometric</span> The new roof and steel portal frames lifted above the historic gasworks, with the underground route cutting beneath the site.</figcaption>
+            </figure>
+            <figure class="nr-figure nr-space"><img src="./assets/emek-site-plan-new.jpg" alt="1/200 site plan: security and reception, the path, the gasworks and the two gasholders" width="1800" height="2032" loading="lazy" decoding="async"></figure>
+            <div class="em-equal nr-space">
+                <figure class="nr-figure" style="--r: 1074">
+                    <img src="./assets/emek-plan-minus360-new.jpg?v=srgb" alt="1/100 plan at −3.60: the underground route below the historic building" width="1074" height="3353" loading="lazy" decoding="async">
+                </figure>
+                <figure class="nr-figure" style="--r: 1210">
+                    <img src="./assets/emek-plan-000-new.jpg?v=srgb" alt="1/100 plan at ±0.00: the exhibition floor inside the historic stone walls" width="1210" height="3542" loading="lazy" decoding="async">
+                </figure>
+                <figure class="nr-figure" style="--r: 2339">
+                    <img src="./assets/emek-plan-400-new.jpg?v=srgb" alt="1/100 plan at +4.00: the top floor and the staff block, with the landscape and trees around the building" width="2339" height="3387" loading="lazy" decoding="async">
+                </figure>
+            </div>
+            <figure class="nr-figure nr-space">
+                <img src="./assets/emek-elevations.jpg?v=srgb" alt="Two 1/100 elevations of the historic gasworks: the brick building with the new glass facade full of hanging plates, and the side elevation with the gasholder frame and the stair down the slope" width="2400" height="1505" loading="lazy" decoding="async">
+            </figure>
+<figure class="nr-figure nr-space"><img src="./assets/emek-partial-section.jpg" alt="1/50 partial section of the underground level" width="1800" height="525" loading="lazy" decoding="async"><figcaption><span>Partial section, 1/50</span></figcaption></figure><figure class="nr-figure nr-space"><img src="./assets/emek-short-section.jpg" alt="AA section, 1/100, across the building" width="1900" height="1305" loading="lazy" decoding="async"></figure>
+            <div class="status-soon-strip" style="margin-top: 56px;">
+                <span class="pulse-beacon"></span>
+                <span class="status-soon-text">Work in progress &middot; INT401, Fall 2026.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- tam ekran lightbox modal -->
+    <div id="image-lightbox" class="image-lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close image">&times;</button>
+        <div class="lightbox-content-box" onclick="event.stopPropagation()">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged architectural drawing" onclick="closeLightbox(event)" decoding="async">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- özel imleç & etkileşim scriptleri -->
+    <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
+    <script>
+        window.PROJECT_BOARDS = [
+            { title: 'What Light Costs · Research catalogue', heading: 'Project Research & Data Catalogue', src: './assets/catalog/cover-640.jpg?v=3', srcset: './assets/catalog/cover-320.jpg?v=3 320w, ./assets/catalog/cover-640.jpg?v=3 640w', w: 1058, h: 1500,
+              pages: ['./assets/catalog/p01.jpg?v=3', './assets/catalog/p02.jpg?v=3', './assets/catalog/p03.jpg?v=3', './assets/catalog/p04.jpg?v=3', './assets/catalog/p05.jpg?v=3', './assets/catalog/p06.jpg?v=3', './assets/catalog/p07.jpg?v=3', './assets/catalog/p08.jpg?v=3', './assets/catalog/p09.jpg?v=3', './assets/catalog/p10.jpg?v=3', './assets/catalog/p11.jpg?v=3', './assets/catalog/p12.jpg?v=3', './assets/catalog/p13.jpg?v=3', './assets/catalog/p14.jpg?v=3', './assets/catalog/p15.jpg?v=3', './assets/catalog/p16.jpg?v=3', './assets/catalog/p17.jpg?v=3', './assets/catalog/p18.jpg?v=3', './assets/catalog/p19.jpg?v=3', './assets/catalog/p20.jpg?v=3', './assets/catalog/p21.jpg?v=3', './assets/catalog/p22.jpg?v=3', './assets/catalog/p23.jpg?v=3', './assets/catalog/p24.jpg?v=3', './assets/catalog/p25.jpg?v=3', './assets/catalog/p26.jpg?v=3', './assets/catalog/p27.jpg?v=3', './assets/catalog/p28.jpg?v=3', './assets/catalog/p29.jpg?v=3', './assets/catalog/p30.jpg?v=3', './assets/catalog/p31.jpg?v=3', './assets/catalog/p32.jpg?v=3', './assets/catalog/p33.jpg?v=3', './assets/catalog/p34.jpg?v=3', './assets/catalog/p35.jpg?v=3', './assets/catalog/p36.jpg?v=3', './assets/catalog/p37.jpg?v=3', './assets/catalog/p38.jpg?v=3', './assets/catalog/p39.jpg?v=3', './assets/catalog/p40.jpg?v=3', './assets/catalog/p41.jpg?v=3', './assets/catalog/p42.jpg?v=3', './assets/catalog/p43.jpg?v=3', './assets/catalog/p44.jpg?v=3', './assets/catalog/p45.jpg?v=3', './assets/catalog/p46.jpg?v=3', './assets/catalog/p47.jpg?v=3', './assets/catalog/p48.jpg?v=3', './assets/catalog/p49.jpg?v=3', './assets/catalog/p50.jpg?v=3', './assets/catalog/p51.jpg?v=3', './assets/catalog/p52.jpg?v=3', './assets/catalog/p53.jpg?v=3', './assets/catalog/p54.jpg?v=3', './assets/catalog/p55.jpg?v=3', './assets/catalog/p56.jpg?v=3', './assets/catalog/p57.jpg?v=3', './assets/catalog/p58.jpg?v=3', './assets/catalog/p59.jpg?v=3', './assets/catalog/p60.jpg?v=3', './assets/catalog/p61.jpg?v=3', './assets/catalog/p62.jpg?v=3', './assets/catalog/p63.jpg?v=3', './assets/catalog/p64.jpg?v=3', './assets/catalog/p65.jpg?v=3', './assets/catalog/p66.jpg?v=3', './assets/catalog/p67.jpg?v=3'] },
+            { title: 'The Never-Finished Archive', heading: 'The Never-Finished Archive', href: './the-list-keeps-growing/', src: './assets/emek-card-archive-640.jpg', srcset: './assets/emek-card-archive-320.jpg 320w, ./assets/emek-card-archive-640.jpg 640w', w: 705, h: 1000 },
+            { title: 'The Gasholder in 3D', heading: 'The Gasholder · 3D', href: './gasholder/', src: './assets/emek-card-gasholder-640.jpg', srcset: './assets/emek-card-gasholder-320.jpg 320w, ./assets/emek-card-gasholder-640.jpg 640w', w: 940, h: 1333 },
+            { title: 'Accident or Decision?', heading: 'Accident or Decision?', href: 'https://elifsugenc.github.io/Accident_or_Decision/?dil=en', src: './assets/emek-card-accident-640.jpg', srcset: './assets/emek-card-accident-320.jpg 320w, ./assets/emek-card-accident-640.jpg 640w', w: 640, h: 908 }
+        ];
+    </script>
+    <script src="./yeni.js"></script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
+    <script src="../project-related.js?v=20261224-bd" defer></script>
+    <script src="../../assets/traces-tracker.js?v=20261214-2" defer></script>
+</body>
+</html>

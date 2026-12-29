@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // geçici olarak arşive alınan projeler — bütün dosyalar, görseller ve veriler diskte duruyor.
     // bir id'yi bu set'ten silersen proje portfolyonun her yerinde anında geri gelir.
-    const ARCHIVED_PROJECT_IDS = new Set(['sprouting-garden', 'wood-weave']);
+    const ARCHIVED_PROJECT_IDS = new Set(['wood-weave']);
     window.ARCHIVED_PROJECT_IDS = ARCHIVED_PROJECT_IDS;
 
     // url çubuğundan sondaki /index.html'i at, url hep temiz kalsın (ör. https://elifsugenc.github.io/ ya da /#constellation)
@@ -431,9 +431,9 @@ document.addEventListener('DOMContentLoaded', () => {
             question: 'Can we build without displacing life?',
             keywords: ['Ecology', 'Living Architecture', 'Nonhuman'],
             year: '2024',
-            medium: 'Bio-Materials',
+            medium: 'Spatial Design',
             url: './projects/sprouting-garden/',
-            img: './assets/sprouting-garden-cover.png',
+            img: './assets/sprouting-garden-cover.jpg',
             color: '#22c55e',
             colorRgb: '34, 197, 94',
             accent2: '#fbbf24',
@@ -548,7 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
             year: '2025',
             medium: 'Bio-Materials',
             url: './projects/bio-decay/',
-            img: './assets/bio-decay-render-cover.jpg',
+            img: './assets/bio-decay-samples-cover.jpg',
             color: '#84cc16',
             colorRgb: '132, 204, 22',
             accent2: '#eab308',
@@ -2846,7 +2846,7 @@ document.addEventListener('DOMContentLoaded', () => {
             feedContainer.innerHTML = list.map(item => {
                 const tagsHtml = (item.tags || []).map(t => {
                     const isTagActive = activeFilters.has(t);
-                    return `<button type="button" class="a-tag ${isTagActive ? 'active' : ''}" data-tag="${t}"><span class="a-tag-sq"></span>#${t}</button>`;
+                    return `<button type="button" class="a-tag ${isTagActive ? 'active' : ''}" data-tag="${t}"><span class="a-tag-sq"></span>${t.replace(/-/g, ' ')}</button>`;
                 }).join(' ');
                 const timeHtml = item.time ? `<span class="a-time-sep">&bull;</span><span class="a-time-clock">${item.time}</span>` : '';
 
@@ -3242,7 +3242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'SPROUTING GARDEN',
             year: '2024',
             question: 'Can we build without displacing life?',
-            img: './assets/sprouting-garden-cover.png',
+            img: './assets/sprouting-garden-cover.jpg',
             url: './projects/sprouting-garden/',
             isCluster: false,
             star: null,
@@ -3302,7 +3302,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'BIO-DECAY',
             year: '2025',
             question: 'How many microplastics can we eat in a day?',
-            img: './assets/bio-decay-render-cover.jpg',
+            img: './assets/bio-decay-samples-cover.jpg',
             url: './projects/bio-decay/',
             isCluster: true,
             star: 'Unseen Star',

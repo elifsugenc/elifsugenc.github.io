@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script src="../../assets/sayma.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE EARTHEN | Elifsu Genç</title>
@@ -8,10 +17,10 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=blue">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=20261209-1">
-    <link rel="stylesheet" href="./style.css?v=20261201-headings2">
-    <link rel="stylesheet" href="../project-shared-theme.css?v=20261214-vocab">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20261225-garden6">
+    <link rel="stylesheet" href="./style.css?v=20261225-garden6">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
     <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -62,10 +71,19 @@
         </div>
     </header>
 
+    <!-- ortak bahçenin şu anki hali, kendi reposundan canlı geliyor. gelene kadar altındaki resim duruyor -->
+    <a class="te-garden" id="teGarden" href="https://elifsugenc.github.io/the-garden/">
+        <span class="te-garden-view">
+            <img class="te-garden-today" src="./assets/te-garden-today.jpg" alt="The Garden: plants growing where people let something go, and wet mud waiting for the next person" width="1200" height="600" decoding="async">
+            <img class="te-garden-word" src="./assets/te-let-it-go.png" alt="let it go" width="1288" height="440" decoding="sync">
+            <img class="te-garden-word te-garden-word-hover" src="./assets/te-let-it-go-hover.png" alt="" width="1288" height="440" decoding="sync">
+        </span>
+    </a>
+
     <main class="project-page-container">
         <div class="project-authorship-notice" role="note" aria-label="Authorship Disclosure">
             <span class="authorship-dot" aria-hidden="true"></span>
-            <span class="authorship-text">AI WAS USED ONLY WHERE STATED. ALL OTHER WORK IS HUMAN-MADE.<br>STATED: AI ASSISTED WITH THE TEXT EDITING AND LAYOUT OF THIS PAGE, AND WITH THE ONE RENDER LABELED BELOW.</span>
+            <span class="authorship-text">AI ASSISTED WITH THE TEXT EDITING AND LAYOUT OF THIS PAGE, WITH THE CODING OF THE GARDEN, AND WITH THE ONE RENDER LABELED BELOW.</span>
         </div>
 
         <!-- GİRİŞ BÖLÜMÜ -->
@@ -80,7 +98,7 @@
                             <div class="narrative-col">
                                 <span class="editorial-col-label">Project Manifesto</span>
                                 <p class="editorial-col-text">
-                                    &ldquo;From earth we came, and to earth we return.&rdquo; <em>The Earthen</em> turns this saying into something the body can practise. In the middle of Maslak, meditation happens through matter: mixing soil with hands and feet, resting in mud, shaping clay, then leaving it to dry, crack, sprout and return. The earth&rsquo;s cycle of renewal becomes a way to care for body and mind.
+                                    &ldquo;From earth we came, and to earth we return.&rdquo; <em>The Earthen</em> turns this saying into something the body can practise. In the middle of Maslak, one of İstanbul’s busiest business districts, meditation happens through matter: mixing soil with hands and feet, resting in mud, shaping clay, then leaving it to dry, crack, sprout and return. The earth&rsquo;s cycle of renewal becomes a way to care for body and mind.
                                 </p>
                             </div>
                             <div class="narrative-col inquiry-col">
@@ -364,10 +382,27 @@
         </section>
     </main>
 
+    <!-- canlı bahçe: çizilince haber veriyor, resmin üstüne geliyor. gelmezse resim kalıyor -->
+    <script>
+        (function () {
+            var garden = document.getElementById('teGarden');
+            var address = location.hostname === 'localhost' ? 'http://localhost:8070/' : garden.href;
+            garden.href = address;
+            var frame = document.createElement('iframe');
+            frame.src = address + '?manzara';
+            frame.title = 'The garden right now';
+            frame.tabIndex = -1;
+            frame.setAttribute('aria-hidden', 'true');
+            window.addEventListener('message', function (e) {
+                if (e.source === frame.contentWindow && e.data === 'bahce-hazir') garden.classList.add('is-live');
+            });
+            garden.querySelector('.te-garden-today').after(frame);
+        })();
+    </script>
     <!-- sayfa scriptleri -->
     <script src="../project-cursor.js?v=20261201-authorship-v2"></script>
-    <script src="../project-boards.js?v=20261209-1" defer></script>
-    <script src="../project-related.js?v=20261202-light" defer></script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
+    <script src="../project-related.js?v=20261224-bd" defer></script>
     <script src="../../assets/traces-tracker.js?v=20261214-2" defer></script>
 </body>
 </html>

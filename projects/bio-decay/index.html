@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- google analytics (gtag.js) -->
+    <script src="../../assets/sayma.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TY3XQ7MBT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9TY3XQ7MBT');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BIO-DECAY | Elifsu Genç</title>
@@ -8,11 +17,11 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=blue">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=20261209-1">
-    <link rel="stylesheet" href="./style.css?v=20261201-recipes">
-    <link rel="stylesheet" href="../project-shared-theme.css?v=20261214-vocab">
-    <link rel="stylesheet" href="../project-narrative.css?v=20261129-stray">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20261225-touch">
+    <link rel="stylesheet" href="./style.css?v=20261225-touch">
+    <link rel="stylesheet" href="../project-shared-theme.css?v=20261218-type">
+    <link rel="stylesheet" href="../project-narrative.css?v=20261218-type">
     <!-- hemen geri dönüş, gelinen sekme korunsun (takımyıldız, about vs.) -->
     <script>
         window.handleProjectReturn = function(e) {
@@ -140,6 +149,13 @@
                 </div>
             </div>
 
+            <!-- ortak duvarın şu anki hali, kendi reposundan canlı geliyor. gelene kadar altındaki resim duruyor -->
+            <a class="bd-wall" id="bdWall" href="https://elifsugenc.github.io/bio-decay/">
+                <span class="bd-wall-view">
+                    <img src="./assets/bd-wall-today.jpg" alt="The Bio-Decay wall: orange, banana and strawberry bioplastic pieces of different ages on a blue wire grid" width="1600" height="802" decoding="async">
+                </span>
+                <span class="bd-wall-go">Touch the wall <span aria-hidden="true">&rarr;</span></span>
+            </a>
         </section>
 
         <!-- 01 · HARİTALAMA -->
@@ -271,6 +287,17 @@
                 <img src="./assets/bd-programme-specimens.jpg" alt="The regular programme and three physical specimens: newly prepared, fully dried and decayed" width="2357" height="795" loading="lazy" decoding="async">
                 <figcaption><span>Physical Specimen Tracking</span> Newly prepared, fully dried, decayed. As the bioplastic decays its permeability first decreases, then increases; it shrinks, hardens, loses flexibility and darkens.</figcaption>
             </figure>
+
+            <!-- yukarıdaki dört yaş ortalama. hiçbir parça tam öyle yaşlanmıyor -->
+            <div class="nr-space bd-same">
+                <span class="nr-kicker">Same, but not the same</span>
+                <p class="nr-lead">These four ages are an average. No piece follows them exactly.</p>
+                <div class="nr-prose">
+                    <p>Two pieces can come from the same orange, from the same pan, on the same day. Once they hang on the grid, they stop being the same. One is a little closer to the door. The other is a few centimetres lower. Someone touches one and walks past the other. Even a person who only stands and looks changes the air with every breath.</p>
+                    <p>This is not only a feeling. Altamira cave was closed to visitors in 2002, partly because of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11074292/" target="_blank" rel="noopener noreferrer">their breath</a>. There, breath is damage. Here, it is part of the record.</p>
+                    <p>So the tag on a piece only says what it was made of, and when. The rest is written in the piece itself: where it hung, and who passed by.</p>
+                </div>
+            </div>
 
             <blockquote class="nr-pull">
                 <p>The change in opacity creates a natural timeline for how each zone is used. The function of the space transforms with the material.</p>
@@ -428,8 +455,26 @@
             { src: './assets/bio-decay-competition-board-640.jpg?v=20261202-sharp', srcset: './assets/bio-decay-competition-board-320.jpg?v=20261202-sharp 320w, ./assets/bio-decay-competition-board-640.jpg?v=20261202-sharp 640w', full: './assets/bio-decay-competition-board-full.jpg?v=20261202-hd', title: 'Competition board · im2025 2nd place', w: 6741, h: 4768 }
         ];
     </script>
-    <script src="../project-boards.js?v=20261209-1" defer></script>
-    <script src="../project-related.js?v=20261202-light" defer></script>
+    <!-- canlı duvar: çizilince haber veriyor, resmin üstüne geliyor. gelmezse resim kalıyor -->
+    <script>
+        (function () {
+            var wall = document.getElementById('bdWall');
+            var local = location.hostname === 'localhost';
+            var address = local ? 'http://localhost:8060/' : wall.href;
+            wall.href = address;
+            var frame = document.createElement('iframe');
+            frame.src = address + '?duvar';
+            frame.title = 'The wall right now';
+            frame.tabIndex = -1;
+            frame.setAttribute('aria-hidden', 'true');
+            window.addEventListener('message', function (e) {
+                if (e.source === frame.contentWindow && e.data === 'bio-decay-hazir') wall.classList.add('is-live');
+            });
+            wall.querySelector('.bd-wall-view').appendChild(frame);
+        })();
+    </script>
+    <script src="../project-boards.js?v=20261218-link" defer></script>
+    <script src="../project-related.js?v=20261224-bd" defer></script>
     <script src="../../assets/traces-tracker.js?v=20261214-2" defer></script>
 </body>
 </html>

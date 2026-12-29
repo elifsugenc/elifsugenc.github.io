@@ -9,7 +9,7 @@ html body .project-page-container {
     --nr-soft: #4e4d47;
     --nr-muted: #6f6a60;
     --nr-rule: #e4e4e0;
-    --nr-serif: 'Newsreader', Georgia, serif;
+    --nr-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --nr-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --nr-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }

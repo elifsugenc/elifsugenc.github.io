@@ -15,17 +15,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const narrow = window.matchMedia('(max-width: 759px)');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const CATALOGUE = 'What Light Costs catalogue, p. 22';
-// sadece sayısı olan facialar (What Light Costs, s. 22): yıllar var, isim yok.
+// ismi hâlâ bulunamayan işçiler: kaç kişi oldukları belli, adları arşivde yok.
 const UNNAMED = [
-    ['Armutçuk mine disaster', 1983, 103],
-    ['Yeni Çeltek mine disaster', 1990, 68],
-    ['Sorgun mine disaster', 1995, 37],
-    ['Küre mine disaster', 2004, 19],
-    ['Gediz mine disaster', 2005, 18],
-    ['Dursunbey mine disaster', 2006, 17],
-    ['Mustafakemalpaşa mine disaster', 2009, 19],
-    ['Karadon mine disaster', 2010, 30],
-    ['Şırvan mine disaster', 2016, 16]
+    ['Armutçuk mine disaster', 1983, 97],
+    ['Yeni Çeltek mine disaster', 1990, 61],
+    ['Sorgun mine disaster', 1995, 37]
 ];
 
 // ---------- tek kayıp listesi, eskiden yeniye (skylight'takiyle aynı) ----------

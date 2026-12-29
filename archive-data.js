@@ -10,12 +10,31 @@
  * - time: biliniyorsa 24 saat formatında saat, yoksa boş ""
  * - question: asıl soru ya da düşünce (zorunlu)
  * - reflection: isteğe bağlı not (tasarım gereği boş bırakıyorum)
- * - tags: etiketler (soru başına en fazla 3, genel listeden)
+ * - tags: 3d soru uzayındaki uçlar (body, space, memory, daily-life, ecology, ai),
+ *   sorunun o uzaydaki yerinden geliyor, en güçlü olan önce
  * - relatedProject: null ya da { id: string, title: string, url: string }
  */
 
 window.ARCHIVE_QUESTIONS = [
     // --- 2026: GÜNCEL PRATİK & GÜNLÜK SORULAR ---
+    {
+        id: "q-2026-12-14-02",
+        date: "14 December 2026",
+        time: "18:39",
+        question: "When access to knowledge is this political, what makes an intelligent person intelligent?",
+        reflection: "",
+        tags: ["daily-life", "ai"],
+        relatedProject: null
+    },
+    {
+        id: "q-2026-12-14-01",
+        date: "14 December 2026",
+        time: "18:12",
+        question: "Why is everything political? Even our names?",
+        reflection: "",
+        tags: ["daily-life", "body"],
+        relatedProject: null
+    },
     {
         id: "q-2026-12-04-01",
         date: "4 December 2026",
@@ -31,7 +50,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "10:00",
         question: "Is \"standard\" an imposition?",
         reflection: "",
-        tags: ["daily-life"],
+        tags: ["daily-life", "body"],
         relatedProject: null
     },
     {
@@ -40,7 +59,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Once something is \"seen,\" we commodify and stratify it. But what if there is far more beyond those boundaries?",
         reflection: "",
-        tags: ["daily-life"],
+        tags: ["daily-life", "ai"],
         relatedProject: null
     },
     {
@@ -49,7 +68,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Social media. Is there an unsocial media that we call it social media?",
         reflection: "",
-        tags: ["daily-life"],
+        tags: ["daily-life", "ai"],
         relatedProject: null
     },
     {
@@ -58,7 +77,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "21:09",
         question: "Hiç savaşta ölmüş bir soylunun mezarını gördün mü? (Have you ever seen the grave of a noble who died in war?)",
         reflection: "",
-        tags: ["memory", "traces", "space"],
+        tags: ["body", "memory"],
         relatedProject: null,
         link: "https://medium.com/@sivendly/have-you-ever-seen-the-grave-of-a-noble-who-died-in-war-0fec0b6b6d34"
     },
@@ -68,7 +87,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "21:07",
         question: "Ölüm sınıfsal mı? (Is death class-based?)",
         reflection: "",
-        tags: ["body", "decay", "daily-life"],
+        tags: ["body", "daily-life", "ecology"],
         relatedProject: null
     },
     {
@@ -77,7 +96,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "13:20",
         question: "When we preserve the structure of a factory, do we also preserve the memory of the people who worked there?",
         reflection: "",
-        tags: ["memory", "space", "body"],
+        tags: ["memory"],
         relatedProject: {
             id: "emek-museum",
             title: "EMEK MUSEUM",
@@ -90,7 +109,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "13:12",
         question: "Is being affected by fire political?",
         reflection: "",
-        tags: ["simulation", "space", "body"],
+        tags: ["body", "ai", "daily-life"],
         relatedProject: {
             id: "fire-escape-simulation",
             title: "FIRE ESCAPE SIMULATION",
@@ -121,7 +140,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "What light costs?",
         reflection: "The gasholders once made the gas that lit the city. Here the logic is turned around: every life lost at work takes a little more light out of the space.",
-        tags: ["memory", "space", "body"],
+        tags: ["memory", "space"],
         relatedProject: {
             id: "emek-museum",
             title: "EMEK MUSEUM",
@@ -134,7 +153,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Can you escape the fire?",
         reflection: "",
-        tags: ["simulation", "space", "traces"],
+        tags: ["space", "ai"],
         relatedProject: {
             id: "fire-escape-simulation",
             title: "FIRE ESCAPE SIMULATION",
@@ -147,7 +166,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "When does something become a memory?",
         reflection: "",
-        tags: ["memory", "time"],
+        tags: ["memory"],
         relatedProject: null
     },
     {
@@ -156,7 +175,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "What do we leave behind when we navigate a digital space?",
         reflection: "",
-        tags: ["ai", "space", "traces"],
+        tags: ["ai", "space", "memory"],
         relatedProject: null
     },
     {
@@ -178,7 +197,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "How does a culinary ritual shape a social atmosphere?",
         reflection: "",
-        tags: ["ritual", "space", "daily-life"],
+        tags: ["daily-life"],
         relatedProject: {
             id: "millieu",
             title: "MILLIEU",
@@ -191,7 +210,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Is there life because there is death?",
         reflection: "",
-        tags: ["materials", "decay", "ecology"],
+        tags: ["daily-life", "ecology", "body"],
         relatedProject: {
             id: "the-earthen",
             title: "THE EARTHEN",
@@ -204,7 +223,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Why do we always look at a window from the inside?",
         reflection: "",
-        tags: ["threshold", "space", "daily-life"],
+        tags: ["space", "daily-life"],
         relatedProject: null
     },
 
@@ -215,7 +234,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "How many microplastics can we eat in a day?",
         reflection: "",
-        tags: ["materials", "decay", "body"],
+        tags: ["body", "ecology", "daily-life"],
         relatedProject: {
             id: "bio-decay",
             title: "BIO-DECAY",
@@ -228,7 +247,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Can a city exhibit itself?",
         reflection: "",
-        tags: ["traces", "memory", "space"],
+        tags: ["space", "memory"],
         relatedProject: {
             id: "chronoclines",
             title: "CHRONOCLINES",
@@ -241,7 +260,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Is doing nothing doing something?",
         reflection: "",
-        tags: ["traces", "daily-life", "time"],
+        tags: ["daily-life"],
         relatedProject: {
             id: "stray",
             title: "STRAY",
@@ -256,7 +275,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Can one space hold both play and quiet?",
         reflection: "",
-        tags: ["threshold", "space"],
+        tags: ["space"],
         relatedProject: {
             id: "ara-sira",
             title: "ARA-SIRA",
@@ -269,7 +288,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "When does waste become a place?",
         reflection: "",
-        tags: ["materials", "space", "decay"],
+        tags: ["ecology", "space"],
         relatedProject: {
             id: "wood-weave",
             title: "WOOD WEAVE",
@@ -282,7 +301,7 @@ window.ARCHIVE_QUESTIONS = [
         time: "",
         question: "Can we build without displacing life?",
         reflection: "",
-        tags: ["space", "materials", "ecology"],
+        tags: ["ecology", "space"],
         relatedProject: {
             id: "sprouting-garden",
             title: "SPROUTING GARDEN",

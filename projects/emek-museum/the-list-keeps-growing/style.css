@@ -150,6 +150,25 @@ body {
     background: rgba(245, 245, 242, 0.48);
 }
 
+/* ölümsüz kaza: içi boş küçük halka, isim değil çünkü kimse ölmedi */
+.legend-ring,
+.no-death-ring {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    border: 1px solid rgba(245, 245, 242, 0.55);
+    border-radius: 50%;
+}
+
+.archive-mosaic-stage #name-mosaic li:hover .no-death-ring,
+#name-mosaic li:focus-visible .no-death-ring {
+    border-color: #4da3ff;
+}
+
+.memorial-detail dl [hidden] {
+    display: none;
+}
+
 main {
     width: 100%;
     margin: 0;

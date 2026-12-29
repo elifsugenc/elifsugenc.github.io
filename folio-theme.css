@@ -23,7 +23,7 @@
     --folio-rule: #e6e5e0;
     --folio-rule-strong: #cfcdc6;
 
-    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -68,7 +68,7 @@ body,
 #custom-cursor.cursor-project::after,
 #custom-cursor.cursor-question::after,
 #cursor-wrapper.cursor-spatial #custom-cursor::after {
-    font-family: 'Space Grotesk', -apple-system, sans-serif !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1709,7 +1709,7 @@ body,
 .mp-large img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 0 auto; box-shadow: 0 14px 40px rgba(25, 29, 35, 0.16); }
 .mp-large figcaption {
     margin-top: 16px;
-    font: italic 400 1.05rem/1.5 'Newsreader', Georgia, serif;
+    font: italic 400 1.05rem/1.5 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--folio-ink, #191d23);
 }
 .mp-large figcaption span { font-style: normal; color: var(--folio-muted, #6f6a60); white-space: nowrap; }
@@ -1828,3 +1828,50 @@ body,
     .about-simple { flex-direction: column; gap: 40px; margin: 40px auto 64px; padding: 0 20px; }
     .about-simple-bio { font-size: 1.08rem; }
 }
+
+/* yazı sistemi: iki aile (DM Sans + IBM Plex Mono), italik serif dili yok */
+html body :is(.approach-lead-quote, .card-main-text, .matrix-subtitle, .archive-intro-desc, .matrix-ghost-btn, .sq-celestial-star-name, figcaption) {
+    font-style: normal !important;
+}
+html body :is(.approach-name, .archive-intro-heading, .uk-title, .um-stage-title) {
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* soru arşivi etiketleri: 3d soru uzayındaki uçlar ve renkleri */
+html body :is(.a-tag, .archive-tag-btn)[data-tag="body"], html body .archive-tag-btn[data-filter="body"] { --pole: #b4654a; }
+html body :is(.a-tag, .archive-tag-btn)[data-tag="space"], html body .archive-tag-btn[data-filter="space"] { --pole: #1e3a5f; }
+html body :is(.a-tag, .archive-tag-btn)[data-tag="memory"], html body .archive-tag-btn[data-filter="memory"] { --pole: #7a5c8e; }
+html body :is(.a-tag, .archive-tag-btn)[data-tag="daily-life"], html body .archive-tag-btn[data-filter="daily-life"] { --pole: #9a7420; }
+html body :is(.a-tag, .archive-tag-btn)[data-tag="ecology"], html body .archive-tag-btn[data-filter="ecology"] { --pole: #5e7046; }
+html body :is(.a-tag, .archive-tag-btn)[data-tag="ai"], html body .archive-tag-btn[data-filter="ai"] { --pole: #3f6f78; }
+html body .a-tag {
+    background: var(--pole, #191d23) !important;
+    border-color: var(--pole, #191d23) !important;
+    color: #fff !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    opacity: 0.88;
+}
+html body .a-tag .a-tag-sq { display: none !important; }
+html body .a-tag:hover, html body .a-tag.active { opacity: 1; outline: 1px solid var(--pole); outline-offset: 2px; }
+html body .archive-tag-btn[data-filter]:not([data-filter="all"]) .tag-sq { background: var(--pole) !important; border-color: var(--pole) !important; }
+html body .archive-tag-btn[data-filter]:not([data-filter="all"]).active,
+html body .archive-tag-btn[data-filter]:not([data-filter="all"]):hover { color: var(--pole) !important; }
+
+/* arşivin 3d hali, ayrı github reposu */
+html body .archive-repo-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--folio-indigo) !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+html body .archive-repo-link:hover { color: var(--folio-ink) !important; }
+html body .archive-repo-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 14px; }
+html body .archive-repo-links .archive-repo-link { margin-top: 0; }
